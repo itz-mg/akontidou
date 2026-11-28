@@ -16,8 +16,8 @@ const allowedHosts = [process.env.ALLOWED_HOSTS, process.env.__VITE_ADDITIONAL_S
 
 export default defineConfig({
   plugins: [react()],
-  // This deployment is mounted beneath the shared hosting domain.
-  base: '/akontidou/',
+  // Vercel publishes dist at the domain root; the app route prefix is handled by React Router.
+  base: '/',
   server: {
     allowedHosts,
   },
