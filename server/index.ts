@@ -7,6 +7,7 @@ import { seoRouter } from './routes/seo';
 
 const isProduction = process.env.NODE_ENV === 'production';
 const port = Number(process.env.PORT ?? 3001);
+const appBasePath = '/akontidou';
 
 const app = express();
 app.disable('x-powered-by');
@@ -24,10 +25,11 @@ async function start() {
   if (isProduction) {
     const dist = path.resolve(process.cwd(), 'dist');
     app.use(
-      '/assets',
+      `${appBasePath}/assets`,
       express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }),
     );
     app.use(
+      appBasePath,
       express.static(dist, {
         index: false,
         setHeaders: (response, filePath) => {
@@ -37,8 +39,11 @@ async function start() {
         },
       }),
     );
-    app.get('*', (_request, response) => {
+    app.get(`${appBasePath}/*`, (_request, response) => {
       response.sendFile(path.join(dist, 'index.html'));
+    });
+    app.get('/', (_request, response) => {
+      response.redirect(308, `${appBasePath}/`);
     });
   } else {
     const { createServer: createViteServer } = await import('vite');
