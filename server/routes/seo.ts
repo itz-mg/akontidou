@@ -5,8 +5,10 @@ export const seoRouter = Router();
 
 function baseUrl(request: Request): string {
   const configured = process.env.SITE_URL?.trim();
-  if (configured) return configured.replace(/\/+$/, '');
-  return `${request.protocol}://${request.get('host')}`;
+  const origin = configured
+    ? configured.replace(/\/+$/, '')
+    : `${request.protocol}://${request.get('host')}`;
+  return `${origin}/akontidou`;
 }
 
 function escapeXml(value: string): string {
