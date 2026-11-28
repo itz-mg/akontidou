@@ -18,7 +18,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ de
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/akontidou">
       <ConsentProvider>
         <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
           <Routes>
