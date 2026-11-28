@@ -17,8 +17,12 @@ const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default:
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 export default function App() {
+  // Support both the preferred subpath and the domain root. The root route
+  // is redirected by Vercel when its routing config is active.
+  const basename = window.location.pathname.startsWith('/akontidou') ? '/akontidou' : '/';
+
   return (
-    <BrowserRouter basename="/akontidou">
+    <BrowserRouter basename={basename}>
       <ConsentProvider>
         <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
           <Routes>
