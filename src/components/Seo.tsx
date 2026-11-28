@@ -7,7 +7,7 @@ const JSON_LD_ID = 'school-structured-data';
 function canonicalBase(): string {
   const configured = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
   if (configured) return configured.replace(/\/+$/, '');
-  return window.location.origin;
+  return `${window.location.origin}/akontidou`;
 }
 
 function setMeta(attr: 'name' | 'property', key: string, value: string) {
