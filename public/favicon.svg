@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ακοντίδου">
+  <rect width="64" height="64" fill="#10263f"/>
+  <path d="M12 46 24.5 18h3.4L40 46h-4.6l-2.9-6.9H19.4L16.5 46Zm8.8-10.6h8.2l-4.1-9.9Z" fill="#f7f3ea"/>
+  <path d="M42 46V32h3.6v2.2c.9-1.7 2.4-2.6 4.4-2.6 2.9 0 4.6 1.9 4.6 5.1V46h-3.7v-8.6c0-1.7-.7-2.6-2.2-2.6-1.5 0-2.6 1.1-2.6 3V46Z" fill="#c6a972"/>
+</svg>

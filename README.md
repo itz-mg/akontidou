@@ -1,0 +1,234 @@
+# Σχολή Ξένων Γλωσσών Ακοντίδου — website
+
+Bilingual (Greek / English) website for **Akontidou School of Foreign Languages**, Πλειάδων 58, 175 62 Παλαιό Φάληρο, τηλ. 210 981 0888.
+
+- **Greek** is the primary language (`/el`), English is a full translation (`/en`).
+- Server-rendered content is not used; the site is a React SPA served by a small **Node.js / Express** server that also exposes a validated contact endpoint and generated `robots.txt` / `sitemap.xml`.
+- No tracking, no analytics, no third-party requests until the visitor consents to the map.
+
+---
+
+## 1. Stack
+
+| Concern | Choice |
+| --- | --- |
+| Runtime | Node.js 20+ (tested on Node 26) |
+| Language | TypeScript (strict) |
+| UI | React 19 + Vite 6 |
+| Routing | React Router 7, `/el` and `/en` trees |
+| Styling | Custom CSS design system (`src/styles/*.css`) with tokens, no utility framework |
+| Motion | Framer Motion, transform-only reveals, `prefers-reduced-motion` respected |
+| Icons | Lucide |
+| Validation | Zod schema shared by browser and server |
+| Server | Express 4, security headers, CSRF/origin check, rate limiting, SMTP or webhook delivery |
+| Fonts | Self-hosted Roboto Condensed (display) + Manrope (text) + Roboto Mono (data), Greek and Latin subsets only |
+
+---
+
+## 2. Commands
+
+```bash
+npm ci            # install from the lockfile
+npm run dev       # development server with HMR on http://localhost:3001
+npm run typecheck # TypeScript, no emit
+npm run build     # typecheck + production build into dist/
+npm start         # serve dist/ + API in production mode (PORT, default 3001)
+npm run preview   # build, then start
+```
+
+`npm run dev` runs Vite in middleware mode inside the Express server, so the API (`/api/contact`), the site and HMR share one port.
+
+---
+
+## 3. Environment
+
+Copy `.env.example` to `.env` (never commit `.env`).
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Server port (default `3001`) |
+| `SITE_URL` | Public origin used for `sitemap.xml` and `robots.txt` |
+| `VITE_SITE_URL` | Public origin baked into the client for canonical, Open Graph and hreflang URLs at build time |
+| `ALLOWED_HOSTS` | Comma-separated hostnames the **dev** server may answer for (preview environments) |
+| `CONTACT_TO` | Mailbox that receives enquiries |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_FROM` | SMTP delivery |
+| `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_TOKEN` | Alternative delivery: POST the enquiry as JSON to a webhook |
+
+### Contact form behaviour
+
+The form is honest about its state:
+
+- `GET /api/contact` returns `{ "configured": false }` until delivery is configured.
+- While unconfigured, the page shows a clear notice, the submit button is disabled, and the phone number is offered instead. **No success message is ever shown without real delivery.**
+- Once `CONTACT_TO` plus either SMTP or a webhook URL are set, the form enables and posts to `POST /api/contact`.
+- Server-side controls: Zod validation, 32 kB JSON limit, `application/json` requirement, same-origin check, honeypot field, 5 submissions per IP per 10 minutes, plain-text email only (no user input in HTML).
+- Keep the mailbox in the school's hands: the school must supply the address before it is configured.
+
+---
+
+## 4. Editing content
+
+All copy lives in two typed dictionaries:
+
+- `src/content/el.ts` — Greek (source of truth for the shape)
+- `src/content/en.ts` — English, typed as `Content`, so a missing or extra key fails the type check
+
+Business facts (address, phone, coordinates, opening hours, routes, rating, map links) are centralised in `src/lib/site.ts`.
+
+### Photography
+
+No authentic school photographs exist yet, so the site uses editorial imagery that never claims to depict the premises or staff. Every image is declared as indicative in its caption or in the section note.
+
+| File | Placement | Source |
+| --- | --- | --- |
+| `hero-books.webp` | Home hero, Open Graph image | *Old books on bookshelf*, Clem Onojeghuo, CC0, via Wikimedia Commons |
+| `about-books.webp` | Home, About split | *Old bookshelf*, Simson Petrol, CC0, via Wikimedia Commons |
+| `reading-room.webp` | Home, photography grid | *Chantilly library study*, public domain, via Wikimedia Commons |
+| `dictionary-pages.webp` | Home grid, story page | *Compact Oxford English Dictionary*, CC BY-SA, via Wikimedia Commons |
+
+To add authentic photography: place optimised files in `public/images/`, replace the matching `<img>` in `src/pages/HomePage.tsx` or `src/pages/StoryPage.tsx`, and update the caption/alt text in `src/content/el.ts` and `en.ts`. A generated still life was tried for the third grid cell and discarded because the model produced garbled lettering on the book cover; that cell is now a typographic plate instead.
+
+Do not state unverified facts. The copy avoids founding year, teacher names, qualifications, prices and exam offerings; it directs those questions to the phone instead.
+
+---
+
+## 5. Structure
+
+```
+src/
+  components/     layout, navigation, sections, ui, forms
+  content/        el.ts, en.ts, typed dictionaries
+  lib/            site facts + routes, i18n context, consent, contact schema
+  pages/          Home, Story, Programme, Method, Contact, Faq, Legal, NotFound
+  styles/         fonts.css, base.css, sections.css, components.css
+server/
+  index.ts        Express app, Vite middleware (dev), static serving (prod)
+  middleware/     security headers, same-origin check, rate limiting
+  routes/         contact API, robots.txt, sitemap.xml
+  services/       SMTP / webhook delivery
+public/
+  fonts/          self-hosted woff2 (Greek + Latin)
+  images/         four editorial photographs (WebP)
+  favicon.svg
+qa/               screenshots captured during verification
+```
+
+---
+
+## 6. SEO
+
+- Unique title and description per page and language.
+- Canonical URL per page, `hreflang` `el` / `en` / `x-default`.
+- Open Graph and Twitter card metadata, with `/images/hero-books.webp` as the social image.
+- `sitemap.xml` generated at request time with hreflang alternates (18 URLs) and `robots.txt` with the sitemap reference.
+- JSON-LD `LanguageSchool` with name, address, telephone, geo, opening hours and languages; `BreadcrumbList` on inner pages.
+- **The Google rating is displayed as visible content only.** `aggregateRating` and `review` are deliberately absent from structured data because Google does not allow self-serving review markup on an organisation's own site.
+- Semantic landmarks, one `h1` per page, descriptive link text, `aria-current` on the active nav item.
+
+---
+
+## 7. Privacy and consent
+
+- Nothing non-essential runs before consent. The only stored preference is the cookie choice (`localStorage`, key `akontidou-cookie-choice-v1`).
+- The Google Maps iframe is mounted only after "Load map" or an "accept optional" choice, so Google receives nothing on a first visit.
+- Both policy pages are marked as templates to be reviewed and completed by the head of the school or a legal adviser — the school's data-protection email and retention period are explicitly "to be completed".
+- The contact form requires an explicit consent checkbox and links to the privacy policy.
+
+---
+
+## 8. Accessibility
+
+- Skip link, semantic landmarks, visible focus rings, 44 px+ touch targets on mobile actions.
+- Accordion uses `aria-expanded` / `aria-controls`; the CEFR explorer is a real tablist with arrow/Home/End keyboard support.
+- Mobile menu is a labelled `dialog` with Escape to close, focus moved to the close button and body scroll locked.
+- Form errors are associated via `aria-describedby`, fields get `aria-invalid`, and status messages live in an `aria-live` region.
+- Motion is transform-only and fully disabled under `prefers-reduced-motion`.
+
+Measured colour contrast (WCAG ratio):
+
+| Pair | Ratio |
+| --- | --- |
+| body ink on ivory | 15.33 |
+| secondary text on ivory | 9.55 |
+| muted text on ivory | 5.44 |
+| gold label on ivory | 4.85 |
+| burgundy error text on ivory | 8.29 |
+| ivory on navy | 14.63 |
+| champagne on navy | 9.23 |
+
+All measured pairs meet WCAG 2.2 AA for normal text.
+
+---
+
+## 9. Verification performed
+
+Run in this workspace on the delivered code:
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | pass |
+| `npm run build` | pass — main JS 490.9 kB (153 kB gzip), CSS 39.3 kB (7.7 kB gzip); secondary pages code-split |
+| Production server smoke test | `/`, `/el`, `/en`, `/en/french`, `/el/i-istoria-mas`, `/el/epikoinonia`, `/el/syxnes-erotiseis`, `/el/politiki-aporritou` all `200`; `/api/nope` `404` |
+| `robots.txt` / `sitemap.xml` | served, 18 URLs, hreflang alternates present |
+| Security headers | CSP, HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `nosniff` present |
+| `POST /api/contact` valid payload | `200`, payload correctly delivered to a local webhook |
+| `POST /api/contact` invalid payload | `400` with per-field errors |
+| Cross-origin `POST` | `403 forbidden_origin` |
+| Honeypot submission | `200` acknowledged, nothing delivered |
+| Rate limit | `429` after 5 submissions from one IP |
+| Overflow at 1440 / 1280 / 900 / 390 px | none (scroll width ≤ viewport at all four) |
+| Navigation and breakpoints | desktop nav appears at 1216 px, mobile action bar below 768 px, verified in computed styles |
+| Language switch | `/el/agglika` → `/en/english`, `<html lang>` updates, translated title |
+| Mobile menu | full-viewport dialog, 7 links, Escape closes, body scroll locked, link navigation works |
+| FAQ accordion | 6 items, `aria-expanded` toggles |
+| CEFR tabs | selection and panel content verified; arrow/Home/End keys implemented |
+| Cookie consent | banner shown on first visit, persists choice, map iframe only after consent |
+| Inputs | no unlabelled form controls; one `h1` per page; header/main/footer/nav landmarks present |
+| Console | no application errors. Development-only HMR WebSocket timeout appears because the cloud preview proxies the page but not Vite's HMR socket; it does not occur in the production build |
+| Forbidden name scan | no occurrence of "Αναστασία"/"Anastasia" anywhere in the project |
+| Visual review | redesigned screenshots in `qa/` at 1440 px, 900 px and 390 px for home, hero, photography grid, testimonials, story, method, FAQ, programme and contact, plus the mobile menu |
+| Typography floor | every `font-size` in the three stylesheets is ≥ 14 px (checked by grep after the rewrite) |
+| Greek coverage | Roboto Condensed, Manrope and Roboto Mono all ship Greek subsets; Oswald and IBM Plex Mono were rejected because they do not |
+
+**Not performed** (reported as limitations, not passes): Lighthouse scoring (no Chrome/Lighthouse in this environment), screen-reader walkthrough, Safari/Firefox testing, automated axe scan, and a live test of the map iframe rendering (Google's embed is blocked by some networks; the consent gate and fallback link work regardless). The full-page screenshots in `qa/` were captured with browser automation; hover, focus and scroll transitions were inspected only through computed styles and DOM state.
+
+---
+
+## 10. Missing information required from the school
+
+The site is deliberately built so these can be added without redesign:
+
+1. **Founding year** — the copy says only "δεκαετίες", never a year.
+2. **Owner biography and qualifications** for Έλενα Ακοντίδου (the owner card has room for one paragraph).
+3. **Teacher team**: names, qualifications, native-speaker status, permission to publish photos.
+4. **Examinations actually supported** this year (Cambridge / Michigan / DELF / DALF levels).
+5. **Timetable, group sizes and fees** — deliberately absent; the FAQ points to the phone.
+6. **Email address** for enquiries — required before the contact form can be enabled.
+7. **Data-protection contact and retention period** for the privacy policy.
+8. **Logo and authentic photographs** (classrooms, events, certificates) with written permission.
+9. **Social profiles**, if any exist — none are linked.
+10. **Address confirmation**: the site uses Πλειάδων **58** (municipal listing); Google Maps shows "48" for the same place. Please confirm which is correct.
+11. Approval of the two policy pages by the school or its legal adviser.
+
+---
+
+## 11. Known limitations
+
+- The contact form is intentionally inactive until `CONTACT_TO` and an SMTP/webhook destination are configured.
+- Meta tags and structured data are applied client-side. Google renders JavaScript, but a pre-rendering/SSR step would be more robust for social crawlers.
+- The Google Maps embed uses the keyless `output=embed` endpoint; there is no paid Maps API key.
+- Rate limiting is per process and in memory — correct for a single Node instance.
+- The site needs a Node runtime. `dist/` alone is static, but the contact API is Express-based, so a static-only host or Cloudflare Workers would require porting `server/routes/contact.ts`.
+- No analytics by design; adding one later requires a new consent category and an update to the cookie policy.
+
+---
+
+## 12. Design notes
+
+The redesign is built as a typeset academic publication rather than a component library.
+
+- **Palette (exact):** paper `#F8F7F3`, white `#FFFFFF`, ink `#172C42`, navy `#193650`, accent `#527B98`, accent-dark `#315A78`, surface `#EAEFF1`, surface-warm `#F0EDE6`, muted `#596675`, line `rgba(23,44,66,.18)`, highlight `#C4A879`. No gradients, glass, blobs or pill controls; every radius is 0.
+- **Type:** the brief specified Oswald, Manrope and IBM Plex Mono, but Oswald and IBM Plex Mono contain no Greek glyphs, which a Greek-primary site cannot accept. The closest Greek-capable equivalents are used instead: **Roboto Condensed** for uppercase display, **Manrope** for body copy and **Roboto Mono** for data, all self-hosted with separate Greek and Latin subsets. No text falls below 14 px.
+- **Structure:** a fixed 76 px header that is transparent over the hero and becomes paper-coloured after 40 px of scroll; a full-bleed photographic hero with one flat navy overlay; a navy four-item information band; an asymmetric about split; distinct white English and muted-blue French sections with a horizontal CEFR register; four ruled principles; an editorial testimonial spread; a full-width photography grid; and a navy contact band and footer. Sections run edge to edge where the composition calls for it, inside a 1320 px measure otherwise.
+- **Motion:** hero lines rise 16 px over 700 ms, the hero image settles from 1.03 over 1.4 s, sections reveal 18 px on entry, underlines animate and photographs scale 1.02 on hover. All of it is disabled under `prefers-reduced-motion`.
+- **Imagery:** editorial book and library photography instead of invented school photos, with an explicit “indicative images” note in the gallery.
