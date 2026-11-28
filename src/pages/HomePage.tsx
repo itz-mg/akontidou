@@ -9,7 +9,8 @@ import { useLocale } from '../lib/i18n';
 export function HomePage() {
   const { locale, copy, href } = useLocale();
   const home = copy.home;
-  const galleryImages = ['/images/reading-room.webp', '/images/dictionary-pages.webp'];
+  const assetBase = import.meta.env.BASE_URL;
+  const galleryImages = [`${assetBase}images/reading-room.webp`, `${assetBase}images/dictionary-pages.webp`];
   const gallerySizes = [
     { width: 1200, height: 900 },
     { width: 1100, height: 760 },
@@ -22,7 +23,7 @@ export function HomePage() {
       <section className="hero">
         <div className="hero__media">
           <img
-            src="/images/hero-books.webp"
+            src={`${assetBase}images/hero-books.webp`}
             alt={copy.hero.imageAlt}
             width={1800}
             height={1013}
@@ -95,7 +96,7 @@ export function HomePage() {
             <figure>
               <div className="about__figure">
                 <img
-                  src="/images/about-books.webp"
+                  src={`${assetBase}images/about-books.webp`}
                   alt={home.intro.imageAlt}
                   width={900}
                   height={1125}
