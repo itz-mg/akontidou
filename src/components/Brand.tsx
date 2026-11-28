@@ -10,8 +10,6 @@ export function Brand() {
       <img
         src="/images/akontidou-logo-nobg.png"
         alt={locale === 'el' ? 'Ακοντίδου' : 'Akontidou'}
-        width={120}
-        height={36}
         decoding="async"
         style={{ maxWidth: '100%' }}
       />
