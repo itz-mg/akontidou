@@ -1,4 +1,4 @@
-# Σχολή Ξένων Γλωσσών Ακοντίδου — website
+# Σχολή Ξένων Γλωσσών Ακοντίδου
 
 Bilingual (Greek / English) website for **Akontidou School of Foreign Languages**, Πλειάδων 58, 175 62 Παλαιό Φάληρο, τηλ. 210 981 0888.
 
