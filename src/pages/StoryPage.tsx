@@ -16,7 +16,7 @@ export function StoryPage() {
       <figure>
         <div className="story-figure">
           <img
-            src="/images/dictionary-pages.webp"
+            src={`${import.meta.env.BASE_URL}images/dictionary-pages.webp`}
             alt={
               locale === 'el'
                 ? 'Ανοιχτό λεξικό με στήλες κειμένου — ενδεικτική εικόνα'
