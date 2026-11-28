@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/akontidou/",
+      "permanent": false
+    },
+    {
+      "source": "/akontidou",
+      "destination": "/akontidou/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/akontidou/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/akontidou/fonts/(.*)",
+      "destination": "/fonts/$1"
+    },
+    {
+      "source": "/akontidou/images/(.*)",
+      "destination": "/images/$1"
+    },
+    {
+      "source": "/akontidou/favicon.svg",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/akontidou/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
