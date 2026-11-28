@@ -11,7 +11,7 @@ export function Brand() {
         src="/images/akontidou-logo-nobg.png"
         alt={locale === 'el' ? 'Ακοντίδου' : 'Akontidou'}
         decoding="async"
-        style={{ maxWidth: '80%' }}
+        style={{ maxWidth: '70%' }}
       />
       <span className="brand__sub" style={{ display: 'none' }}>{locale === 'el' ? 'Σχολή Ξένων Γλωσσών · Παλαιό Φάληρο' : 'School of Foreign Languages · Palaio Faliro'}</span>
     </Link>
