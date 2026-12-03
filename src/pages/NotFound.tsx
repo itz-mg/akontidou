@@ -11,13 +11,13 @@ export function NotFound() {
       <div className="panel-dots mx-3 mb-3 flex flex-col items-center rounded-[20px] px-5 py-20 text-center md:py-28">
         <div className="flex flex-wrap justify-center gap-2" aria-hidden>
           <Pill tone="sprout" size="lg" className="-rotate-6">
-            ¿Perdón?
+            Hello?
           </Pill>
           <Pill tone="lilac" size="lg" className="rotate-3">
-            Pardon ?
+            Bonjour ?
           </Pill>
           <Pill tone="sky" size="lg" className="-rotate-2">
-            Wie bitte?
+            Γεια σας;
           </Pill>
         </div>
         <h1 className="mt-8 text-[clamp(30px,3.6vw,48px)] font-semibold tracking-[-0.03em] text-ink">{NOT_FOUND.title}</h1>

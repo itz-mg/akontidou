@@ -1,18 +1,16 @@
-import { Menu, X } from 'lucide-react'
+import { Menu, Phone, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 
-import { NAV } from '../content'
+import { NAV, SITE } from '../content'
 import { cx } from '../lib/cx'
-import { useStore } from '../lib/store'
 import { useFocusTrap } from '../lib/useFocusTrap'
 import { Button } from './Button'
 import { Logo } from './Logo'
 
 /** The bar along the top of the white window card. */
 export function Nav() {
-  const { student } = useStore()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
@@ -34,12 +32,12 @@ export function Nav() {
         ))}
       </nav>
       <div className="flex items-center gap-1.5">
-        <Link to="/account" className="hidden h-9 items-center rounded-[10px] px-3 text-[14px] text-ink-2 hover:bg-panel hover:text-ink sm:inline-flex">
-          {student ? 'My lessons' : 'Log in'}
+        <Link to="/contact" className="hidden h-9 items-center rounded-[10px] px-3 text-[14px] text-ink-2 hover:bg-panel hover:text-ink sm:inline-flex">
+          Contact
         </Link>
         <span className="hidden sm:inline-flex">
-          <Button to="/trial" variant="dark" size="sm">
-            Book a free trial
+          <Button href={SITE.phoneHref} variant="dark" size="sm" icon={<Phone className="size-3.5" aria-hidden />}>
+            {SITE.phone}
           </Button>
         </span>
         <button
@@ -52,12 +50,12 @@ export function Nav() {
           <Menu className="size-5" aria-hidden />
         </button>
       </div>
-      <AnimatePresence>{open && <MenuDrawer onClose={() => setOpen(false)} signedIn={!!student} />}</AnimatePresence>
+      <AnimatePresence>{open && <MenuDrawer onClose={() => setOpen(false)} />}</AnimatePresence>
     </header>
   )
 }
 
-function MenuDrawer({ onClose, signedIn }: { onClose: () => void; signedIn: boolean }) {
+function MenuDrawer({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   useFocusTrap(ref, true, onClose)
   return (
@@ -82,7 +80,7 @@ function MenuDrawer({ onClose, signedIn }: { onClose: () => void; signedIn: bool
             </button>
           </div>
           <nav aria-label="Mobile" className="mt-6 flex flex-col">
-            {[...NAV, { label: 'Placement test', to: '/placement' }, { label: 'Contact', to: '/contact' }, { label: signedIn ? 'My lessons' : 'Log in', to: '/account' }].map((n) => (
+            {[...NAV, { label: 'Contact', to: '/contact' }].map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
@@ -92,8 +90,8 @@ function MenuDrawer({ onClose, signedIn }: { onClose: () => void; signedIn: bool
               </NavLink>
             ))}
           </nav>
-          <Button to="/trial" variant="primary" size="lg" className="mt-auto w-full">
-            Book a free trial
+          <Button href={SITE.phoneHref} variant="primary" size="lg" className="mt-auto w-full" icon={<Phone className="size-4" aria-hidden />}>
+            {SITE.phone}
           </Button>
         </div>
       </motion.div>

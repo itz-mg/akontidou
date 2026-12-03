@@ -13,48 +13,49 @@
   --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
 
-  /* Stage */
-  --color-stage: #a983ee;
-  --color-stage-deep: #9168e0;
-  --color-stage-dot: #b897f2;
-  --color-wordmark: #ecdcfd;
+  /* Stage: the school's deep navy, from the Akontidou palette. */
+  --color-stage: #1c3a5c;
+  --color-stage-deep: #142b45;
+  --color-stage-dot: #2b4b6d;
+  --color-wordmark: #eaeff1;
 
-  /* Surfaces */
+  /* Surfaces: paper, white and warm stone. */
   --color-card: #ffffff;
-  --color-panel: #f7f7f9;
-  --color-panel-2: #efeff3;
-  --color-line: #e6e6ec;
-  --color-line-strong: #d4d4de;
+  --color-panel: #f8f7f3;
+  --color-panel-2: #eaeff1;
+  --color-line: #e2e1da;
+  --color-line-strong: #cfcec6;
 
-  /* Type */
-  --color-ink: #14152b;
-  --color-ink-2: #2b2d45;
-  --color-muted: #5f6276;
-  --color-faint: #8a8d9e;
+  /* Type: ink navy, muted and faint. */
+  --color-ink: #172c42;
+  --color-ink-2: #2b4257;
+  --color-muted: #596675;
+  --color-faint: #7d8792;
 
-  /* Accent: cobalt. accent-ink is the text-safe shade (AA on white and panel). */
-  --color-accent: #2557d6;
-  --color-accent-ink: #1f4cc4;
-  --color-accent-hover: #1c46b6;
-  --color-accent-soft: #e5ecfc;
+  /* Accent: muted slate blue. accent-ink is the text-safe shade (AA on white). */
+  --color-accent: #527b98;
+  --color-accent-ink: #315a78;
+  --color-accent-hover: #436b87;
+  --color-accent-soft: #e4edf3;
 
-  /* Pastels */
-  --color-sprout: #e3fbc8;
-  --color-sprout-deep: #b9ec84;
-  --color-sprout-ink: #2f5a0c;
-  --color-lilac: #ebdcfc;
-  --color-lilac-deep: #cdb1f6;
-  --color-lilac-ink: #5a2fae;
-  --color-sky: #d6e4f7;
-  --color-sky-deep: #a8c6ef;
-  --color-sky-ink: #1d4a8f;
-  --color-sun: #fff1b8;
+  /* Pastels: warm sand, cool surface, pale stone blue and a highlight tint. */
+  --color-sprout: #f0ede6;
+  --color-sprout-deep: #ddd2bd;
+  --color-sprout-ink: #4a3c22;
+  --color-lilac: #eaeff1;
+  --color-lilac-deep: #cbdbe4;
+  --color-lilac-ink: #24465c;
+  --color-sky: #dbe7ee;
+  --color-sky-deep: #a9c5d7;
+  --color-sky-ink: #1b3f58;
+  --color-sun: #f3e7cd;
+  --color-highlight: #c4a879;
 
   /* Status */
-  --color-danger: #c22f3c;
-  --color-danger-soft: #fde8ea;
-  --color-success: #1f7a3f;
-  --color-success-soft: #e2f6e8;
+  --color-danger: #a8392f;
+  --color-danger-soft: #f7e3df;
+  --color-success: #2f6b46;
+  --color-success-soft: #e3efe7;
 
   /* Radii (squircle-sized) */
   --radius-xs: 8px;

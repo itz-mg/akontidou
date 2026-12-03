@@ -17,17 +17,17 @@ export function Hero() {
         <motion.div {...rise(0)}>
           <Badge>{HERO.badge}</Badge>
         </motion.div>
-        <motion.h1 {...rise(0.06)} id="hero-title" className="mt-5 max-w-[22ch] text-[clamp(34px,3.45vw,52px)] leading-[1.18] font-semibold tracking-[-0.025em] text-balance text-ink">
-          {HERO.titleA} <span className="text-accent-ink">{HERO.highlightA}</span>, {HERO.titleB} <span className="text-accent-ink">{HERO.highlightB}</span>
+        <motion.h1 {...rise(0.06)} id="hero-title" className="mt-5 max-w-[22ch] text-[clamp(28px,3vw,44px)] leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink">
+          {HERO.titleA} <span className="text-accent-ink">{HERO.highlightA}</span> {HERO.titleB} <span className="text-accent-ink">{HERO.highlightB}</span>
         </motion.h1>
         <motion.p {...rise(0.12)} className="mt-5 max-w-[58ch] text-[clamp(16px,1.25vw,18px)] leading-[1.45] text-pretty text-muted">
           {HERO.body}
         </motion.p>
         <motion.div {...rise(0.18)} className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          <Button to="/method" variant="ghost" size="md" className="text-[16.5px]">
+          <Button to={HERO.secondaryTo} variant="ghost" size="md" className="text-[16.5px]">
             {HERO.secondary}
           </Button>
-          <Button to="/trial" variant="primary" size="md" className="text-[16.5px]" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+          <Button to={HERO.primaryTo} variant="primary" size="md" className="text-[16.5px]" iconRight={<ArrowRight className="size-4" aria-hidden />}>
             {HERO.primary}
           </Button>
         </motion.div>

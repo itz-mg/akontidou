@@ -1,62 +1,40 @@
-# Lingotree: language school site
+# Akontidou School of Foreign Languages — site
 
-A playful, lilac-staged site for a language school: a giant sticker wordmark,
-a white window card that holds every page, and a heap of draggable feature
-tags in the hero. Ten screens, all working:
+The school's site: English and French in Palaio Faliro, from A1 to C2, for
+children, teenagers and adults. The design system comes from the Lingotree
+template (lilac-free navy stage, sticker wordmark, white window card, squircle
+radii); the palette, information and photography come from the school.
 
 | Route | Screen |
 | --- | --- |
-| `/` | Home: hero with draggable tag pile, stats, languages, how it works, feature bento (playable pronunciation lab), teachers, reviews marquee, CTA |
-| `/courses` | Catalogue with search and language, level and format filters (kept in the URL), save to My lessons |
-| `/courses/:slug` | Course page: outcomes, syllabus, teacher, group picker and enrolment modal |
-| `/method` | Teaching method, a week at the school, CEFR level tabs |
-| `/teachers` | Teacher grid with language filter and a profile modal (`?teacher=slug`) |
-| `/pricing` | Plans with monthly / by-term toggle, comparison table, FAQ |
-| `/placement` | Twelve-question can-do placement test, scored by the Worker, result saved |
-| `/trial` | Three-step free-trial booking: language and level, place and time, details |
-| `/account` | My lessons: device sign-in, bookings with cancel, level, speaking-plan ticks, saved courses |
-| `/contact` | Contact form, school details and an illustrated map |
-| `/styleguide` | The design system, rendered by the real components |
+| `/` | Home: hero with draggable tag pile, school facts, introduction from the head of school, programmes, the four principles, school photography, call CTA |
+| `/courses` | Both programmes compared, plus the full English class ladder (Baby Language to Proficiency) |
+| `/courses/english` | English programme: what it covers, A1–C2 levels, class ladder, certificates, who it is for |
+| `/courses/french` | French programme: what it covers, A1–C2 levels, certificates, who it is for |
+| `/method` | The five principles, how enrolment starts, CEFR levels |
+| `/story` | The school, its philosophy, its space and its people |
+| `/faq` | The questions families ask most |
+| `/contact` | Contact form, phone, address, opening hours, Google rating and the school on the map |
 
 Anything else shows the 404 page.
 
 ## Where things live
 
-- **Copy and seed data**: `src/content.ts` (every string, languages, courses,
-  teachers, plans, FAQ, placement questions, hero tag positions).
-- **Tokens and keyframes**: `src/styles.css` (`@theme static`). Colours,
-  radii, shadows, easing and durations; the `wordmark`, `stage-dots` and
-  `panel-dots` utilities.
+- **School details and copy**: `src/content.ts` — name, owner, phone, address,
+  hours, Google rating, programmes, the English class ladder, CEFR levels,
+  FAQ and page copy. Nothing on the site should contradict it.
+- **Palette and tokens**: `src/styles.css` (`@theme static`). Paper `#f8f7f3`,
+  ink `#172c42`, navy stage `#193650`, slate accent `#527b98`, warm sand
+  `#f0ede6`, highlight `#c4a879`.
 - **Components**: `src/components/` (Button, Pill/Chip/Badge, Field controls,
-  Segmented, Accordion, Modal, Toast, EmptyState, Skeleton, FitWord, Mark,
-  PillPile, cards, PageShell, Nav, Footer).
+  Accordion, FitWord, Mark, PillPile, PageShell, Nav, Footer).
 - **Screens**: `src/pages/`.
-- **Images**: every image goes through `IMAGES` in `src/lib/images.ts`. The
-  files in `public/images/` are generated placeholders; replace them with your
-  own photography (same file names) or point the keys at new URLs.
-- **Visitor state**: `src/lib/store.tsx` keeps sign-in, bookings, placement
-  result, saved courses and plan ticks in `localStorage` (`lingotree:v1`).
-
-## Worker routes
-
-`src/worker/index.ts`, validated with the same rules as the forms
-(`src/shared/validation.ts`, `src/shared/slots.ts`):
-
-| Route | Body | Returns |
-| --- | --- | --- |
-| `GET /api/health` | | `{ ok: true }` |
-| `GET /api/courses` | | course summaries |
-| `POST /api/trial` | language, level, format, date, time, name, email, phone?, goal? | 201 `{ ref }` or 422 field errors |
-| `POST /api/enrol` | course, session, name, email | 201 `{ ref }`; 422 when the group is full |
-| `POST /api/placement` | language, answers (12 × 0/1/2) | `{ level, score, max }` |
-| `POST /api/contact` | name, email, topic, message | 201 `{ ref }` |
-| `POST /api/subscribe` | email | `{ ok: true }` |
-| `POST /api/signin` | name, email | the normalised student |
-
-Bad JSON returns 400, invalid fields 422, unknown `/api/*` a JSON 404. Nothing
-is stored server-side: connect the routes to your booking system, an email
-provider or a D1 table, and swap the device sign-in for Sign in with Freebuff
-when you add real accounts.
+- **Images**: every image goes through `IMAGES` in `src/lib/images.ts`; the
+  files are in `public/images/`.
+- **API**: `src/worker/index.ts` exposes `GET /api/health` and
+  `POST /api/contact` (`{ name, email, topic, message }` → 201 `{ ref }`), with
+  the shared rules in `src/shared/validation.ts`. Messages are validated but
+  not stored: connect the route to an email provider or a D1 table.
 
 ## Develop
 
@@ -66,5 +44,3 @@ bun run dev        # http://localhost:5329
 bun run typecheck
 bun run build
 ```
-
-The style guide is at `/styleguide` and linked from the footer.
