@@ -204,6 +204,7 @@ a {
 }
 
 .site-header[data-variant='overlay'] :focus-visible,
+.site-header[data-variant='solid'] :focus-visible,
 .site-footer :focus-visible,
 .on-dark :focus-visible {
   outline-color: var(--highlight);
@@ -458,10 +459,12 @@ a {
   border-bottom-color: rgba(248, 247, 243, 0.22);
 }
 
+/* The header is navy in both variants, so the white-lettered logo stays
+   visible whether it sits over the dark hero photo or on its own. */
 .site-header[data-variant='solid'] {
-  background: var(--paper);
-  color: var(--ink);
-  border-bottom-color: var(--line);
+  background: var(--navy);
+  color: var(--paper);
+  border-bottom-color: var(--line-on-dark);
 }
 
 .header__inner {
@@ -600,8 +603,8 @@ a {
 }
 
 .site-header[data-variant='solid'] .header__call:hover {
-  background: var(--navy);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .menu-toggle {
@@ -614,12 +617,13 @@ a {
   color: inherit;
 }
 
+/* Dark like the header, so the white-lettered logo stays visible here too. */
 .mobile-menu {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--navy);
+  color: var(--paper);
   display: flex;
   flex-direction: column;
   padding: 0 var(--gutter) 32px;
@@ -643,7 +647,7 @@ a {
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-h);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-on-dark);
 }
 
 .mobile-menu__nav {
@@ -655,14 +659,14 @@ a {
   align-items: baseline;
   gap: 14px;
   padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-on-dark);
   font-family: var(--font-display);
   font-size: clamp(30px, 8vw, 42px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--paper);
   text-decoration: none;
 }
 
@@ -670,12 +674,12 @@ a {
   font-family: var(--font-mono);
   font-size: 14px;
   letter-spacing: 0.12em;
-  color: var(--muted);
+  color: rgba(248, 247, 243, 0.72);
   min-width: 18px;
 }
 
 .mobile-menu__link[aria-current='page'] {
-  color: var(--accent-dark);
+  color: var(--highlight);
 }
 
 .mobile-menu__lang {
@@ -687,7 +691,7 @@ a {
   font-size: 14px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .mobile-menu__foot {
@@ -696,12 +700,22 @@ a {
   display: grid;
   gap: 10px;
   font-size: 14px;
-  color: var(--muted);
+  color: rgba(248, 247, 243, 0.72);
 }
 
 .mobile-menu__foot .btn {
   justify-self: start;
   margin-bottom: 8px;
+  /* Plain .btn is navy-on-navy here; use the paper treatment instead. */
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.mobile-menu__foot .btn:hover {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  color: var(--ink);
 }
 
 @media (min-width: 62rem) {
