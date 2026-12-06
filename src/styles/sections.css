@@ -1767,6 +1767,43 @@
   margin-top: 12px;
 }
 
+/* Real team photo, above the teacher cards. */
+.teachers__photo {
+  margin-top: 24px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sticker-sm);
+}
+
+.teachers__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.teachers__photo figcaption {
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--paper);
+}
+
+/* Moments gallery on the Story page (reuses the .gallery grid). */
+.moments {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.moments .gallery__grid {
+  margin-top: 24px;
+}
+
 @media (min-width: 60rem) {
   .teachers__grid {
     /* Four teachers sit in a 2 × 2 grid. */

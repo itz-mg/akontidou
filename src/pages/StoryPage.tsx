@@ -4,6 +4,14 @@ import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { ContactBand } from '../components/ContactBand';
 import { useLocale } from '../lib/i18n';
+import { storyPhotos } from '../lib/photos-story';
+
+/** Moments gallery images, in the same order as story.moments.items. */
+const momentImages = [
+  { src: storyPhotos.moments.bamboo, width: 799, height: 714 },
+  { src: storyPhotos.moments.pizza, width: 800, height: 800 },
+  { src: storyPhotos.moments.rainbows, width: 800, height: 650 },
+] as const;
 
 export function StoryPage() {
   const { locale, copy } = useLocale();
@@ -18,20 +26,16 @@ export function StoryPage() {
       <figure>
         <div className="story-figure">
           <img
-            src={`${import.meta.env.BASE_URL}images/dictionary-pages.webp`}
-            alt={
-              locale === 'el'
-                ? 'Ανοιχτό λεξικό με στήλες κειμένου — ενδεικτική εικόνα'
-                : 'An open dictionary with columns of text — indicative image'
-            }
-            width={1100}
-            height={760}
+            src={storyPhotos.certificates}
+            alt={story.figureAlt}
+            width={1080}
+            height={568}
             loading="lazy"
             decoding="async"
           />
         </div>
         <figcaption className="container about__caption">
-          {locale === 'el' ? 'Ενδεικτική εικόνα' : 'Indicative image'}
+          {story.figureCaption}
         </figcaption>
       </figure>
 
@@ -57,6 +61,17 @@ export function StoryPage() {
                 {teachers.title}
               </h2>
               <p className="teachers__intro">{teachers.intro}</p>
+              <figure className="teachers__photo">
+                <img
+                  src={storyPhotos.team}
+                  alt={teachers.photoAlt}
+                  width={900}
+                  height={1018}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{teachers.photoCaption}</figcaption>
+              </figure>
               <div className="teachers__grid">
                 {teachers.members.map((member) => (
                   <article className="teacher-card" key={member.name}>
@@ -78,6 +93,37 @@ export function StoryPage() {
                       </a>
                     ) : null}
                   </article>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section className="moments" aria-labelledby="moments-title">
+              <p className="eyebrow">{story.moments.eyebrow}</p>
+              <h2 id="moments-title" className="teachers__title">
+                {story.moments.title}
+              </h2>
+              <div className="gallery__grid">
+                {story.moments.items.map((item, index) => (
+                  <figure
+                    className={`gallery__cell${index === 0 ? ' gallery__cell--lead' : ''}`}
+                    key={item.caption}
+                  >
+                    <span className="gallery__item">
+                      <img
+                        src={momentImages[index].src}
+                        alt={item.alt}
+                        width={momentImages[index].width}
+                        height={momentImages[index].height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <figcaption className="gallery__caption">
+                      <span>{item.caption}</span>
+                    </figcaption>
+                  </figure>
                 ))}
               </div>
             </section>

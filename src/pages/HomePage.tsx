@@ -5,11 +5,11 @@ import { Reveal } from '../components/Reveal';
 import { LevelExplorer } from '../components/LevelExplorer';
 import { ContactBand } from '../components/ContactBand';
 import { useLocale } from '../lib/i18n';
+import { homePhotos } from '../lib/photos-home';
 
 export function HomePage() {
   const { locale, copy, href } = useLocale();
   const home = copy.home;
-  const assetBase = import.meta.env.BASE_URL;
 
   return (
     <>
@@ -18,10 +18,10 @@ export function HomePage() {
       <section className="hero">
         <div className="hero__media">
           <img
-            src={`${assetBase}images/hero-books.webp`}
+            src={homePhotos.hero}
             alt={copy.hero.imageAlt}
-            width={1800}
-            height={1013}
+            width={1080}
+            height={608}
             fetchPriority="high"
             decoding="async"
           />
@@ -100,7 +100,7 @@ export function HomePage() {
             <figure>
               <div className="about__figure">
                 <img
-                  src={`${assetBase}images/about-books.webp`}
+                  src={homePhotos.about}
                   alt={home.intro.imageAlt}
                   width={900}
                   height={1125}

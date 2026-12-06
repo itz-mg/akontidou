@@ -17,10 +17,15 @@
  * confirm the Greek spelling with the school.
  * Contact details, names and the English class ladder (class names,
  * levels and ages) are real and must not be replaced. Anything that
- * could not be verified — fees, timetables, teacher photographs
- * (the teachers' profiles are private; no usable public photo was
- * found), French exam boards, an email address — is deliberately left
- * to the phone (210 981 0888), never invented.
+ * could not be verified — fees, timetables, French exam boards, an
+ * email address — is deliberately left to the phone (210 981 0888),
+ * never invented. The photographs are real ones from the school's own
+ * public Instagram (@akontidou_school), embedded as data URIs in
+ * src/lib/photos-home.ts and src/lib/photos-story.ts because the
+ * GitHub connector cannot push binary files; see README §4. Two of
+ * them show identifiable people (the team selfie; first names on the
+ * rainbow crafts) and need the school's explicit approval before
+ * this branch is merged.
  */
 
 export const el = {
@@ -107,7 +112,7 @@ export const el = {
     primary: 'Τα προγράμματά μας',
     secondary: 'Επικοινωνία',
     meta: 'Παλαιό Φάληρο · Αθήνα',
-    imageAlt: 'Παλιά βιβλία με χρυσοτυπίες σε σκούρο ράφι βιβλιοθήκης',
+    imageAlt: 'Χειροποίητα ζωάκια-αλφάβητο της Pre Junior πάνω σε θρανίο — στη σχολή μας',
   },
   band: {
     items: [
@@ -146,8 +151,8 @@ export const el = {
       link: 'Η ιστορία της σχολής',
       signature: 'Έλενα Ακοντίδου',
       signatureRole: 'Υπεύθυνη σχολής',
-      imageAlt: 'Στοίβες βιβλίων δεμένες με σπάγκο σε ξύλινο ράφι',
-      caption: 'Ενδεικτική εικόνα',
+      imageAlt: 'Ο Yeti, η μασκότ της τάξης, μέσα στην τάξη μας',
+      caption: 'Ο Yeti μας, στην τάξη',
     },
     programmes: {
       eyebrow: 'Προγράμματα',
@@ -217,6 +222,9 @@ export const el = {
     eyebrow: 'Η ιστορία μας',
     title: 'Μια σχολή της γειτονιάς, με κέφι.',
     lead: 'Δέκα σχολικά χρόνια πριν ανοίξαμε την πόρτα με ένα όνειρο: έναν χώρο όπου τα παιδιά μαθαίνουν, εξελίσσονται και πιστεύουν στον εαυτό τους. Το όνειρο συνεχίζεται!',
+    figureAlt:
+      'Πτυχία ECCE του Michigan και συγχαρητήριες επιστολές απλωμένα σε ξύλινο τραπέζι',
+    figureCaption: 'Τα πτυχία μας — Michigan ECCE, Οκτώβριος 2026',
     sections: [
       {
         title: 'Δέκα χρόνια — και συνεχίζουμε',
@@ -236,6 +244,8 @@ export const el = {
       title: 'Οι δασκάλες μας',
       intro:
         'Τέσσερις δασκάλες, τέσσερις διαφορετικές ιστορίες — και μία κοινή αγάπη: να βλέπουν τα παιδιά να μιλάνε μια ξένη γλώσσα σαν να είναι δική τους.',
+      photoAlt: 'Οι τέσσερις δασκάλες της σχολής σε selfie',
+      photoCaption: 'Η ομάδα μας — Έλενα, Λόρι, Ζωή και Ιωάννα',
       members: [
         {
           initials: 'ΕΑ',
@@ -264,6 +274,24 @@ export const el = {
           role: 'Δασκάλα',
           bio: 'Η τέταρτη δασκάλα της ομάδας μας. Το επώνυμο και η ειδικότητά της θα προστεθούν εδώ μόλις μας τα επιβεβαιώσει η σχολή — μέχρι τότε, θα τη γνωρίσεις από κοντά, ένα απόγευμα στην Πλειάδων 48.',
           instagram: null,
+        },
+      ],
+    },
+    moments: {
+      eyebrow: 'Στιγμές από τη σχολή',
+      title: 'Μικρές στιγμές, μεγάλη χαρά.',
+      items: [
+        {
+          alt: 'Ο πάντα Bamboo και το κουτί "English with Bamboo" στη γωνιά της τάξης',
+          caption: 'Ο Bamboo ήρθε στην A Junior',
+        },
+        {
+          alt: 'Χάρτινο παιχνίδι "Grammar Pizza Party" με φέτες πίτσας "is" και "are"',
+          caption: 'Grammar Pizza Party',
+        },
+        {
+          alt: 'Χειροποίητα ουράνια τόξα των Junior στολισμένα στην πόρτα της τάξης',
+          caption: 'Όταν βρέχει, ψάχνουμε ουράνια τόξα',
         },
       ],
     },

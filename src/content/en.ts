@@ -17,10 +17,15 @@
  * confirm the Greek spelling with the school.
  * Contact details, names and the English class ladder (class names,
  * levels and ages) are real and must not be replaced. Anything that
- * could not be verified — fees, timetables, teacher photographs
- * (the teachers' profiles are private; no usable public photo was
- * found), French exam boards, an email address — is deliberately left
- * to the phone (+30 210 981 0888), never invented.
+ * could not be verified — fees, timetables, French exam boards, an
+ * email address — is deliberately left to the phone (+30 210 981 0888),
+ * never invented. The photographs are real ones from the school's own
+ * public Instagram (@akontidou_school), embedded as data URIs in
+ * src/lib/photos-home.ts and src/lib/photos-story.ts because the
+ * GitHub connector cannot push binary files; see README §4. Two of
+ * them show identifiable people (the team selfie; first names on the
+ * rainbow crafts) and need the school's explicit approval before
+ * this branch is merged.
  */
 import type { Content } from './el';
 
@@ -108,7 +113,7 @@ export const en: Content = {
     primary: 'Our programmes',
     secondary: 'Contact',
     meta: 'Palaio Faliro · Athens',
-    imageAlt: 'Old gold-tooled books on a dark library shelf',
+    imageAlt: 'Pre Junior’s handmade animal alphabet (A–H) on a desk — at our school',
   },
   band: {
     items: [
@@ -147,8 +152,8 @@ export const en: Content = {
       link: 'The story of the school',
       signature: 'Elena Akontidou',
       signatureRole: 'Head of school',
-      imageAlt: 'Stacks of books tied with string on a wooden shelf',
-      caption: 'Indicative image',
+      imageAlt: 'Yeti, our class mascot, inside our classroom',
+      caption: 'Our Yeti, in class',
     },
     programmes: {
       eyebrow: 'Programmes',
@@ -218,6 +223,9 @@ export const en: Content = {
     eyebrow: 'Our story',
     title: 'A neighbourhood school, with spark.',
     lead: 'Ten school years ago, we opened our doors with a dream: a place where children learn, grow and believe in themselves. The dream goes on!',
+    figureAlt:
+      'Michigan ECCE certificates and congratulation letters fanned out on a wooden table',
+    figureCaption: 'Our certificates — Michigan ECCE, October 2026',
     sections: [
       {
         title: 'Ten years — and counting',
@@ -237,6 +245,8 @@ export const en: Content = {
       title: 'Our teachers',
       intro:
         'Four teachers, four different stories — and one shared love: watching children speak a foreign language as if it were their own.',
+      photoAlt: 'The school’s four teachers in a selfie',
+      photoCaption: 'Our team — Elena, Lori, Zoi and Ioanna',
       members: [
         {
           initials: 'EA',
@@ -265,6 +275,24 @@ export const en: Content = {
           role: 'Teacher',
           bio: 'The fourth teacher in our team. Her surname and subject will be added here as soon as the school confirms them — until then, you’ll meet her in person, one afternoon at Pliadon 48.',
           instagram: null,
+        },
+      ],
+    },
+    moments: {
+      eyebrow: 'Moments from the school',
+      title: 'Little moments, big joy.',
+      items: [
+        {
+          alt: 'Bamboo the panda and the "English with Bamboo" box in the classroom corner',
+          caption: 'Bamboo joined A Junior',
+        },
+        {
+          alt: 'Paper "Grammar Pizza Party" game with "is" and "are" pizza slices',
+          caption: 'Grammar Pizza Party',
+        },
+        {
+          alt: 'Juniors’ handmade rainbows decorating the classroom door',
+          caption: 'When it rains, look for rainbows',
         },
       ],
     },
