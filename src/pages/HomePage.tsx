@@ -27,6 +27,15 @@ export function HomePage() {
           />
         </div>
         <div className="hero__overlay" aria-hidden="true" />
+        <div className="hero__bubbles" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="hero__inner">
           <div className="container">
             <p className="eyebrow eyebrow--on-dark">{copy.hero.eyebrow}</p>
