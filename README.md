@@ -1,6 +1,6 @@
 # Σχολή Ξένων Γλωσσών Ακοντίδου
 
-Bilingual (Greek / English) website for **Akontidou School of Foreign Languages**, Πλειάδων 58, 175 62 Παλαιό Φάληρο, τηλ. 210 981 0888.
+Bilingual (Greek / English) website for **Akontidou School of Foreign Languages**, Πλειάδων 48, 175 62 Παλαιό Φάληρο, τηλ. 210 981 0888.
 
 - **Greek** is the primary language (`/el`), English is a full translation (`/en`).
 - Server-rendered content is not used; the site is a React SPA served by a small **Node.js / Express** server that also exposes a validated contact endpoint and generated `robots.txt` / `sitemap.xml`.
@@ -21,7 +21,7 @@ Bilingual (Greek / English) website for **Akontidou School of Foreign Languages*
 | Icons | Lucide |
 | Validation | Zod schema shared by browser and server |
 | Server | Express 4, security headers, CSRF/origin check, rate limiting, SMTP or webhook delivery |
-| Fonts | Self-hosted Roboto Condensed (display) + Manrope (text) + Roboto Mono (data), Greek and Latin subsets only |
+| Fonts | Self-hosted Comfortaa (display, embedded as data URIs) + Manrope (text) + Roboto Mono (data), Greek and Latin subsets only |
 
 ---
 
@@ -77,18 +77,57 @@ Business facts (address, phone, coordinates, opening hours, routes, rating, map 
 
 ### Photography
 
-No authentic school photographs exist yet, so the site uses editorial imagery that never claims to depict the premises or staff. Every image is declared as indicative in its caption or in the section note.
+The photographs are real ones from the school's own public Instagram,
+`@akontidou_school` — classrooms, classwork and celebrations, not
+stock. Captions say what each photo shows; nothing is presented as
+the school that is not the school.
 
-| File | Placement | Source |
+| Photo | Placement | Source (school's own Instagram) |
 | --- | --- | --- |
-| `hero-books.webp` | Home hero, Open Graph image | *Old books on bookshelf*, Clem Onojeghuo, CC0, via Wikimedia Commons |
-| `about-books.webp` | Home, About split | *Old bookshelf*, Simson Petrol, CC0, via Wikimedia Commons |
-| `reading-room.webp` | Home, photography grid | *Chantilly library study*, public domain, via Wikimedia Commons |
-| `dictionary-pages.webp` | Home grid, story page | *Compact Oxford English Dictionary*, CC BY-SA, via Wikimedia Commons |
+| Pre Junior's handmade animal alphabet | Home hero | 17 Apr 2024, https://www.instagram.com/p/C53lXYbIpvm/ |
+| Yeti, the class mascot, in the classroom | Home, About split | 11 Oct 2024, https://www.instagram.com/p/DA_pSBdulEI/ |
+| Michigan ECCE certificates fanned out | Story page figure | 5 Oct 2026, https://www.instagram.com/p/DeHWduRqOQ0/ |
+| "THE team" — the four teachers | Story page, teachers section | 10 Nov 2025, https://www.instagram.com/p/DQ4fDJSDH0a/ |
+| Bamboo the panda / "English with Bamboo" | Story page, moments gallery | 7 Sep 2026, https://www.instagram.com/p/Dc_WuOSqXS-/ |
+| Grammar Pizza Party paper game | Story page, moments gallery | 14 Oct 2026, https://www.instagram.com/p/DeeH1xykfFH/ |
+| Juniors' rainbow crafts on the door | Story page, moments gallery | 20 Oct 2025, https://www.instagram.com/p/DQCMgoJCh56/ |
 
-To add authentic photography: place optimised files in `public/images/`, replace the matching `<img>` in `src/pages/HomePage.tsx` or `src/pages/StoryPage.tsx`, and update the caption/alt text in `src/content/el.ts` and `en.ts`. A generated still life was tried for the third grid cell and discarded because the model produced garbled lettering on the book cover; that cell is now a typographic plate instead.
+**How they are stored.** The GitHub connector used for this branch can
+only push UTF-8 text files, not binary files, so the photos could not be
+committed to `public/images/` directly. They are embedded as base64
+data URIs in `src/lib/photos-home.ts` (home page) and
+`src/lib/photos-story.ts` (story page), split so each lazy-loaded page
+carries only its own images. The optimised WebP originals are kept
+alongside this work and can be moved into `public/images/` later; the
+`<img>` sources would then switch from the data URIs to
+`/images/<name>.webp`.
 
-Do not state unverified facts. The copy avoids founding year, teacher names, qualifications, prices and exam offerings; it directs those questions to the phone instead.
+**Approval needed before merging.** Two photos show identifiable
+people and are on this unmerged branch for the school to approve:
+the team selfie (four adult teachers) and the rainbow crafts (the
+children's first names are written on the clouds; no faces are
+visible). No close-up portrait of an individual child is used
+anywhere, and no photo comes from anywhere other than the school's
+own public posts.
+
+**Still a placeholder.** The Open Graph image (`og:image` in
+`src/components/Seo.tsx`) is still the old `hero-books.webp` —
+*Old books on bookshelf*, Clem Onojeghuo, CC0, via Wikimedia Commons —
+because an `og:image` must be a file URL and no binary file could be
+pushed on this branch. When the WebP originals are moved into
+`public/images/`, point `og:image` at the new hero photo. The other
+old editorial files (`about-books.webp`, `dictionary-pages.webp`,
+`reading-room.webp`) are no longer referenced anywhere; they remain
+in `public/images/` as unused legacy files.
+
+**Not found.** No photograph of the school's exterior / the building
+on Pleiádon 48 exists in the school's public posts that could be
+downloaded (the Facebook cover photo is a classroom interior and
+could not be retrieved through the available tools). The contact
+page still shows the map; an exterior photo needs to come from the
+school directly.
+
+Do not state unverified facts. The copy avoids founding year, qualifications, prices and exam offerings; it directs those questions to the phone instead. Teacher names are stated only where verified (user confirmation, school posts, or the teachers' own public bios), and Ioanna's surname is not stated anywhere because it has not been confirmed.
 
 ---
 
@@ -108,7 +147,7 @@ server/
   services/       SMTP / webhook delivery
 public/
   fonts/          self-hosted woff2 (Greek + Latin)
-  images/         four editorial photographs (WebP)
+  images/         logo + unused legacy editorial photographs (real photos are data URIs in src/lib/photos-*.ts)
   favicon.svg
 qa/               screenshots captured during verification
 ```
@@ -180,7 +219,7 @@ Run in this workspace on the delivered code:
 | Navigation and breakpoints | desktop nav appears at 1216 px, mobile action bar below 768 px, verified in computed styles |
 | Language switch | `/el/agglika` → `/en/english`, `<html lang>` updates, translated title |
 | Mobile menu | full-viewport dialog, 7 links, Escape closes, body scroll locked, link navigation works |
-| FAQ accordion | 6 items, `aria-expanded` toggles |
+| FAQ accordion | 4 items, `aria-expanded` toggles |
 | CEFR tabs | selection and panel content verified; arrow/Home/End keys implemented |
 | Cookie consent | banner shown on first visit, persists choice, map iframe only after consent |
 | Inputs | no unlabelled form controls; one `h1` per page; header/main/footer/nav landmarks present |
@@ -196,19 +235,36 @@ Run in this workspace on the delivered code:
 
 ## 10. Missing information required from the school
 
-The site is deliberately built so these can be added without redesign:
+In December 2026 the placeholder (Lorem ipsum) copy was replaced with final
+copy researched from the school's own Facebook page (10-year anniversary reel,
+20 August 2026) and Instagram (@akontidou_school — Michigan results, 15 July
+2026; "English with Bamboo", 7 September 2026). That research resolved some
+items and confirmed others as still missing. The site is deliberately built so
+the remaining items can be added without redesign:
 
-1. **Founding year** — the copy says only "δεκαετίες", never a year.
-2. **Owner biography and qualifications** for Έλενα Ακοντίδου (the owner card has room for one paragraph).
-3. **Teacher team**: names, qualifications, native-speaker status, permission to publish photos.
-4. **Examinations actually supported** this year (Cambridge / Michigan / DELF / DALF levels).
+**Resolved by research (December 2026):**
+
+- **History** — the school celebrated ten school years in August 2026; the copy says "ten school years", never a founding year (which is only implied, circa 2016, and is not stated).
+- **English examinations** — Michigan ECCE (Lower) and ECPE (Proficiency); July 2026 results were 100% passes (11 ECCE, 3 ECPE) with honours in Speaking, Listening and Grammar/Vocabulary/Reading.
+- **Activities** — Halloween dress-up, Christmas parties, themed dress-up days, an escape-room activity and the "English with Bamboo" children's course.
+- **Social profiles** — Facebook (linked from Instagram) and Instagram @akontidou_school are now linked in the footer.
+- **Opening hours** — Monday–Friday 15:30–21:00, confirmed by the school's listings.
+- **Address** — confirmed by the user on 6 December 2026: Pleiádon **48** (not 58, as the original school brief said); the site now says 48 everywhere.
+- **Teacher team** — names confirmed by the user on 6 December 2026: Elena Akontidou (head of school), Lori Krikorian, Zoi Bar (French) and Ioanna (no surname given for Ioanna). A dedicated teachers section was added to the Story page in December 2026 from the school's own Instagram posts and the teachers' own public Instagram bios: Lori Krikorian (@lorikrikorian) teaches English from Pre Junior to C Senior and is thanked for the STYLE Level 4 success (16 July 2026); her bio gives English Language and Literature plus an MSc in Applications of Psychology in the School Community. Elena Akontidou (@elena_acon) links the school in her bio. Zoi Bar (@zoi.bar, bio: "French teacher") was added as a fourth card at the user's request on 6 December 2026: the school thanked "madame Zoe" for French exam passes (22 July 2026) and tagged her in a Chandeleur crêpe class (18 February 2026). Ioanna's card says plainly that her surname and subject are still to be confirmed. The teacher cards still use typographic monograms (the teachers' Instagram profiles are private), but the section now also shows the school's own "THE team" photo (Instagram, 10 November 2025) above the cards — see §4; it needs the school's explicit approval before merging, as it shows the four teachers' faces. The teachers grid is 2 × 2 on wide screens.
+- **French teaching** — French exam passes were congratulated on 22 July 2026, with thanks to "madame Zoe" (Instagram @zoi.bar, bio: "French teacher"), and a Chandeleur crêpe class was held on 18 February 2026. The exam board (DELF/DALF?) is still not stated anywhere public, so the French copy still points to the phone. Zoi Bar is now on the site as the French teacher (see the teacher team item above). Note: her Greek name on the site, Ζωή Μπαρ, is a transliteration — the school's posts call her "madame Zoe"; confirm the Greek spelling with the school.
+
+**Still missing — please confirm with the school:**
+
+1. **Founding year** — only "ten school years" (August 2026) is verified; do not state 2016 without confirmation.
+2. **Owner biography and qualifications** for Έλενα Ακοντίδου — the Story page now has a teacher card for her, but no qualifications or longer biography have been verified; her public Instagram bio only links the school.
+3. **Teacher team**: Ioanna's surname and subject, native-speaker status for any teacher, and explicit permission to publish the "THE team" photo (Instagram 10 November 2025, now shown above the teacher cards) and the rainbow-crafts photo (children's first names visible on the clouds). Also confirm the Greek spelling of Zoi Bar (Ζωή Μπαρ on the site is a transliteration; the school's posts call her "madame Zoe").
+4. **Examinations actually supported this year for French** (DELF / DALF or other) — French exam passes were congratulated in July 2026 (see the resolved item above), but the board name is still not stated anywhere public, so the French copy deliberately points to the phone. No Cambridge/IELTS preparation was found either; only Michigan is verified.
 5. **Timetable, group sizes and fees** — deliberately absent; the FAQ points to the phone.
 6. **Email address** for enquiries — required before the contact form can be enabled.
 7. **Data-protection contact and retention period** for the privacy policy.
-8. **Logo and authentic photographs** (classrooms, events, certificates) with written permission.
-9. **Social profiles**, if any exist — none are linked.
-10. **Address confirmation**: the site uses Πλειάδων **58** (municipal listing); Google Maps shows "48" for the same place. Please confirm which is correct.
-11. Approval of the two policy pages by the school or its legal adviser.
+8. **Authentic photographs** — real school photos from the school's Instagram are now on the site (see §4), but an exterior photo of the building is still missing, and the two photos showing identifiable people need explicit approval (see item 3). The Open Graph image is still the old books photo until the WebP originals are moved into `public/images/`.
+9. **Google rating** — the site shows 4.9 / 5 from 17 reviews (from the school brief); no independent Google rating was found in public search in December 2026. Please confirm it is current.
+10. Approval of the two policy pages by the school or its legal adviser.
 
 ---
 
@@ -225,10 +281,10 @@ The site is deliberately built so these can be added without redesign:
 
 ## 12. Design notes
 
-The redesign is built as a typeset academic publication rather than a component library.
+In December 2026 the theme was rebuilt in the style of the Bubblo preschool template, at the user's request (live preview https://netmakers.pl/bubblo-wm/). The design *language* is inspired by Bubblo — rounded shapes, bright colours, jelly buttons, sticker cards, floating bubbles and bouncy motion — but every line of CSS, every illustration decision and all artwork are original to Akontidou: none of Bubblo's template code, characters (Bubbo, Tilly, Rexo, Momo, Zig, Lulu, Crumb), illustrations or text was copied or reused. The copy was deliberately shortened to about half its previous length and made playful in the same month — short sentences, no formal filler — and two home-page sections were removed (the four-value philosophy block, which duplicated the Method page, and the stock-photo gallery). The home page is now: hero, information band, about split, English and French sections with the CEFR register, two short school moments, and the contact band.
 
-- **Palette (exact):** paper `#F8F7F3`, white `#FFFFFF`, ink `#172C42`, navy `#193650`, accent `#527B98`, accent-dark `#315A78`, surface `#EAEFF1`, surface-warm `#F0EDE6`, muted `#596675`, line `rgba(23,44,66,.18)`, highlight `#C4A879`. No gradients, glass, blobs or pill controls; every radius is 0.
-- **Type:** the brief specified Oswald, Manrope and IBM Plex Mono, but Oswald and IBM Plex Mono contain no Greek glyphs, which a Greek-primary site cannot accept. The closest Greek-capable equivalents are used instead: **Roboto Condensed** for uppercase display, **Manrope** for body copy and **Roboto Mono** for data, all self-hosted with separate Greek and Latin subsets. No text falls below 14 px.
-- **Structure:** a fixed 76 px header that is transparent over the hero and becomes paper-coloured after 40 px of scroll; a full-bleed photographic hero with one flat navy overlay; a navy four-item information band; an asymmetric about split; distinct white English and muted-blue French sections with a horizontal CEFR register; four ruled principles; an editorial testimonial spread; a full-width photography grid; and a navy contact band and footer. Sections run edge to edge where the composition calls for it, inside a 1320 px measure otherwise.
-- **Motion:** hero lines rise 16 px over 700 ms, the hero image settles from 1.03 over 1.4 s, sections reveal 18 px on entry, underlines animate and photographs scale 1.02 on hover. All of it is disabled under `prefers-reduced-motion`.
-- **Imagery:** editorial book and library photography instead of invented school photos, with an explicit “indicative images” note in the gallery.
+- **Palette (exact):** cream paper `#FFF8EC`, white `#FFFFFF`, ink `#22304F`, navy `#193650` (header and footer, so the white-lettered logo stays visible), sky `#38BDF8` / sky-soft `#DFF3FF`, sun `#FFC93C` / sun-soft `#FFF1C4`, coral `#FF7A59` / coral-dark `#E85A38`, mint `#7ED9A7` / mint-soft `#DDF5E7`, grape `#A78BFA` / grape-soft `#EAE4FF`, surface `#FFEDD1`, muted `#5A6B84`, line `rgba(34,48,79,.16)`, highlight `#FFC93C`. Rounded corners everywhere: 14 px inputs, 22 px cards, 32 px panels, pill buttons. Cards carry a flat offset "sticker" shadow (`5px 5px 0 rgba(34,48,79,.1)`).
+- **Type:** Bubblo's own fonts (Baloo 2, Nunito) ship no Greek glyphs, which a Greek-primary site cannot accept — verified against Google Fonts. The display face is therefore **Comfortaa**, a rounded face with a genuine Greek subset (U+0370-03FF), embedded in `fonts.css` as base64 data URIs because the GitHub connector can only push UTF-8 text, not binary woff2 files; it stays self-hosted with no third-party requests. Body copy is **Manrope** and data is **Roboto Mono**, both with Greek and Latin subsets. No text falls below 14 px.
+- **Structure:** a fixed 76 px navy header everywhere (transparent over the hero, navy after 40 px of scroll and on inner pages) with a softly rounded bottom edge; a full-bleed photographic hero with floating CSS bubbles and a sunshine sticker highlight on the accent line; a navy four-item information band; an asymmetric about split with a tilted sticker photo; white English and sky-blue French sections with pill CEFR tabs; three short method pillars; a sunshine testimonial panel; and a navy contact band and footer. Sections run edge to edge where the composition calls for it, inside a 1320 px measure otherwise.
+- **Motion:** hero lines rise 16 px over 700 ms, the hero image settles from 1.03 over 1.4 s, bubbles drift 18 px on a 7 s loop, buttons squish on hover with a bouncy ease, cards lift 2–4 px on hover, sections reveal 18 px on entry, underlines animate and photographs scale 1.02 on hover. All of it is disabled under `prefers-reduced-motion`.
+- **Imagery:** real photographs from the school's own Instagram (classroom, classwork, certificates, team, celebrations) — see §4 — instead of invented school photos. The Open Graph image is still the old books photo; see §4.

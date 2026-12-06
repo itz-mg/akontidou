@@ -1,9 +1,31 @@
 /**
  * Greek copy. Primary language of the website.
  *
- * Body text is Lorem ipsum placeholder copy, to be replaced with final content.
- * Contact details, names and the English class ladder (class names, levels and
- * ages) are real and must not be replaced.
+ * Short, playful copy (December 2026): the site was deliberately cut to
+ * about half its previous length — short sentences, no formal filler.
+ * Written from research into the school itself: its Facebook page
+ * (10-year anniversary reel, 20 August 2026) and Instagram
+ * (@akontidou_school — Michigan results, 15 July 2026; French exam
+ * passes, 22 July 2026; "English with Bamboo", 7 September 2026),
+ * plus the school's own listings (phone, address, hours).
+ * Teacher cards come from the school's own Instagram posts and the
+ * teachers' own public Instagram bios (@lorikrikorian, @elena_acon,
+ * @zoi.bar). Ioanna's surname and subject are still unknown — the user
+ * is asking the school — so her card says so plainly instead of
+ * inventing them. Zoi Bar's Greek spelling (Ζωή Μπαρ) is a
+ * transliteration — the school calls her "madame Zoe" in its posts;
+ * confirm the Greek spelling with the school.
+ * Contact details, names and the English class ladder (class names,
+ * levels and ages) are real and must not be replaced. Anything that
+ * could not be verified — fees, timetables, French exam boards, an
+ * email address — is deliberately left to the phone (210 981 0888),
+ * never invented. The photographs are real ones from the school's own
+ * public Instagram (@akontidou_school), embedded as data URIs in
+ * src/lib/photos-home.ts and src/lib/photos-story.ts because the
+ * GitHub connector cannot push binary files; see README §4. Two of
+ * them show identifiable people (the team selfie; first names on the
+ * rainbow crafts) and need the school's explicit approval before
+ * this branch is merged.
  */
 
 export const el = {
@@ -31,14 +53,14 @@ export const el = {
     hoursLabel: 'Ώρες λειτουργίας',
     hoursValue: 'Δευτέρα – Παρασκευή, 15:30 – 21:00',
     hoursNote: 'Σάββατο & Κυριακή κλειστά',
-    addressValue: 'Πλειάδων 58, 175 62 Παλαιό Φάληρο',
+    addressValue: 'Πλειάδων 48, 175 62 Παλαιό Φάληρο',
     call: 'Καλέστε μας',
     directions: 'Οδηγίες χάρτη',
     contactLink: 'Επικοινωνία',
     reviewsLabel: 'Αξιολόγηση Google',
     reviewsValue: '4,9 / 5',
-    reviewsNote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    verifiedNote: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    reviewsNote: '17 αξιολογήσεις στο Google — ρίξτε μια ματιά!',
+    verifiedNote: 'Στοιχεία όπως τα δίνει η ίδια η σχολή.',
     languagesValue: 'Αγγλικά · Γαλλικά',
     readMore: 'Διαβάστε περισσότερα',
     pageNavLabel: 'Πλοήγηση ενότητας',
@@ -47,50 +69,50 @@ export const el = {
   meta: {
     home: {
       title: 'Σχολή Ξένων Γλωσσών Ακοντίδου — Αγγλικά & Γαλλικά, Παλαιό Φάληρο',
-      description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      description: 'Αγγλικά και γαλλικά στο Παλαιό Φάληρο, για παιδιά, εφήβους και ενήλικες. Μάθηση με παιχνίδι — από το πρώτο «hello» μέχρι το Proficiency.',
     },
     story: {
       title: 'Η ιστορία μας — Σχολή Ξένων Γλωσσών Ακοντίδου',
-      description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      description: 'Δέκα σχολικά χρόνια στο Παλαιό Φάληρο: πρώτες λέξεις, αγωνία εξετάσεων και δάκρυα χαράς. Γνωρίστε τη σχολή Ακοντίδου.',
     },
     english: {
       title: 'Τμήματα Αγγλικών στο Παλαιό Φάληρο — Σχολή Ακοντίδου',
-      description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      description: 'Αγγλικά από 4 ετών μέχρι Proficiency, με προετοιμασία για ECCE και ECPE (Michigan). Ένα τηλεφώνημα αρκεί.',
     },
     french: {
       title: 'Τμήματα Γαλλικών στο Παλαιό Φάληρο — Σχολή Ακοντίδου',
-      description: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+      description: 'Γαλλικά Α1–Γ2 στο Παλαιό Φάληρο: γλώσσα, κουλτούρα και πολλή συζήτηση — από το πρώτο «bonjour».',
     },
     method: {
       title: 'Η μέθοδός μας — Σχολή Ξένων Γλωσσών Ακοντίδου',
-      description: 'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+      description: 'Καταλαβαίνουμε, μιλάμε, παίζουμε — και το ξανακάνουμε μέχρι να βγει φυσικά. Δείτε πώς διδάσκουμε.',
     },
     contact: {
-      title: 'Επικοινωνία — Πλειάδων 58, Παλαιό Φάληρο',
-      description: 'Donec ullamcorper nulla non metus auctor fringilla.',
+      title: 'Επικοινωνία — Πλειάδων 48, Παλαιό Φάληρο',
+      description: 'Πλειάδων 48, Παλαιό Φάληρο — Δευτέρα έως Παρασκευή 15:30–21:00. Καλέστε στο 210 981 0888.',
     },
     faq: {
       title: 'Συχνές ερωτήσεις — Σχολή Ακοντίδου',
-      description: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+      description: 'Αγγλικά ή γαλλικά; Ποιο επίπεδο; Πόσο κοστίζει; Οι απαντήσεις που ψάχνουν οι οικογένειες του Φαλήρου.',
     },
     privacy: {
       title: 'Πολιτική απορρήτου — Σχολή Ακοντίδου',
-      description: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      description: 'Τι στοιχεία συλλέγει η φόρμα επικοινωνίας της σχολής Ακοντίδου και ποια είναι τα δικαιώματά σας.',
     },
     cookies: {
       title: 'Πολιτική cookies — Σχολή Ακοντίδου',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      description: 'Ποια cookies χρησιμοποιεί ο ιστότοπος της σχολής Ακοντίδου — μόνο τα απαραίτητα.',
     },
   },
   hero: {
     eyebrow: 'Παλαιό Φάληρο · Αγγλικά & Γαλλικά',
-    title: 'Κάθε γλώσσα,',
-    titleAccent: 'ένας νέος κόσμος.',
-    lead: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    title: 'Γλώσσες;',
+    titleAccent: 'Παιχνιδάκι!',
+    lead: 'Μια μικρή, χαρούμενη σχολή γειτονιάς, όπου τα αγγλικά και τα γαλλικά μαθαίνονται παίζοντας — από το πρώτο «hello» μέχρι το πτυχίο.',
     primary: 'Τα προγράμματά μας',
     secondary: 'Επικοινωνία',
     meta: 'Παλαιό Φάληρο · Αθήνα',
-    imageAlt: 'Παλιά βιβλία με χρυσοτυπίες σε σκούρο ράφι βιβλιοθήκης',
+    imageAlt: 'Χειροποίητα ζωάκια-αλφάβητο της Pre Junior πάνω σε θρανίο — στη σχολή μας',
   },
   band: {
     items: [
@@ -107,7 +129,7 @@ export const el = {
       {
         label: 'Περιοχή',
         value: 'Παλαιό Φάληρο',
-        note: 'Πλειάδων 58',
+        note: 'Πλειάδων 48',
       },
       {
         label: 'Ώρες',
@@ -118,121 +140,46 @@ export const el = {
   },
   trust: {
     title: 'Στοιχεία για τη σχολή',
-    items: [
-      {
-        value: '4,9 / 5',
-        label: 'Αξιολόγηση Google',
-        note: '17 αξιολογήσεις',
-      },
-      {
-        value: 'Αγγλικά · Γαλλικά',
-        label: 'Οι γλώσσες της σχολής',
-        note: 'Παιδιά, έφηβοι, ενήλικες',
-      },
-      {
-        value: 'Πλειάδων 58',
-        label: 'Παλαιό Φάληρο',
-        note: '175 62, Αθήνα',
-      },
-      {
-        value: '15:30 – 21:00',
-        label: 'Δευτέρα – Παρασκευή',
-        note: 'Σάββατο & Κυριακή κλειστά',
-      },
-    ],
-    note: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
   },
   home: {
     intro: {
       eyebrow: 'Η σχολή',
-      title: 'Μάθηση με ουσία. Γλώσσες με προοπτική.',
+      title: 'Εδώ η γλώσσα είναι παιχνίδι.',
       paragraphs: [
-        'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-        'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        'Από το Baby Language μέχρι το Proficiency, κάθε τάξη έχει τον ρυθμό της και τα αστεία της. Στόχος μας; Να αγαπήσεις τη γλώσσα που μαθαίνεις — τα πτυχία έρχονται μετά, σχεδόν μόνα τους.',
       ],
       link: 'Η ιστορία της σχολής',
       signature: 'Έλενα Ακοντίδου',
       signatureRole: 'Υπεύθυνη σχολής',
-      imageAlt: 'Στοίβες βιβλίων δεμένες με σπάγκο σε ξύλινο ράφι',
-      caption: 'Ενδεικτική εικόνα',
-    },
-    philosophy: {
-      eyebrow: 'Η προσέγγισή μας',
-      title: 'Η γνώση χτίζεται βήμα βήμα.',
-      items: [
-        {
-          number: '01',
-          title: 'Κατανόηση',
-          text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
-        },
-        {
-          number: '02',
-          title: 'Επικοινωνία',
-          text: 'Cras mattis consectetur purus sit amet fermentum.',
-        },
-        {
-          number: '03',
-          title: 'Συνέπεια',
-          text: 'Donec ullamcorper nulla non metus auctor fringilla.',
-        },
-        {
-          number: '04',
-          title: 'Αυτοπεποίθηση',
-          text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
-        },
-      ],
-    },
-    gallery: {
-      eyebrow: 'Η σχολή σε εικόνες',
-      title: 'Χώροι, βιβλία, καθημερινότητα.',
-      note: 'Aenean lacinia bibendum nulla sed consectetur.',
-      items: [
-        {
-          alt: 'Αναγνωστήριο με ξύλινα ράφια και παλιά βιβλία',
-          caption: 'Αναγνωστήριο',
-        },
-        {
-          alt: 'Ανοιχτό λεξικό με στήλες κειμένου',
-          caption: 'Λεξικό, λεπτομέρεια',
-        },
-      ],
-      plateLabel: 'Ενδεικτικές εικόνες',
+      imageAlt: 'Ο Yeti, η μασκότ της τάξης, μέσα στην τάξη μας',
+      caption: 'Ο Yeti μας, στην τάξη',
     },
     programmes: {
       eyebrow: 'Προγράμματα',
       title: 'Δύο γλώσσες, μία προσέγγιση.',
-      lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      lead: 'Διαλέξτε τη δική σας — ή ρωτήστε μας ποια ταιριάζει καλύτερα.',
       cta: 'Δείτε το πρόγραμμα',
-      note: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-    },
-    values: {
-      eyebrow: 'Η προσέγγισή μας',
-      title: 'Πέντε αρχές που κρατούν τη διδασκαλία σταθερή.',
-      link: 'Πώς διδάσκουμε',
+      note: 'Δεν ξέρετε από πού να ξεκινήσετε; Ένα τηλεφώνημα στο 210 981 0888 αρκεί.',
     },
     testimonials: {
-      eyebrow: 'Αξιολογήσεις',
-      title: 'Τι λένε όσοι πέρασαν από εδώ.',
-      note: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-      source: 'Αξιολόγηση Google',
+      eyebrow: 'Στιγμές & αποτελέσματα',
+      title: 'Τι γιορτάζουμε.',
+      note: 'Στιγμές της ίδιας της σχολής, από το Facebook και το Instagram της.',
+      source: 'Η σχολή',
       items: [
         {
-          quote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-          year: '2025',
-        },
-        {
-          quote: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          quote: '100% επιτυχία στις εξετάσεις Michigan τον Ιούλιο του 2026 — 11 ECCE και 3 ECPE!',
           year: '2026',
         },
         {
-          quote: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-          year: '2023',
+          quote: 'Halloween, χριστουγεννιάτικα πάρτι και escape room: η γλώσσα μαθαίνεται καλύτερα όταν περνάμε καλά.',
+          year: '2026',
         },
       ],
     },
     cta: {
-      title: 'Το επόμενο βήμα ξεκινά εδώ.',
-      body: 'Cras mattis consectetur purus sit amet fermentum.',
+      title: 'Έτοιμοι; Πάμε!',
+      body: 'Περάστε ένα απόγευμα — Δευτέρα έως Παρασκευή, 15:30–21:00 — ή πάρτε μας τηλέφωνο. Θα σας κεράσουμε μια κουβέντα (και μια λέξη στα αγγλικά).',
       primary: 'Καλέστε στο 210 981 0888',
       secondary: 'Στείλτε μας μήνυμα',
     },
@@ -244,14 +191,13 @@ export const el = {
       title: 'Αγγλικά',
       levels: 'Επίπεδα Α1 – Γ2',
       display: 'English.',
-      tagline: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+      tagline: 'Από το πρώτο «hello» μέχρι το Proficiency — με παιχνίδι, τραγούδια και σοβαρή προετοιμασία όταν έρθει η ώρα.',
       index: '01',
-      summary: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+      summary: 'Τα αγγλικά εδώ μαθαίνονται μιλώντας. Από 4 ετών μέχρι ενήλικες.',
       points: [
-        'Aenean lacinia bibendum nulla sed consectetur.',
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        'Τάξεις από Baby Language (4–5 ετών) μέχρι Proficiency (Γ1–Γ2).',
+        'Προετοιμασία για ECCE και ECPE της Michigan.',
+        'Τον Ιούλιο του 2026: 100% επιτυχία στις εξετάσεις Michigan — 11 ECCE και 3 ECPE.',
       ],
       accent: 'blue',
     },
@@ -261,224 +207,248 @@ export const el = {
       title: 'Γαλλικά',
       levels: 'Επίπεδα Α1 – Γ2',
       display: 'Français.',
-      tagline: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      tagline: 'Γαλλικά με άρωμα Παρισιού — από το πρώτο «bonjour» μέχρι να σκέφτεστε στα γαλλικά.',
       index: '02',
-      summary: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      summary: 'Συζήτηση, τραγούδια, ιστορίες και λίγη γαλλική φινέτσα.',
       points: [
-        'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-        'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
-        'Donec ullamcorper nulla non metus auctor fringilla.',
-        'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        'Τμήματα Α1–Γ2 για παιδιά, εφήβους και ενήλικες.',
+        'Έμφαση στην ομιλία — να μιλάτε, όχι απλώς να μεταφράζετε.',
+        'Για πιστοποιήσεις, ρωτήστε μας στο 210 981 0888.',
       ],
       accent: 'burgundy',
     },
   },
   story: {
     eyebrow: 'Η ιστορία μας',
-    title: 'Μια σχολή της γειτονιάς, με συνέχεια στον χρόνο.',
-    lead: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    title: 'Μια σχολή της γειτονιάς, με κέφι.',
+    lead: 'Δέκα σχολικά χρόνια πριν ανοίξαμε την πόρτα με ένα όνειρο: έναν χώρο όπου τα παιδιά μαθαίνουν, εξελίσσονται και πιστεύουν στον εαυτό τους. Το όνειρο συνεχίζεται!',
+    figureAlt:
+      'Πτυχία ECCE του Michigan και συγχαρητήριες επιστολές απλωμένα σε ξύλινο τραπέζι',
+    figureCaption: 'Τα πτυχία μας — Michigan ECCE, Οκτώβριος 2026',
     sections: [
       {
-        title: 'Δεκαετίες στην ίδια γειτονιά',
+        title: 'Δέκα χρόνια — και συνεχίζουμε',
         paragraphs: [
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-          'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'Τον Αύγουστο του 2026 γιορτάσαμε δέκα σχολικά χρόνια: πρώτες λέξεις, γέλια, αγκαλιές και επιτυχίες. Δεν μετράμε ημερομηνίες — μετράμε μαθητές που ξεκίνησαν από το Baby Language κι έφτασαν στο Proficiency.',
         ],
       },
       {
-        title: 'Η φιλοσοφία μας',
+        title: 'Πώς μαθαίνουμε',
         paragraphs: [
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-        ],
-      },
-      {
-        title: 'Ο χώρος',
-        paragraphs: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
-        ],
-      },
-      {
-        title: 'Οι άνθρωποι',
-        paragraphs: [
-          'Cras mattis consectetur purus sit amet fermentum.',
-          'Donec ullamcorper nulla non metus auctor fringilla.',
+          'Με συζήτηση, παιχνίδι, τραγούδια και γιορτές — Halloween, Χριστούγεννα, ακόμα και escape room. Η γλώσσα ζει έξω από το βιβλίο, κι εμείς τη βγάζουμε βόλτα. Θα μας βρείτε στην Πλειάδων 48, κάθε απόγευμα Δευτέρα έως Παρασκευή, 15:30–21:00.',
         ],
       },
     ],
-    owner: {
-      label: 'Υπεύθυνη σχολής',
-      name: 'Έλενα Ακοντίδου',
-      text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
+    teachers: {
+      eyebrow: 'Η ομάδα μας',
+      title: 'Οι δασκάλες μας',
+      intro:
+        'Τέσσερις δασκάλες, τέσσερις διαφορετικές ιστορίες — και μία κοινή αγάπη: να βλέπουν τα παιδιά να μιλάνε μια ξένη γλώσσα σαν να είναι δική τους.',
+      photoAlt: 'Οι τέσσερις δασκάλες της σχολής σε selfie',
+      photoCaption: 'Η ομάδα μας — Έλενα, Λόρι, Ζωή και Ιωάννα',
+      members: [
+        {
+          initials: 'ΕΑ',
+          name: 'Έλενα Ακοντίδου',
+          role: 'Υπεύθυνη σχολής',
+          bio: 'Η ψυχή της σχολής — και το όνειρο πίσω από αυτήν. Δέκα χρόνια πριν άνοιξε την πόρτα της Πλειάδων 48 με μία ιδέα: μια σχολή όπου τα παιδιά μαθαίνουν και πιστεύουν στον εαυτό τους.',
+          instagram: 'elena_acon',
+        },
+        {
+          initials: 'ΛΚ',
+          name: 'Λόρι Κρικόριαν',
+          role: 'Αγγλικά',
+          bio: 'Η «Miss Lori» — από το Pre Junior μέχρι το C Senior. Οι μαθητές της C Senior αρίστευσαν στην εξέταση STYLE Level 4 το καλοκαίρι του 2026. Σπούδασε Αγγλική Φιλολογία, με μεταπτυχιακό στη Ψυχολογία στη Σχολική Κοινότητα. Στις τάξεις της η γραμματική γίνεται παιχνίδι!',
+          instagram: 'lorikrikorian',
+        },
+        {
+          initials: 'ΖΜ',
+          name: 'Ζωή Μπαρ',
+          role: 'Γαλλικά',
+          bio: 'Η «madame Zoe» των γαλλικών! Τα παιδιά της γιορτάζουν τις επιτυχίες τους στις εξετάσεις — με κρέπες στη Γιορτή της Κρέπας και πολλή γαλλική φινέτσα. Για επίπεδα και πιστοποιήσεις, ρωτήστε μας στο 210 981 0888.',
+          instagram: 'zoi.bar',
+        },
+        {
+          initials: 'ΙΩ',
+          name: 'Ιωάννα',
+          role: 'Δασκάλα',
+          bio: 'Η τέταρτη δασκάλα της ομάδας μας. Το επώνυμο και η ειδικότητά της θα προστεθούν εδώ μόλις μας τα επιβεβαιώσει η σχολή — μέχρι τότε, θα τη γνωρίσεις από κοντά, ένα απόγευμα στην Πλειάδων 48.',
+          instagram: null,
+        },
+      ],
+    },
+    moments: {
+      eyebrow: 'Στιγμές από τη σχολή',
+      title: 'Μικρές στιγμές, μεγάλη χαρά.',
+      items: [
+        {
+          alt: 'Ο πάντα Bamboo και το κουτί "English with Bamboo" στη γωνιά της τάξης',
+          caption: 'Ο Bamboo ήρθε στην A Junior',
+        },
+        {
+          alt: 'Χάρτινο παιχνίδι "Grammar Pizza Party" με φέτες πίτσας "is" και "are"',
+          caption: 'Grammar Pizza Party',
+        },
+        {
+          alt: 'Χειροποίητα ουράνια τόξα των Junior στολισμένα στην πόρτα της τάξης',
+          caption: 'Όταν βρέχει, ψάχνουμε ουράνια τόξα',
+        },
+      ],
     },
     cta: {
       title: 'Θα χαρούμε να σας γνωρίσουμε.',
-      body: 'Aenean lacinia bibendum nulla sed consectetur.',
+      body: 'Δευτέρα έως Παρασκευή, 15:30–21:00, Πλειάδων 48. Καλέστε στο 210 981 0888 ή περάστε από εκεί!',
       primary: 'Επικοινωνία',
       secondary: 'Τα προγράμματα',
     },
   },
   english: {
     eyebrow: 'Πρόγραμμα Αγγλικών',
-    title: 'Αγγλικά με σαφήνεια, βήμα προς βήμα.',
-    lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    title: 'Αγγλικά με κέφι, βήμα βήμα.',
+    lead: 'Αγγλικά για όλους — από τα πρώτα δειλά «hello» των 4 ετών μέχρι το Proficiency. Με παιχνίδι όταν είσαι μικρός, με στόχο όταν μεγαλώνεις.',
     intro: [
-      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      'Τα αγγλικά εδώ δεν είναι «ένα ακόμα μάθημα». Είναι η γλώσσα με την οποία παίζουμε, τραγουδάμε και λύνουμε γρίφους — και, όταν έρθει η ώρα, περνάμε εξετάσεις με χαμόγελο.',
     ],
     skillsTitle: 'Τι καλύπτει το μάθημα',
     skills: [
       {
         title: 'Κατανόηση προφορικού λόγου',
-        text: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+        text: 'Ιστορίες, τραγούδια, διάλογοι — μέχρι το αυτί να «πιάνει» τα αγγλικά σαν τη γλώσσα της γειτονιάς.',
       },
       {
         title: 'Παραγωγή προφορικού λόγου',
-        text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        text: 'Μιλάμε από το πρώτο μάθημα. Λάθη επιτρέπονται — μάλλον, επιβάλλονται!',
       },
       {
-        title: 'Κατανόηση γραπτού λόγου',
-        text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        title: 'Ανάγνωση & γραφή',
+        text: 'Ιστορίες που θέλεις να τελειώσεις. Κάρτες, παραμύθια και γράμματα στον πίνακα.',
       },
       {
-        title: 'Παραγωγή γραπτού λόγου',
-        text: 'Cras mattis consectetur purus sit amet fermentum.',
-      },
-      {
-        title: 'Γραμματική',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
-      },
-      {
-        title: 'Λεξιλόγιο',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
-      },
-      {
-        title: 'Επικοινωνία',
-        text: 'Aenean lacinia bibendum nulla sed consectetur.',
+        title: 'Γραμματική & λεξιλόγιο',
+        text: 'Η γραμματική είναι ο χάρτης, οι λέξεις ο θησαυρός. Και τα δύο, κομμάτι κομμάτι, με παιχνίδια.',
       },
     ],
     levelsTitle: 'Επίπεδα γλωσσομάθειας',
-    levelsLead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    levelsLead: 'Από το Α1 μέχρι το Γ2, κάθε επίπεδο είναι ένα σκαλί. Πατήστε ένα και δείτε τι θα μπορείτε να κάνετε.',
     classes: {
       eyebrow: 'Τμήματα',
-      title: 'Από το Baby Language στην Proficiency.',
-      lead: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      title: 'Από το Baby Language στο Proficiency.',
+      lead: 'Κάθε τάξη έχει το όνομά της, την ηλικία της και το επίπεδό της. Βρείτε πού ανήκει ο μαθητής σας!',
       groups: [
         {
           title: 'Προσχολική ηλικία',
-          note: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+          note: 'Όλα ξεκινούν με παιχνίδι: τραγούδια, χρώματα και παραμύθια — στα αγγλικά, φυσικά.',
           items: [
             {
               name: 'Baby Language',
               level: 'Pre-A1',
               age: '4 – 5 ετών',
-              text: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+              text: 'Τα πρώτα αγγλικά, μαθημένα γελώντας.',
             },
             {
               name: 'Pre-Junior',
               level: 'Pre-A1',
               age: '5 – 6 ετών',
-              text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+              text: 'Χρώματα, ζώα, αριθμοί και πολλή φαντασία.',
             },
           ],
         },
         {
           title: 'Δημοτικό',
-          note: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          note: 'Τα χρόνια που η γλώσσα «κολλάει» καλύτερα.',
           items: [
             {
               name: 'A Junior',
               level: 'A1',
               age: '6 – 7 ετών',
-              text: 'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+              text: 'Γράμματα, πρώτες λέξεις και πρώτες μικρές προτάσεις.',
             },
             {
               name: 'B Junior',
               level: 'A1',
               age: '7 – 8 ετών',
-              text: 'Donec ullamcorper nulla non metus auctor fringilla.',
+              text: 'Διαβάζουμε, γράφουμε και μιλάμε όλο και περισσότερο.',
             },
             {
               name: 'C Junior',
               level: 'A1',
               age: '8 – 9 ετών',
-              text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+              text: 'Πρώτες μικρές ιστορίες και πρώτα αστεία στα αγγλικά.',
             },
             {
               name: 'A Senior',
               level: 'A2',
               age: '9 – 10 ετών',
-              text: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+              text: 'Πιο σοβαρή δουλειά, ίδιος ενθουσιασμός.',
             },
             {
               name: 'B Senior',
               level: 'A2',
               age: '10 – 11 ετών',
-              text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+              text: 'Εδώ η γλώσσα αρχίζει να «δένει».',
             },
             {
               name: 'C Senior',
               level: 'A2',
               age: '11 – 12 ετών',
-              text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+              text: 'Σταθερή πρόοδος, χωρίς άγχος, με πολλή ενθάρρυνση.',
             },
             {
               name: 'D Senior',
               level: 'B1',
               age: '12 – 13 ετών',
-              text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+              text: 'Το πέρασμα στο B1 — και η αίσθηση «τα καταφέρνω!».',
             },
           ],
         },
         {
           title: 'Γυμνάσιο & Λύκειο',
-          note: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+          note: 'Σοβαρά βήματα, ξεκάθαροι στόχοι: Lower και Proficiency.',
           items: [
             {
               name: 'Pre-Lower',
               level: 'B1',
               age: '12 – 14 ετών',
-              text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+              text: 'Προθέρμανση για το Lower: στρατηγική και αυτοπεποίθηση.',
             },
             {
               name: 'Lower',
               level: 'B2',
               age: '13 – 15 ετών',
-              text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
+              text: 'Ο μεγάλος στόχος του B2: προετοιμασία για το ECCE της Michigan.',
             },
             {
               name: 'Proficiency',
               level: 'C1 – C2',
               age: '15 ετών και άνω',
-              text: 'Cras mattis consectetur purus sit amet fermentum.',
+              text: 'Το Γ1–Γ2 και το ECPE: η κορυφή της διαδρομής.',
             },
           ],
         },
       ],
-      note: 'Donec ullamcorper nulla non metus auctor fringilla.',
+      note: 'Οι ηλικίες είναι ενδεικτικές — το επίπεδο το βρίσκουμε μαζί. Ρωτήστε μας στο 210 981 0888.',
     },
     examsTitle: 'Πιστοποιήσεις',
     exams: [
-      'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
-      'Aenean lacinia bibendum nulla sed consectetur.',
+      'Προετοιμαζόμαστε για ECCE (Lower) και ECPE (Proficiency) της Michigan — μεθοδικά, με εξάσκηση και χωρίς πανικό.',
+      'Τον Ιούλιο του 2026: 100% επιτυχία — 11 ECCE και 3 ECPE, με διακρίσεις στην ομιλία, την ακρόαση και τη γραμματική.',
     ],
     audiencesTitle: 'Για ποιους είναι',
     audiences: [
       {
         title: 'Παιδιά',
-        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        text: 'Από 4 ετών — με παιχνίδι, τραγούδια και ιστορίες.',
       },
       {
         title: 'Έφηβοι',
-        text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        text: 'Lower, Proficiency και αυτοπεποίθηση να μιλάς αγγλικά παντού.',
       },
       {
         title: 'Ενήλικες',
-        text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        text: 'Ποτέ δεν είναι αργά — με τον δικό σας ρυθμό και στόχους.',
       },
     ],
-    note: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    note: 'Για δίδακτρα, ωράρια και θέσεις, καλέστε μας στο 210 981 0888.',
     cta: {
       title: 'Ρωτήστε μας για τα τμήματα Αγγλικών.',
       primary: 'Επικοινωνία',
@@ -487,66 +457,53 @@ export const el = {
   },
   french: {
     eyebrow: 'Πρόγραμμα Γαλλικών',
-    title: 'Γαλλικά ως γλώσσα επικοινωνίας και πολιτισμού.',
-    lead: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+    title: 'Γαλλικά με κέφι και φινέτσα.',
+    lead: 'Γαλλικά που μυρίζουν Παρίσι — από το πρώτο «bonjour» μέχρι να παραγγέλνεις καφέ στα γαλλικά χωρίς να το σκέφτεσαι.',
     intro: [
-      'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-      'Cras mattis consectetur purus sit amet fermentum.',
+      'Τα γαλλικά είναι γλώσσα επικοινωνίας και πολιτισμού — κι έτσι τα διδάσκουμε: με συζήτηση, τραγούδια και ιστορίες. Χωρίς φόβο για την προφορά: εδώ την εξασκούμε γελώντας.',
     ],
     skillsTitle: 'Τι καλύπτει το μάθημα',
     skills: [
       {
         title: 'Επικοινωνία',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'Μιλάμε από το πρώτο μάθημα — ακόμα κι αν στην αρχή μιλάμε με… χειρονομίες!',
       },
       {
         title: 'Λεξιλόγιο',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'Λέξεις που μένουν: με εικόνες, παιχνίδια και ιστορίες από τη γαλλική καθημερινότητα.',
       },
       {
         title: 'Γραμματική',
-        text: 'Aenean lacinia bibendum nulla sed consectetur.',
-      },
-      {
-        title: 'Κατανόηση γραπτού λόγου',
-        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      },
-      {
-        title: 'Κατανόηση προφορικού λόγου',
-        text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        text: 'Ακόμα και η γαλλική γραμματική έχει τη λογική της — την ανακαλύπτουμε χωρίς πανικό.',
       },
       {
         title: 'Γαλλικός πολιτισμός',
-        text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-      },
-      {
-        title: 'Εξετάσεις',
-        text: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        text: 'Τραγούδια, έθιμα και ιστορίες — μια γλώσσα χωρίς πολιτισμό είναι μισή γλώσσα.',
       },
     ],
     levelsTitle: 'Επίπεδα γλωσσομάθειας',
-    levelsLead: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+    levelsLead: 'Από το Α1 μέχρι το Γ2, κάθε επίπεδο είναι ένα σκαλί. Πατήστε ένα και δείτε τι θα μπορείτε να κάνετε.',
     examsTitle: 'Πιστοποιήσεις',
     exams: [
-      'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-      'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+      'Τα γαλλικά μας ακολουθούν το Κοινό Ευρωπαϊκό Πλαίσιο Αναφοράς (Α1–Γ2).',
+      'Για πιστοποιήσεις και προετοιμασία φέτος, καλέστε μας στο 210 981 0888.',
     ],
     audiencesTitle: 'Για ποιους είναι',
     audiences: [
       {
         title: 'Παιδιά',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla.',
+        text: 'Γαλλικά με παιχνίδι και τραγούδι — μια δεύτερη ξένη γλώσσα, γελώντας.',
       },
       {
         title: 'Έφηβοι',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'Για το σχολείο, για ταξίδια, για το μέλλον: τα γαλλικά ανοίγουν πόρτες.',
       },
       {
         title: 'Ενήλικες',
-        text: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        text: 'Γαλλικά για ταξίδια, για δουλειά ή απλώς για την χαρά τους.',
       },
     ],
-    note: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    note: 'Για δίδακτρα, ωράρια και θέσεις, καλέστε μας στο 210 981 0888.',
     cta: {
       title: 'Ρωτήστε μας για τα τμήματα Γαλλικών.',
       primary: 'Επικοινωνία',
@@ -555,121 +512,105 @@ export const el = {
   },
   levels: {
     title: 'Τα έξι επίπεδα του CEFR',
-    note: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    note: 'Τα επίπεδα CEFR — ο κοινός «χάρτης» των σχολών γλωσσών στην Ευρώπη. Το επίπεδό σας το βρίσκουμε μαζί, με μια κουβέντα.',
     labels: {
-      canDo: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+      canDo: 'Τι θα μπορείτε να κάνετε σε αυτό το επίπεδο:',
     },
     items: [
       {
         code: 'A1',
         name: 'Αρχάριοι',
-        summary: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+        summary: 'Τα πρώτα βήματα: χαιρετάτε, συστήνεστε, τα βγάζετε πέρα με τα βασικά.',
         canDo: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
-          'Cras mattis consectetur purus sit amet fermentum.',
+          'Να χαιρετάτε και να συστήνεστε.',
+          'Να καταλαβαίνετε απλές, αργές προτάσεις.',
         ],
       },
       {
         code: 'A2',
         name: 'Στοιχειώδης γνώση',
-        summary: 'Donec ullamcorper nulla non metus auctor fringilla.',
+        summary: 'Τα βασικά «κάθονται»: ψωνίζετε, ρωτάτε τον δρόμο, μιλάτε για την καθημερινότητα.',
         canDo: [
-          'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
-          'Aenean lacinia bibendum nulla sed consectetur.',
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+          'Να μιλάτε για την καθημερινή ζωή σας.',
+          'Να ψωνίζετε και να ζητάτε πληροφορίες.',
         ],
       },
       {
         code: 'B1',
         name: 'Μέτρια γνώση',
-        summary: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        summary: 'Ξεκινά η άνεση: ταξιδεύετε, συζητάτε και τα βγάζετε πέρα μόνοι σας.',
         canDo: [
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          'Να ταξιδεύετε και να τα βγάζετε πέρα.',
+          'Να μιλάτε για σχέδια και όνειρα.',
         ],
       },
       {
         code: 'B2',
         name: 'Καλή γνώση',
-        summary: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        summary: 'Το επίπεδο του Lower: συζητάτε με άνεση και επιχειρηματολογείτε.',
         canDo: [
-          'Cras mattis consectetur purus sit amet fermentum.',
-          'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
-          'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+          'Να συζητάτε με άνεση με φυσικούς ομιλητές.',
+          'Να παρουσιάζετε και να υποστηρίζετε τη γνώμη σας.',
         ],
       },
       {
         code: 'C1',
         name: 'Προχωρημένη γνώση',
-        summary: 'Aenean lacinia bibendum nulla sed consectetur.',
+        summary: 'Η γλώσσα γίνεται εργαλείο: σπουδάζετε, εργάζεστε, εκφράζεστε με ακρίβεια.',
         canDo: [
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+          'Να εκφράζεστε με άνεση, χωρίς να ψάχνετε τις λέξεις.',
+          'Να καταλαβαίνετε απαιτητικά κείμενα.',
         ],
       },
       {
         code: 'C2',
         name: 'Άριστη γνώση',
-        summary: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        summary: 'Το επίπεδο του Proficiency: η γλώσσα είναι πια δική σας.',
         canDo: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-          'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+          'Να καταλαβαίνετε σχεδόν τα πάντα.',
+          'Να εκφράζεστε με ακρίβεια — και χιούμορ.',
         ],
       },
     ],
   },
   method: {
     eyebrow: 'Η μέθοδός μας',
-    title: 'Μάθηση που στηρίζεται στην κατανόηση.',
-    lead: 'Donec ullamcorper nulla non metus auctor fringilla.',
+    title: 'Καταλαβαίνουμε. Μιλάμε. Παίζουμε.',
+    lead: 'Κανένα μαγικό κόλπο — μια μέθοδος που δουλεύει: κατανόηση, συζήτηση και πολλή ενθάρρυνση. Τα υπόλοιπα είναι θέμα χρόνου (και λίγου παιχνιδιού).',
     pillars: [
       {
         number: '01',
-        title: 'Ουσιαστική κατανόηση',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        title: 'Πρώτα καταλαβαίνουμε',
+        text: 'Πρώτα καταλαβαίνουμε, μετά αποστηθίζουμε. Αν κάτι δεν «κάθεται», το ξαναλέμε αλλιώς — με παράδειγμα, με παιχνίδι, με αστείο.',
       },
       {
         number: '02',
-        title: 'Ενεργή συμμετοχή',
-        text: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        title: 'Μιλάμε πολύ',
+        text: 'Κανείς δεν μαθαίνει γλώσσα σιωπηλά. Μιλάμε, ρωτάμε, παίζουμε ρόλους — και μερικές φορές τραγουδάμε.',
       },
       {
         number: '03',
-        title: 'Σταδιακή πρόοδος',
-        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-      },
-      {
-        number: '04',
-        title: 'Προσωπική καθοδήγηση',
-        text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      },
-      {
-        number: '05',
-        title: 'Αυτοπεποίθηση στην επικοινωνία',
-        text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+        title: 'Θάρρος πρώτα',
+        text: 'Ο στόχος δεν είναι το τέλειο τεστ — είναι να μιλάς χωρίς φόβο. Όταν έρθει το θάρρος, τα πτυχία ακολουθούν.',
       },
     ],
     stepsTitle: 'Πώς ξεκινάμε',
-    stepsLead: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    stepsLead: 'Τρία απλά βήματα — και ξεκινάτε. Χωρίς χαρτιά, χωρίς άγχος.',
     steps: [
       {
         title: 'Τηλεφωνείτε',
-        text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        text: 'Καλέστε μας στο 210 981 0888, Δευτέρα έως Παρασκευή 15:30–21:00.',
       },
       {
         title: 'Συζητάμε',
-        text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
+        text: 'Βρίσκουμε μαζί το κατάλληλο επίπεδο και τμήμα — με μια χαλαρή κουβέντα, όχι εξέταση.',
       },
       {
         title: 'Ξεκινάμε',
-        text: 'Cras mattis consectetur purus sit amet fermentum.',
+        text: 'Κλείνουμε θέση στο τμήμα και ξεκινάτε. Τα υπόλοιπα τα αναλαμβάνουμε εμείς.',
       },
     ],
-    quote: 'Donec ullamcorper nulla non metus auctor fringilla.',
+    quote: '«Να αγαπήσει κάθε μαθητής τη γλώσσα που μαθαίνει.» Αυτός είναι ο στόχος μας — από την πρώτη μέρα.',
     cta: {
       title: 'Έχετε απορίες για τη διδασκαλία;',
       primary: 'Επικοινωνήστε μαζί μας',
@@ -679,7 +620,7 @@ export const el = {
   contact: {
     eyebrow: 'Επικοινωνία',
     title: 'Ελάτε να γνωριστούμε.',
-    lead: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
+    lead: 'Από κοντά, από το τηλέφωνο ή με ένα μήνυμα. Η πόρτα μας είναι ανοιχτή κάθε απόγευμα Δευτέρα έως Παρασκευή.',
     infoTitle: 'Στοιχεία επικοινωνίας',
     addressTitle: 'Διεύθυνση',
     phoneTitle: 'Τηλέφωνο',
@@ -688,13 +629,13 @@ export const el = {
     hoursWeekend: 'Σάββατο & Κυριακή: κλειστά',
     directionsCta: 'Οδηγίες με χάρτη',
     mapTitle: 'Η σχολή στον χάρτη',
-    mapConsent: 'Aenean lacinia bibendum nulla sed consectetur.',
+    mapConsent: 'Ο χάρτης της Google φορτώνει μόνο αν το επιλέξετε.',
     mapLoad: 'Φόρτωση χάρτη',
-    mapNote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-    mapPrivacy: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    mapNote: 'Πλειάδων 48, Παλαιό Φάληρο — κοντά στη θάλασσα!',
+    mapPrivacy: 'Αν φορτώσετε τον χάρτη, η Google θα δει ότι επισκεφτήκατε τη σελίδα. Χωρίς τη συγκατάθεσή σας, δεν φορτώνει τίποτα.',
     form: {
       title: 'Φόρμα επικοινωνίας',
-      intro: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      intro: 'Γράψτε μας λίγα λόγια και θα απαντήσουμε κατά τις ώρες λειτουργίας. Αν βιάζεστε, το τηλέφωνο είναι γρηγορότερο: 210 981 0888.',
       name: 'Ονοματεπώνυμο',
       namePlaceholder: 'π.χ. Μαρία Παπαδοπούλου',
       email: 'Email',
@@ -723,12 +664,12 @@ export const el = {
       submit: 'Αποστολή μηνύματος',
       submitting: 'Αποστολή…',
       successTitle: 'Το μήνυμα στάλθηκε.',
-      successBody: 'Ευχαριστούμε για την επικοινωνία. Θα απαντήσουμε το συντομότερο δυνατό κατά τις ώρες λειτουργίας.',
+      successBody: 'Ευχαριστούμε! Θα απαντήσουμε το συντομότερο δυνατό κατά τις ώρες λειτουργίας.',
       errorTitle: 'Το μήνυμα δεν στάλθηκε.',
       errorBody: 'Παρουσιάστηκε πρόβλημα. Δοκιμάστε ξανά ή καλέστε μας στο 210 981 0888.',
       notConfiguredTitle: 'Η φόρμα δεν είναι ακόμη ενεργοποιημένη.',
       notConfiguredBody: 'Η αποστολή email δεν έχει ρυθμιστεί από τη σχολή. Μέχρι τότε, επικοινωνήστε τηλεφωνικά στο 210 981 0888.',
-      notice: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+      notice: 'Το μήνυμά σας πηγαίνει κατευθείαν στη σχολή, μόνο για να απαντήσουμε. Δεν το μοιραζόμαστε με κανέναν άλλον.',
       validation: {
         nameRequired: 'Συμπληρώστε το ονοματεπώνυμό σας.',
         nameShort: 'Το ονοματεπώνυμο είναι πολύ σύντομο.',
@@ -744,32 +685,24 @@ export const el = {
   },
   faq: {
     eyebrow: 'Συχνές ερωτήσεις',
-    title: 'Ό,τι ρωτούν συχνότερα οι οικογένειες.',
-    lead: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+    title: 'Ρωτάτε; Απαντάμε!',
+    lead: 'Οι ερωτήσεις που μας κάνουν συχνότερα οι οικογένειες του Φαλήρου. Λείπει η δική σας; Καλέστε μας: 210 981 0888.',
     items: [
       {
         q: 'Σε ποιες γλώσσες μπορώ να εγγραφώ;',
-        a: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        a: 'Αγγλικά και γαλλικά, για παιδιά από 4 ετών, εφήβους και ενήλικες — από το Baby Language μέχρι το Proficiency.',
       },
       {
         q: 'Πώς επιλέγεται το κατάλληλο επίπεδο;',
-        a: 'Cras mattis consectetur purus sit amet fermentum.',
-      },
-      {
-        q: 'Πότε πραγματοποιούνται τα μαθήματα;',
-        a: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        a: 'Με μια χαλαρή κουβέντα — όχι εξέταση. Βρίσκουμε πού βρίσκεστε και ξεκινάμε από εκεί.',
       },
       {
         q: 'Πώς μπορώ να ενημερωθώ για το κόστος;',
-        a: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        a: 'Για δίδακτρα και θέσεις, καλέστε μας στο 210 981 0888 — θα σας τα πούμε με ακρίβεια, χωρίς εκπλήξεις.',
       },
       {
         q: 'Υπάρχει προετοιμασία για πιστοποιήσεις;',
-        a: 'Aenean lacinia bibendum nulla sed consectetur.',
-      },
-      {
-        q: 'Πώς μπορώ να επικοινωνήσω με τη σχολή;',
-        a: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        a: 'Ναι — ECCE (Lower) και ECPE (Proficiency) της Michigan. Τον Ιούλιο του 2026: 100% επιτυχία! Για τα γαλλικά, ρωτήστε μας τι ισχύει φέτος.',
       },
     ],
   },
@@ -777,55 +710,38 @@ export const el = {
     eyebrow: 'Νομικές πληροφορίες',
     title: 'Πολιτική απορρήτου',
     updatedLabel: 'Τελευταία ενημέρωση',
-    updated: 'Νοέμβριος 2026',
-    notice: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    updated: 'Δεκέμβριος 2026',
+    notice: 'Η παρούσα πολιτική είναι υπό έγκριση από τη σχολή. Απορία για τα δεδομένα σας; Καλέστε μας στο 210 981 0888.',
     sections: [
       {
         heading: 'Υπεύθυνος επεξεργασίας',
         paragraphs: [
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+          'Υπεύθυνη επεξεργασίας είναι η Σχολή Ξένων Γλωσσών Ακοντίδου, Πλειάδων 48, 175 62 Παλαιό Φάληρο — υπεύθυνη σχολής η Έλενα Ακοντίδου, τηλ. 210 981 0888. Η διεύθυνση email θα προστεθεί μόλις οριστεί από τη σχολή.',
         ],
       },
       {
-        heading: 'Ποια δεδομένα συλλέγουμε',
+        heading: 'Τι συλλέγουμε',
         paragraphs: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          'Μόνο όσα μας γράφετε στη φόρμα: ονοματεπώνυμο, email, προαιρετικά τηλέφωνο, θέμα και μήνυμα. Χωρίς analytics, χωρίς παρακολούθηση — μόνο η επιλογή σας για τα cookies αποθηκεύεται στον περιηγητή σας.',
         ],
       },
       {
-        heading: 'Σκοπός και νομική βάση',
+        heading: 'Γιατί & για πόσο',
         paragraphs: [
-          'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
-          'Donec ullamcorper nulla non metus auctor fringilla.',
-        ],
-      },
-      {
-        heading: 'Διατήρηση δεδομένων',
-        paragraphs: ['Maecenas faucibus mollis interdum, nulla vitae elit libero.'],
-      },
-      {
-        heading: 'Αποδέκτες',
-        paragraphs: [
-          'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+          'Τα στοιχεία χρησιμοποιούνται μόνο για να απαντήσουμε στο αίτημά σας, με τη συγκατάθεσή σας — την οποία μπορείτε να ανακαλέσετε καλώντας μας. Κρατάμε τα μηνύματα μόνο όσο χρειάζεται· η ακριβής περίοδος θα οριστεί από τη σχολή.',
         ],
       },
       {
         heading: 'Τα δικαιώματά σας',
         paragraphs: [
-          'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+          'Δικαίωμα πρόσβασης, διόρθωσης και διαγραφής των στοιχείων σας, καθώς και περιορισμού ή εναντίωσης. Για να τα ασκήσετε, καλέστε μας στο 210 981 0888 — ή καταγγείλετε στην Αρχή Προστασίας Δεδομένων.',
         ],
       },
       {
-        heading: 'Ασφάλεια',
-        paragraphs: ['Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.'],
-      },
-      {
-        heading: 'Αλλαγές στην πολιτική',
-        paragraphs: ['Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.'],
+        heading: 'Χάρτης & ασφάλεια',
+        paragraphs: [
+          'Τα στοιχεία σας δεν πωλούνται ούτε μοιράζονται για διαφήμιση. Αν φορτώσετε τον χάρτη της Google, η Google λαμβάνει την IP σας, σύμφωνα με τη δική της πολιτική. Η φόρμα προστατεύεται από έλεγχο προέλευσης, όριο υποβολών και φίλτρο ανεπιθύμητων μηνυμάτων.',
+        ],
       },
     ],
   },
@@ -833,39 +749,39 @@ export const el = {
     eyebrow: 'Νομικές πληροφορίες',
     title: 'Πολιτική cookies',
     updatedLabel: 'Τελευταία ενημέρωση',
-    updated: 'Νοέμβριος 2026',
-    notice: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
-    intro: 'Cras mattis consectetur purus sit amet fermentum.',
+    updated: 'Δεκέμβριος 2026',
+    notice: 'Ελάχιστα cookies — και σας το λέμε ξεκάθαρα: μόνο τα απολύτως απαραίτητα και, αν το επιλέξετε, ο χάρτης της Google.',
+    intro: 'Αυτός ο ιστότοπος δεν σας παρακολουθεί. Χωρίς analytics, χωρίς διαφημίσεις.',
     categoriesTitle: 'Κατηγορίες',
     categories: [
       {
         title: 'Απολύτως απαραίτητα',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla.',
+        text: 'Η επιλογή σας για τα cookies, αποθηκευμένη στον περιηγητή σας. Χωρίς αυτό, θα σας ρωτούσαμε κάθε φορά!',
         always: true,
       },
       {
         title: 'Εξωτερικό περιεχόμενο (Google Maps)',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
+        text: 'Ο χάρτης φορτώνει μόνο αν πατήσετε «Φόρτωση χάρτη». Τότε ισχύει η πολιτική απορρήτου της Google.',
         always: false,
       },
       {
         title: 'Ανάλυση και διαφήμιση',
-        text: 'Aenean lacinia bibendum nulla sed consectetur.',
+        text: 'Δεν χρησιμοποιούμε analytics ούτε διαφημιστικά cookies. Καθόλου.',
         always: false,
       },
     ],
     manageTitle: 'Αλλαγή επιλογής',
-    manageText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    manageText: 'Αλλάξατε γνώμη; Ανοίξτε τις ρυθμίσεις και διαλέξτε ξανά — αποθηκεύεται αμέσως.',
     manageCta: 'Άνοιγμα ρυθμίσεων cookies',
   },
   notFound: {
     eyebrow: 'Σφάλμα 404',
     title: 'Η σελίδα δεν βρέθηκε.',
-    body: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    body: 'Η σελίδα που ψάχνετε μάλλον μετακόμισε — η σχολή όμως είναι στη θέση της, στην Πλειάδων 48!',
     cta: 'Επιστροφή στην αρχική',
   },
   footer: {
-    tagline: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    tagline: 'Μια μικρή, χαρούμενη σχολή γειτονιάς — αγγλικά και γαλλικά, με παιχνίδι και πολλή αγάπη.',
     navTitle: 'Πλοήγηση',
     programmesTitle: 'Προγράμματα',
     contactTitle: 'Επικοινωνία',
@@ -873,16 +789,19 @@ export const el = {
     privacy: 'Πολιτική απορρήτου',
     cookies: 'Πολιτική cookies',
     cookieSettings: 'Ρυθμίσεις cookies',
+    socialTitle: 'Ακολουθήστε μας',
+    facebook: 'Facebook',
+    instagram: 'Instagram',
     hours: 'Δευτέρα – Παρασκευή, 15:30 – 21:00',
     hoursClosed: 'Σάββατο & Κυριακή κλειστά',
     ownerLabel: 'Υπεύθυνη σχολής',
     location: 'Παλαιό Φάληρο, Αθήνα',
     rights: 'Με την επιφύλαξη παντός δικαιώματος.',
-    verifiedNote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    verifiedNote: 'Για δίδακτρα και ωράρια, καλέστε στο 210 981 0888.',
   },
   cookieBanner: {
     title: 'Cookies',
-    body: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+    body: 'Μόνο τα απολύτως απαραίτητα cookies — και ο χάρτης, μόνο αν το διαλέξετε. Χωρίς παρακολούθηση. Διαλέξτε:',
     acceptAll: 'Αποδοχή προαιρετικών',
     essentialOnly: 'Μόνο απαραίτητα',
     policy: 'Πολιτική cookies',

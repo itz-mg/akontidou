@@ -5,16 +5,11 @@ import { Reveal } from '../components/Reveal';
 import { LevelExplorer } from '../components/LevelExplorer';
 import { ContactBand } from '../components/ContactBand';
 import { useLocale } from '../lib/i18n';
+import { homePhotos } from '../lib/photos-home';
 
 export function HomePage() {
   const { locale, copy, href } = useLocale();
   const home = copy.home;
-  const assetBase = import.meta.env.BASE_URL;
-  const galleryImages = [`${assetBase}images/reading-room.webp`, `${assetBase}images/dictionary-pages.webp`];
-  const gallerySizes = [
-    { width: 1200, height: 900 },
-    { width: 1100, height: 760 },
-  ];
 
   return (
     <>
@@ -23,15 +18,24 @@ export function HomePage() {
       <section className="hero">
         <div className="hero__media">
           <img
-            src={`${assetBase}images/hero-books.webp`}
+            src={homePhotos.hero}
             alt={copy.hero.imageAlt}
-            width={1800}
-            height={1013}
+            width={1080}
+            height={608}
             fetchPriority="high"
             decoding="async"
           />
         </div>
         <div className="hero__overlay" aria-hidden="true" />
+        <div className="hero__bubbles" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="hero__inner">
           <div className="container">
             <p className="eyebrow eyebrow--on-dark">{copy.hero.eyebrow}</p>
@@ -96,7 +100,7 @@ export function HomePage() {
             <figure>
               <div className="about__figure">
                 <img
-                  src={`${assetBase}images/about-books.webp`}
+                  src={homePhotos.about}
                   alt={home.intro.imageAlt}
                   width={900}
                   height={1125}
@@ -194,36 +198,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <p className="eyebrow">{home.philosophy.eyebrow}</p>
-            <h2>{home.philosophy.title}</h2>
-          </Reveal>
-
-          <div className="values">
-            {home.philosophy.items.map((item) => (
-              <Reveal key={item.number}>
-                <article className="value">
-                  <span className="value__index" aria-hidden="true">
-                    {item.number}
-                  </span>
-                  <h3 className="value__title">{item.title}</h3>
-                  <p className="value__text">{item.text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          <p style={{ marginTop: '28px' }}>
-            <Link className="link-arrow" to={href('method')}>
-              {home.values.link}
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </p>
-        </div>
-      </section>
-
       <section className="testimonials section">
         <div className="container">
           <Reveal className="section-head">
@@ -262,45 +236,6 @@ export function HomePage() {
             ))}
           </div>
 
-        </div>
-      </section>
-
-      <section className="gallery">
-        <div className="container">
-          <Reveal className="section-head">
-            <p className="eyebrow">{home.gallery.eyebrow}</p>
-            <h2>{home.gallery.title}</h2>
-          </Reveal>
-
-          <div className="gallery__grid">
-            {home.gallery.items.map((item, index) => (
-              <Reveal
-                key={item.caption}
-                delay={index * 0.05}
-                className={`gallery__cell${index === 0 ? ' gallery__cell--lead' : ''}`}
-              >
-                <figure className="gallery__item">
-                  <img
-                    src={galleryImages[index]}
-                    alt={item.alt}
-                    width={gallerySizes[index].width}
-                    height={gallerySizes[index].height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption className="gallery__caption">
-                    <span>{item.caption}</span>
-                    <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-
-            <div className="gallery__cell gallery__plate">
-              <p className="gallery__plate-label">{home.gallery.plateLabel}</p>
-              <p className="gallery__plate-text">{home.gallery.note}</p>
-            </div>
-          </div>
         </div>
       </section>
 

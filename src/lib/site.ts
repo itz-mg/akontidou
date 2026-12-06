@@ -38,13 +38,13 @@ export const site = {
   phoneIntl: '+30 210 981 0888',
   phoneHref: 'tel:+302109810888',
   address: {
-    street: 'Πλειάδων 58',
+    street: 'Πλειάδων 48',
     postalCode: '175 62',
     city: 'Παλαιό Φάληρο',
     region: 'Αττική',
     country: 'Ελλάδα',
     countryCode: 'GR',
-    streetEn: 'Pliadon 58',
+    streetEn: 'Pliadon 48',
     cityEn: 'Palaio Faliro',
     countryEn: 'Greece',
   },
@@ -69,6 +69,11 @@ export const site = {
     place: 'https://www.google.com/maps/search/?api=1&query=37.9302004%2C23.6997463&query_place_id=ChIJdcw4ZYq9oRQR6uqOm8EcnEM',
     directions:
       'https://www.google.com/maps/dir/?api=1&destination=37.9302004%2C23.6997463&destination_place_id=ChIJdcw4ZYq9rRQR6uqOm8EcnEM&travelmode=walking',
+  },
+  /** Official social profiles, as linked from the school's Instagram profile. */
+  social: {
+    facebook: 'https://www.facebook.com/profile.php?id=100055680765547',
+    instagram: 'https://www.instagram.com/akontidou_school',
   },
 } as const;
 
