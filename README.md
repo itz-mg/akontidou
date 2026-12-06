@@ -1,6 +1,6 @@
 # Σχολή Ξένων Γλωσσών Ακοντίδου
 
-Bilingual (Greek / English) website for **Akontidou School of Foreign Languages**, Πλειάδων 58, 175 62 Παλαιό Φάληρο, τηλ. 210 981 0888.
+Bilingual (Greek / English) website for **Akontidou School of Foreign Languages**, Πλειάδων 48, 175 62 Παλαιό Φάληρο, τηλ. 210 981 0888.
 
 - **Greek** is the primary language (`/el`), English is a full translation (`/en`).
 - Server-rendered content is not used; the site is a React SPA served by a small **Node.js / Express** server that also exposes a validated contact endpoint and generated `robots.txt` / `sitemap.xml`.
@@ -210,20 +210,21 @@ the remaining items can be added without redesign:
 - **Activities** — Halloween dress-up, Christmas parties, themed dress-up days, an escape-room activity and the "English with Bamboo" children's course.
 - **Social profiles** — Facebook (linked from Instagram) and Instagram @akontidou_school are now linked in the footer.
 - **Opening hours** — Monday–Friday 15:30–21:00, confirmed by the school's listings.
+- **Address** — confirmed by the user on 6 December 2026: Pleiádon **48** (not 58, as the original school brief said); the site now says 48 everywhere.
+- **Teacher team** — names confirmed by the user on 6 December 2026: Elena Akontidou (head of school), Lori Krikorian and Ioanna (no surname given for Ioanna). No biographies, qualifications or subjects were supplied, so none are stated.
 
 **Still missing — please confirm with the school:**
 
 1. **Founding year** — only "ten school years" (August 2026) is verified; do not state 2016 without confirmation.
 2. **Owner biography and qualifications** for Έλενα Ακοντίδου (the owner card has room for one paragraph).
-3. **Teacher team**: names, qualifications, native-speaker status, permission to publish photos.
+3. **Teacher team**: qualifications, subjects taught, native-speaker status, permission to publish photos (names are now confirmed — see above).
 4. **Examinations actually supported this year for French** (DELF / DALF or other) — no public evidence of French exam preparation was found; the French copy deliberately points to the phone. No Cambridge/IELTS preparation was found either; only Michigan is verified.
 5. **Timetable, group sizes and fees** — deliberately absent; the FAQ points to the phone.
 6. **Email address** for enquiries — required before the contact form can be enabled.
 7. **Data-protection contact and retention period** for the privacy policy.
 8. **Logo and authentic photographs** (classrooms, events, certificates) with written permission.
-9. **Address confirmation**: the site uses Πλειάδων **58** (school brief); the school's Instagram place listing shows **48** for the same place, at the same coordinates. Please confirm which is correct — this is the single most important fact to check.
-10. **Google rating** — the site shows 4.9 / 5 from 17 reviews (from the school brief); no independent Google rating was found in public search in December 2026. Please confirm it is current.
-11. Approval of the two policy pages by the school or its legal adviser.
+9. **Google rating** — the site shows 4.9 / 5 from 17 reviews (from the school brief); no independent Google rating was found in public search in December 2026. Please confirm it is current.
+10. Approval of the two policy pages by the school or its legal adviser.
 
 ---
 

@@ -7,7 +7,7 @@
  * 7 September 2026), plus the school's own listings (phone, address, hours).
  * Contact details, names and the English class ladder (class names, levels and
  * ages) are real and must not be replaced. Anything that could not be verified
- * — fees, timetables, teacher biographies, French exam boards, an email
+ * — fees, timetables, teacher biographies (their names were confirmed by the user on 6 December 2026), French exam boards, an email
  * address — is deliberately left to the phone (+30 210 981 0888), never invented.
  */
 import type { Content } from './el';
@@ -37,7 +37,7 @@ export const en: Content = {
     hoursLabel: 'Opening hours',
     hoursValue: 'Monday – Friday, 15:30 – 21:00',
     hoursNote: 'Saturday & Sunday closed',
-    addressValue: 'Pliadon 58, 175 62 Palaio Faliro',
+    addressValue: 'Pliadon 48, 175 62 Palaio Faliro',
     call: 'Call us',
     directions: 'Get directions',
     contactLink: 'Contact',
@@ -72,8 +72,8 @@ export const en: Content = {
       description: 'First we understand, then we speak, then we do it again — until it comes naturally. See how we teach at Akontidou School.',
     },
     contact: {
-      title: 'Contact — Pliadon 58, Palaio Faliro',
-      description: 'Pliadon 58, Palaio Faliro — Monday to Friday, 15:30–21:00. Call 210 981 0888 or send us a message.',
+      title: 'Contact — Pliadon 48, Palaio Faliro',
+      description: 'Pliadon 48, Palaio Faliro — Monday to Friday, 15:30–21:00. Call 210 981 0888 or send us a message.',
     },
     faq: {
       title: 'Frequently asked questions — Akontidou School',
@@ -113,7 +113,7 @@ export const en: Content = {
       {
         label: 'Area',
         value: 'Palaio Faliro',
-        note: 'Pliadon 58',
+        note: 'Pliadon 48',
       },
       {
         label: 'Hours',
@@ -136,7 +136,7 @@ export const en: Content = {
         note: 'Children, teenagers, adults',
       },
       {
-        value: 'Pliadon 58',
+        value: 'Pliadon 48',
         label: 'Palaio Faliro',
         note: '175 62, Athens',
       },
@@ -301,15 +301,15 @@ export const en: Content = {
       {
         title: 'The space',
         paragraphs: [
-          'You’ll find us at Pliadon 58, in Palaio Faliro — a small, friendly neighbourhood school, open every afternoon, Monday to Friday, 15:30–21:00.',
+          'You’ll find us at Pliadon 48, in Palaio Faliro — a small, friendly neighbourhood school, open every afternoon, Monday to Friday, 15:30–21:00.',
           'You won’t find lecture halls and cold classrooms here. You’ll find rooms that smell of books, a board full of words, and people who know you by your first name.',
         ],
       },
       {
         title: 'The people',
         paragraphs: [
-          'Behind the school is Elena Akontidou and her team — people who love languages and, above all, the children learning them.',
-          'You’ll learn the team’s names and stories best in person: drop by one afternoon and meet us. (And yes, our door is always open for a chat.)',
+          'Behind the school is Elena Akontidou — the head of the school — together with Lori Krikorian and Ioanna. Three teachers who love languages and, above all, the children learning them.',
+          'You’ll learn their stories best in person: drop by one afternoon and meet us. (And yes, our door is always open for a chat.)',
         ],
       },
     ],
@@ -320,7 +320,7 @@ export const en: Content = {
     },
     cta: {
       title: 'We would be glad to meet you.',
-      body: 'Monday to Friday, 15:30–21:00, at Pliadon 58. Call 210 981 0888 or drop by — we’d love to meet you.',
+      body: 'Monday to Friday, 15:30–21:00, at Pliadon 48. Call 210 981 0888 or drop by — we’d love to meet you.',
       primary: 'Contact us',
       secondary: 'Our programmes',
     },
@@ -696,7 +696,7 @@ export const en: Content = {
     mapTitle: 'The school on the map',
     mapConsent: 'The Google map loads only if you choose it — so we share nothing with Google before you tell us to.',
     mapLoad: 'Load map',
-    mapNote: 'You’ll find us at Pliadon 58, in Palaio Faliro — near the sea and the area’s bus stops.',
+    mapNote: 'You’ll find us at Pliadon 48, in Palaio Faliro — near the sea and the area’s bus stops.',
     mapPrivacy: 'If you load the map, Google will see that you visited this page and will apply its own privacy policy. Without your consent, nothing loads.',
     form: {
       title: 'Contact form',
@@ -775,7 +775,7 @@ export const en: Content = {
       },
       {
         q: 'How can I get in touch?',
-        a: 'By phone on 210 981 0888 (Monday–Friday, 15:30–21:00), in person at Pliadon 58, or with the contact form on this page. And on social media: you’ll find us on Facebook and Instagram.',
+        a: 'By phone on 210 981 0888 (Monday–Friday, 15:30–21:00), in person at Pliadon 48, or with the contact form on this page. And on social media: you’ll find us on Facebook and Instagram.',
       },
     ],
   },
@@ -789,7 +789,7 @@ export const en: Content = {
       {
         heading: 'Data controller',
         paragraphs: [
-          'The data controller is Akontidou School of Foreign Languages, Pliadon 58, 175 62 Palaio Faliro — head of school Elena Akontidou, tel. 210 981 0888.',
+          'The data controller is Akontidou School of Foreign Languages, Pliadon 48, 175 62 Palaio Faliro — head of school Elena Akontidou, tel. 210 981 0888.',
           'For data-protection questions you can reach the school by phone. An email contact address will be added once the school sets one.',
         ],
       },
@@ -867,7 +867,7 @@ export const en: Content = {
   notFound: {
     eyebrow: 'Error 404',
     title: 'This page could not be found.',
-    body: 'The page you’re looking for has probably moved — or never existed. Don’t worry: the school is where it’s always been, at Pliadon 58. Head back home and start from there.',
+    body: 'The page you’re looking for has probably moved — or never existed. Don’t worry: the school is where it’s always been, at Pliadon 48. Head back home and start from there.',
     cta: 'Back to home',
   },
   footer: {
