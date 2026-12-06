@@ -90,6 +90,22 @@ export function Footer() {
                 </button>
               </li>
             </ul>
+
+            <h2 className="footer__title" style={{ marginTop: '26px' }}>
+              {copy.footer.socialTitle}
+            </h2>
+            <ul className="footer__list">
+              <li>
+                <a href={site.social.facebook} target="_blank" rel="noreferrer noopener">
+                  {copy.footer.facebook}
+                </a>
+              </li>
+              <li>
+                <a href={site.social.instagram} target="_blank" rel="noreferrer noopener">
+                  {copy.footer.instagram}
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 

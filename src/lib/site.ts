@@ -70,6 +70,11 @@ export const site = {
     directions:
       'https://www.google.com/maps/dir/?api=1&destination=37.9302004%2C23.6997463&destination_place_id=ChIJdcw4ZYq9rRQR6uqOm8EcnEM&travelmode=walking',
   },
+  /** Official social profiles, as linked from the school's Instagram profile. */
+  social: {
+    facebook: 'https://www.facebook.com/profile.php?id=100055680765547',
+    instagram: 'https://www.instagram.com/akontidou_school',
+  },
 } as const;
 
 export const routes: Record<PageKey, Record<Locale, string>> = {

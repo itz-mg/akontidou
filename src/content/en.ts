@@ -1,9 +1,14 @@
 /**
  * English copy. Same structure as the Greek dictionary.
  *
- * Body text is Lorem ipsum placeholder copy, to be replaced with final content.
+ * Final copy (December 2026), written from research into the school itself:
+ * its Facebook page (10-year anniversary reel, 20 August 2026) and Instagram
+ * (@akontidou_school — Michigan results, 15 July 2026; "English with Bamboo",
+ * 7 September 2026), plus the school's own listings (phone, address, hours).
  * Contact details, names and the English class ladder (class names, levels and
- * ages) are real and must not be replaced.
+ * ages) are real and must not be replaced. Anything that could not be verified
+ * — fees, timetables, teacher biographies, French exam boards, an email
+ * address — is deliberately left to the phone (+30 210 981 0888), never invented.
  */
 import type { Content } from './el';
 
@@ -38,8 +43,8 @@ export const en: Content = {
     contactLink: 'Contact',
     reviewsLabel: 'Google rating',
     reviewsValue: '4.9 / 5',
-    reviewsNote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    verifiedNote: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    reviewsNote: 'The rating visitors see on Google — take a look at the reviews there, and tell us what you think in person.',
+    verifiedNote: 'The school’s details — phone, address, hours — as given by the school itself.',
     languagesValue: 'English · French',
     readMore: 'Read more',
     pageNavLabel: 'Section navigation',
@@ -48,46 +53,46 @@ export const en: Content = {
   meta: {
     home: {
       title: 'Akontidou School of Foreign Languages — English & French, Palaio Faliro',
-      description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      description: 'English and French in Palaio Faliro, for children, teenagers and adults. Small steps, lots of talking, and languages worth loving — from the first “hello” to Proficiency.',
     },
     story: {
       title: 'Our story — Akontidou School of Foreign Languages',
-      description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      description: 'Ten school years in Palaio Faliro: first words in English, exam nerves, and tears of joy at results. This is the story of Akontidou School.',
     },
     english: {
       title: 'English courses in Palaio Faliro — Akontidou School',
-      description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      description: 'English classes from age 4 to Proficiency, with preparation for Michigan ECCE and ECPE. One phone call is all it takes to start.',
     },
     french: {
       title: 'French courses in Palaio Faliro — Akontidou School',
-      description: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+      description: 'French classes A1–C2 in Palaio Faliro. Language, culture and lots of conversation — from the first “bonjour” to feeling at ease.',
     },
     method: {
       title: 'Our method — Akontidou School of Foreign Languages',
-      description: 'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+      description: 'First we understand, then we speak, then we do it again — until it comes naturally. See how we teach at Akontidou School.',
     },
     contact: {
       title: 'Contact — Pliadon 58, Palaio Faliro',
-      description: 'Donec ullamcorper nulla non metus auctor fringilla.',
+      description: 'Pliadon 58, Palaio Faliro — Monday to Friday, 15:30–21:00. Call 210 981 0888 or send us a message.',
     },
     faq: {
       title: 'Frequently asked questions — Akontidou School',
-      description: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+      description: 'English or French? Which level? What does it cost? Answers to the questions families in Palaio Faliro ask us most.',
     },
     privacy: {
       title: 'Privacy policy — Akontidou School',
-      description: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      description: 'What information the Akontidou School contact form collects, why, and what your rights are.',
     },
     cookies: {
       title: 'Cookie policy — Akontidou School',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      description: 'Which cookies the Akontidou School website uses — only the essential ones, plus the Google map, only if you choose it.',
     },
   },
   hero: {
     eyebrow: 'Palaio Faliro · English & French',
     title: 'Every language,',
     titleAccent: 'a world of its own.',
-    lead: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    lead: 'A small neighbourhood school in Palaio Faliro, where English and French are learned through play, conversation and plenty of patience — from the first “hello” and “bonjour” to the certificate.',
     primary: 'Our programmes',
     secondary: 'Contact',
     meta: 'Palaio Faliro · Athens',
@@ -141,15 +146,15 @@ export const en: Content = {
         note: 'Saturday & Sunday closed',
       },
     ],
-    note: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    note: 'Ten school years, hundreds of students, and one habit: celebrating every small win like a big one. The numbers below are the ones we know for sure — for the rest, just call us.',
   },
   home: {
     intro: {
       eyebrow: 'The school',
       title: 'Real learning. Languages with perspective.',
       paragraphs: [
-        'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-        'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        'Here, a foreign language isn’t a lesson that “has” to be done — it’s play, conversation and curiosity. From Baby Language to Proficiency, every class has its own rhythm, its own jokes and its own small triumphs.',
+        'Our goal is simple, and we say it from day one: to inspire every student to love the language they’re learning. The certificates come after that — almost on their own, once the language becomes a daily habit.',
       ],
       link: 'The story of the school',
       signature: 'Elena Akontidou',
@@ -164,29 +169,29 @@ export const en: Content = {
         {
           number: '01',
           title: 'Understanding',
-          text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
+          text: 'First we understand, then we memorise. If something doesn’t quite “sit”, we say it differently — with an example, a game, a story.',
         },
         {
           number: '02',
           title: 'Communication',
-          text: 'Cras mattis consectetur purus sit amet fermentum.',
+          text: 'Language is for talking. From the very first lesson, students speak, ask, laugh and — yes — make mistakes. Mistakes are our favourite material.',
         },
         {
           number: '03',
           title: 'Consistency',
-          text: 'Donec ullamcorper nulla non metus auctor fringilla.',
+          text: 'A little at a time, every week, with no gaps and no panic. Progress in a language is like watering a plant: regular, steady and patient.',
         },
         {
           number: '04',
           title: 'Confidence',
-          text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
+          text: 'Nobody learns a language while afraid to speak. So we celebrate every attempt — even when the sentence comes out a little… creatively wrong.',
         },
       ],
     },
     gallery: {
       eyebrow: 'The school in images',
       title: 'Rooms, books, everyday life.',
-      note: 'Aenean lacinia bibendum nulla sed consectetur.',
+      note: 'The photos are indicative — the books, though, are real, as is our love for them. You’ll find photos from the school on our Facebook and Instagram pages.',
       items: [
         {
           alt: 'A reading room with wooden shelves and old books',
@@ -202,9 +207,9 @@ export const en: Content = {
     programmes: {
       eyebrow: 'Programmes',
       title: 'Two languages, one approach.',
-      lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      lead: 'Two languages, one philosophy: we learn by playing, talking and laughing. Pick yours — or ask us which one fits best.',
       cta: 'See the programme',
-      note: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      note: 'Not sure where to start? One call to 210 981 0888 is enough — together we’ll find the right level and class.',
     },
     values: {
       eyebrow: 'Our approach',
@@ -212,28 +217,28 @@ export const en: Content = {
       link: 'How we teach',
     },
     testimonials: {
-      eyebrow: 'Reviews',
-      title: 'What people say after their years here.',
-      note: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-      source: 'Google review',
+      eyebrow: 'Results & moments',
+      title: 'What we celebrate at the school.',
+      note: 'These aren’t other people’s words — they’re moments from the school itself, from its Facebook and Instagram pages.',
+      source: 'The school',
       items: [
         {
-          quote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-          year: '2025',
-        },
-        {
-          quote: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          quote: '100% success in the Michigan exams in July 2026 — 11 students passed ECCE (Lower) and 3 passed ECPE (Proficiency), with honours in speaking, listening and grammar.',
           year: '2026',
         },
         {
-          quote: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-          year: '2023',
+          quote: 'In August 2026 we celebrated ten school years: first words in English, nerves before exams, tears of joy at results — and countless hugs.',
+          year: '2026',
+        },
+        {
+          quote: 'Halloween costumes, Christmas parties, themed dress-up days and an escape room: a language is learned best when we’re having fun.',
+          year: '2026',
         },
       ],
     },
     cta: {
       title: 'The next step starts here.',
-      body: 'Cras mattis consectetur purus sit amet fermentum.',
+      body: 'Give us a call or drop by one afternoon — Monday to Friday, 15:30–21:00. We’ll treat you to a conversation (and maybe a word or two in English).',
       primary: 'Call 210 981 0888',
       secondary: 'Send us a message',
     },
@@ -245,14 +250,14 @@ export const en: Content = {
       title: 'English',
       levels: 'Levels A1 – C2',
       display: 'English.',
-      tagline: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+      tagline: 'From the first “hello” to Proficiency — with games, songs, stories and, when the time comes, serious preparation for certificates.',
       index: '01',
-      summary: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+      summary: 'English here is learned the way it should be: by speaking it. From age 4 to adults, with classes by age and level.',
       points: [
-        'Aenean lacinia bibendum nulla sed consectetur.',
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        'Classes from Baby Language (ages 4–5) to Proficiency (C1–C2).',
+        'Preparation for Michigan Language Assessment ECCE (Lower) and ECPE (Proficiency).',
+        'In July 2026 our students passed the Michigan exams with 100% success — 11 ECCE and 3 ECPE.',
+        'Games, Halloween, Christmas parties and escape rooms — because language lives outside the textbook too.',
       ],
       accent: 'blue',
     },
@@ -262,14 +267,14 @@ export const en: Content = {
       title: 'French',
       levels: 'Levels A1 – C2',
       display: 'Français.',
-      tagline: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      tagline: 'French with a hint of Paris and plenty of conversation — from the first “bonjour” to thinking in French.',
       index: '02',
-      summary: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+      summary: 'French is a language of communication and culture — and that’s how we teach it: with conversation, songs, stories and a touch of French finesse.',
       points: [
-        'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-        'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
-        'Donec ullamcorper nulla non metus auctor fringilla.',
-        'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        'Classes A1–C2 for children, teenagers and adults.',
+        'A focus on speaking — talking, not just translating.',
+        'French culture in the lesson: songs, stories and traditions.',
+        'For certificates and levels, call us on 210 981 0888 — we’ll tell you what applies this year.',
       ],
       accent: 'burgundy',
     },
@@ -277,45 +282,45 @@ export const en: Content = {
   story: {
     eyebrow: 'Our story',
     title: 'A neighbourhood school, sustained over time.',
-    lead: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    lead: 'Ten school years ago, we opened the school’s doors with a dream: a place where children learn, grow and believe in themselves. The dream goes on — with the same first words, the same exam nerves and the same tears of joy at results.',
     sections: [
       {
-        title: 'Decades in the same neighbourhood',
+        title: 'Ten school years — and counting',
         paragraphs: [
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-          'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'In August 2026 we celebrated ten school years in Palaio Faliro. Ten years full of first words in English, questions, laughter at break time, hugs and successes — thousands of small moments that filled our classrooms.',
+          'We don’t count the years in dates, but in students who started in Baby Language and reached Proficiency — and in parents who trusted us again and again.',
         ],
       },
       {
         title: 'Our philosophy',
         paragraphs: [
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+          'We want to inspire every student to love the language they’re learning. When a language is loved, grammar stops being a “lesson” and becomes a game — and the certificates follow almost on their own.',
+          'That’s why our lessons have conversation, games, songs and celebrations: Halloween, Christmas, themed days, even an escape room. Language lives outside the textbook — and we take it out for a walk.',
         ],
       },
       {
         title: 'The space',
         paragraphs: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
+          'You’ll find us at Pliadon 58, in Palaio Faliro — a small, friendly neighbourhood school, open every afternoon, Monday to Friday, 15:30–21:00.',
+          'You won’t find lecture halls and cold classrooms here. You’ll find rooms that smell of books, a board full of words, and people who know you by your first name.',
         ],
       },
       {
         title: 'The people',
         paragraphs: [
-          'Cras mattis consectetur purus sit amet fermentum.',
-          'Donec ullamcorper nulla non metus auctor fringilla.',
+          'Behind the school is Elena Akontidou and her team — people who love languages and, above all, the children learning them.',
+          'You’ll learn the team’s names and stories best in person: drop by one afternoon and meet us. (And yes, our door is always open for a chat.)',
         ],
       },
     ],
     owner: {
       label: 'Head of school',
       name: 'Elena Akontidou',
-      text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
+      text: 'Elena Akontidou is the head of the school. Her dream — a school where children learn, grow and believe in themselves — is what we celebrated in our tenth year.',
     },
     cta: {
       title: 'We would be glad to meet you.',
-      body: 'Aenean lacinia bibendum nulla sed consectetur.',
+      body: 'Monday to Friday, 15:30–21:00, at Pliadon 58. Call 210 981 0888 or drop by — we’d love to meet you.',
       primary: 'Contact us',
       secondary: 'Our programmes',
     },
@@ -323,163 +328,163 @@ export const en: Content = {
   english: {
     eyebrow: 'English programme',
     title: 'English, made clear, step by step.',
-    lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    lead: 'English for everyone — from the first shy “hello” at age 4 to Proficiency. With play when you’re small, with a goal when you’re bigger, and always with plenty of conversation.',
     intro: [
-      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      'English at our school isn’t “just another lesson”. It’s the language we play, sing and solve escape-room riddles in — and, when the time comes, pass exams in with a smile.',
+      'Every student starts at their own level and moves at their own pace. Classes are grouped by age and level, from Baby Language to Proficiency, and progress shows — word by word, week by week.',
     ],
     skillsTitle: 'What the course covers',
     skills: [
       {
         title: 'Listening',
-        text: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+        text: 'We listen to stories, songs and dialogues — until the ear starts “catching” English like it’s the language of the neighbourhood.',
       },
       {
         title: 'Speaking',
-        text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        text: 'We speak from the first lesson. Mistakes are allowed — actually, they’re required. That’s how a language is learned.',
       },
       {
         title: 'Reading',
-        text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        text: 'We read stories you want to finish — not texts you want to forget.',
       },
       {
         title: 'Writing',
-        text: 'Cras mattis consectetur purus sit amet fermentum.',
+        text: 'We write cards, stories and — yes — letters on the board. Small steps, clear thinking, correct spelling.',
       },
       {
         title: 'Grammar',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'Grammar isn’t a punishment: it’s the map. We learn it piece by piece, with examples from everyday life.',
       },
       {
         title: 'Vocabulary',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'Words, words, words — with games, pictures and repetition that never gets boring.',
       },
       {
         title: 'Communication',
-        text: 'Aenean lacinia bibendum nulla sed consectetur.',
+        text: 'At the end of the day, this is what counts: being able to say what you think, to whoever you’re thinking it to.',
       },
     ],
     levelsTitle: 'Language levels',
-    levelsLead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    levelsLead: 'From A1 to C2, every level is a step — and every step has its own view. Tap a level and see what you’ll be able to do.',
     classes: {
       eyebrow: 'Classes',
       title: 'From Baby Language to Proficiency.',
-      lead: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      lead: 'From Baby Language to Proficiency, every class has its name, its age and its level. Find where your student belongs — and if you’re not sure, ask us.',
       groups: [
         {
           title: 'Pre-school',
-          note: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+          note: 'Everything starts with play here: songs, colours, stories and lots of hugs — in English, of course.',
           items: [
             {
               name: 'Baby Language',
               level: 'Pre-A1',
               age: '4 – 5 years',
-              text: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+              text: 'First English through play, songs and stories. Here, “hello” is learned while laughing.',
             },
             {
               name: 'Pre-Junior',
               level: 'Pre-A1',
               age: '5 – 6 years',
-              text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+              text: 'Just before school, English becomes a daily habit: colours, animals, numbers and plenty of imagination.',
             },
           ],
         },
         {
           title: 'Primary school',
-          note: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          note: 'The years when language “sticks” best: reading, writing and lots of conversation, at the child’s own pace.',
           items: [
             {
               name: 'A Junior',
               level: 'A1',
               age: '6 – 7 years',
-              text: 'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+              text: 'The first “proper” step: letters, simple words and the first small sentences — with lots of patience and praise.',
             },
             {
               name: 'B Junior',
               level: 'A1',
               age: '7 – 8 years',
-              text: 'Donec ullamcorper nulla non metus auctor fringilla.',
+              text: 'We read, write and talk more and more — and discover that English is fun.',
             },
             {
               name: 'C Junior',
               level: 'A1',
               age: '8 – 9 years',
-              text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+              text: 'The first little stories, the first jokes in English, and confidence growing along with the vocabulary.',
             },
             {
               name: 'A Senior',
               level: 'A2',
               age: '9 – 10 years',
-              text: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+              text: 'More serious work, same enthusiasm: texts, grammar and conversations that last longer than one sentence.',
             },
             {
               name: 'B Senior',
               level: 'A2',
               age: '10 – 11 years',
-              text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+              text: 'This is where the language starts to “click”: more reading, more writing, and the first steps towards Lower.',
             },
             {
               name: 'C Senior',
               level: 'A2',
               age: '11 – 12 years',
-              text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+              text: 'Preparation with a goal: steady progress, revision and practice — no stress, lots of encouragement.',
             },
             {
               name: 'D Senior',
               level: 'B1',
               age: '12 – 13 years',
-              text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+              text: 'The step up to B1: more demanding texts, richer vocabulary, and the feeling that “I can do this”.',
             },
           ],
         },
         {
           title: 'Secondary school',
-          note: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+          note: 'Serious steps, clear goals: Lower, Proficiency, and the confidence to speak English without nerves.',
           items: [
             {
               name: 'Pre-Lower',
               level: 'B1',
               age: '12 – 14 years',
-              text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+              text: 'Warming up for Lower: strategy, practice, and the confidence that an exam is just a day like any other.',
             },
             {
               name: 'Lower',
               level: 'B2',
               age: '13 – 15 years',
-              text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
+              text: 'The big B2 goal: preparation for the Michigan ECCE — methodical, practised, and with people who believe in you.',
             },
             {
               name: 'Proficiency',
               level: 'C1 – C2',
               age: '15 and over',
-              text: 'Cras mattis consectetur purus sit amet fermentum.',
+              text: 'C1–C2 and the ECPE: the top of the climb. For those who want English to be their language now.',
             },
           ],
         },
       ],
-      note: 'Donec ullamcorper nulla non metus auctor fringilla.',
+      note: 'Ages are indicative — we find each student’s level together, with a chat (and sometimes a short placement chat). Call us on 210 981 0888.',
     },
     examsTitle: 'Certificates',
     exams: [
-      'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
-      'Aenean lacinia bibendum nulla sed consectetur.',
+      'We prepare for the Michigan Language Assessment ECCE (Lower, B2) and ECPE (Proficiency, C1–C2) — methodically, with practice and no panic.',
+      'In July 2026, 14 of our students passed the Michigan exams with 100% success: 11 in ECCE and 3 in ECPE, with honours in Speaking (5), Listening (4) and Grammar, Vocabulary and Reading (3).',
     ],
     audiencesTitle: 'Who it is for',
     audiences: [
       {
         title: 'Children',
-        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        text: 'From age 4, with games, songs and stories. English becomes their favourite “lesson” — although here we don’t even call it a lesson.',
       },
       {
         title: 'Teenagers',
-        text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        text: 'Lower, Proficiency, and the confidence to speak English anywhere — from school to travelling.',
       },
       {
         title: 'Adults',
-        text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        text: 'It’s never too late: classes for adults too, at their own pace and with their own goals. Ask us on the phone.',
       },
     ],
-    note: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    note: 'For fees, class times and available places, call us on 210 981 0888 — each year is shaped around the students.',
     cta: {
       title: 'Ask us about the English classes.',
       primary: 'Contact us',
@@ -489,65 +494,65 @@ export const en: Content = {
   french: {
     eyebrow: 'French programme',
     title: 'French as a language of communication and culture.',
-    lead: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+    lead: 'French that smells of Paris and sounds like a song — from the first “bonjour” to ordering coffee in French without thinking twice.',
     intro: [
-      'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-      'Cras mattis consectetur purus sit amet fermentum.',
+      'French is a language of communication and culture — and that’s how we teach it: with conversation, songs, stories and a little French finesse. No fear of pronunciation: here we practise it while laughing.',
+      'From the first steps (A1) to feeling at ease (C2), each level builds on the last — with patience, repetition and plenty of talking.',
     ],
     skillsTitle: 'What the course covers',
     skills: [
       {
         title: 'Communication',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'We speak from the first lesson — even if at first we speak with… hand gestures. That’s how all good conversations begin.',
       },
       {
         title: 'Vocabulary',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'Words that stay: with pictures, games and stories from everyday French life.',
       },
       {
         title: 'Grammar',
-        text: 'Aenean lacinia bibendum nulla sed consectetur.',
+        text: 'Even French grammar has its logic — we discover it piece by piece, without panic.',
       },
       {
         title: 'Reading',
-        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        text: 'We read stories and texts you want to finish — and suddenly, French reads itself.',
       },
       {
         title: 'Listening',
-        text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        text: 'We listen to French until the ear gets used to it — songs, dialogues and stories.',
       },
       {
         title: 'French culture',
-        text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        text: 'Songs, traditions, stories and a little French culture — because a language without its culture is only half a language.',
       },
       {
         title: 'Examinations',
-        text: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        text: 'For certificates and levels, call us on 210 981 0888 — we’ll tell you what applies this year and what preparation we offer.',
       },
     ],
     levelsTitle: 'Language levels',
-    levelsLead: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+    levelsLead: 'From A1 to C2, every level is a step. Tap a level and see what you’ll be able to do in French.',
     examsTitle: 'Certificates',
     exams: [
-      'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-      'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+      'Our French follows the Common European Framework of Reference (A1–C2).',
+      'For certificates, levels and exam preparation this year, call us on 210 981 0888 — we’ll tell you exactly what we offer.',
     ],
     audiencesTitle: 'Who it is for',
     audiences: [
       {
         title: 'Children',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla.',
+        text: 'French through play and song — a second foreign language learned while laughing.',
       },
       {
         title: 'Teenagers',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'For school, for travel, for the future: French opens doors — and we open them together.',
       },
       {
         title: 'Adults',
-        text: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        text: 'French for travel, for work, or simply for the joy of it. It’s never too late for a “bonjour”.',
       },
     ],
-    note: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    note: 'For fees, class times and available places, call us on 210 981 0888.',
     cta: {
       title: 'Ask us about the French classes.',
       primary: 'Contact us',
@@ -556,69 +561,69 @@ export const en: Content = {
   },
   levels: {
     title: 'The six CEFR levels',
-    note: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    note: 'The levels are from the Common European Framework of Reference (CEFR) — the shared “map” used by language schools across Europe. We’ll find your level together, over a chat.',
     labels: {
-      canDo: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+      canDo: 'What you’ll be able to do at this level:',
     },
     items: [
       {
         code: 'A1',
         name: 'Beginner',
-        summary: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+        summary: 'The first steps: you greet people, introduce yourself and get by with the basics.',
         canDo: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
-          'Cras mattis consectetur purus sit amet fermentum.',
+          'Greet people and introduce yourself.',
+          'Understand simple, slow sentences.',
+          'Say a few words about yourself and your family.',
         ],
       },
       {
         code: 'A2',
         name: 'Elementary',
-        summary: 'Donec ullamcorper nulla non metus auctor fringilla.',
+        summary: 'The basics “sit”: you shop, ask the way and talk about everyday life.',
         canDo: [
-          'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
-          'Aenean lacinia bibendum nulla sed consectetur.',
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+          'Talk about everyday life and your routine.',
+          'Shop and ask for information.',
+          'Understand simple texts and announcements.',
         ],
       },
       {
         code: 'B1',
         name: 'Intermediate',
-        summary: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        summary: 'Comfort begins: you travel, chat and get by on your own.',
         canDo: [
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          'Get by in most situations while travelling.',
+          'Talk about plans, dreams and experiences.',
+          'Write simple texts about things you know.',
         ],
       },
       {
         code: 'B2',
         name: 'Upper intermediate',
-        summary: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        summary: 'The Lower level: you discuss with ease and make your case.',
         canDo: [
-          'Cras mattis consectetur purus sit amet fermentum.',
-          'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
-          'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+          'Talk comfortably with native speakers.',
+          'Present and defend your opinion.',
+          'Understand texts with more complex ideas.',
         ],
       },
       {
         code: 'C1',
         name: 'Advanced',
-        summary: 'Aenean lacinia bibendum nulla sed consectetur.',
+        summary: 'Language becomes a tool: you study, work and express yourself precisely.',
         canDo: [
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+          'Express yourself fluently, without hunting for words.',
+          'Understand demanding texts and hidden meanings.',
+          'Write clear, well-structured texts.',
         ],
       },
       {
         code: 'C2',
         name: 'Proficient',
-        summary: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        summary: 'The Proficiency level: the language is yours now.',
         canDo: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
-          'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
+          'Understand almost everything, written and spoken.',
+          'Express yourself precisely, subtly and with humour.',
+          'Use the language like a native speaker.',
         ],
       },
     ],
@@ -626,51 +631,51 @@ export const en: Content = {
   method: {
     eyebrow: 'Our method',
     title: 'Learning built on understanding.',
-    lead: 'Donec ullamcorper nulla non metus auctor fringilla.',
+    lead: 'There’s no magic trick — but there is a method that works: understanding, conversation, repetition and plenty of encouragement. The rest is a matter of time (and a little play).',
     pillars: [
       {
         number: '01',
         title: 'Genuine understanding',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        text: 'First we understand, then we memorise. If something doesn’t “sit”, we say it differently — with an example, a game, a story.',
       },
       {
         number: '02',
         title: 'Active participation',
-        text: 'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        text: 'Nobody learns a language in silence. Our students speak, ask, role-play and — sometimes — sing.',
       },
       {
         number: '03',
         title: 'Steady progress',
-        text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        text: 'Step by step, level by level. No jumps and no gaps — progress shows, week by week.',
       },
       {
         number: '04',
         title: 'Personal guidance',
-        text: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        text: 'Every student is different — and we know them by name. Guidance is personal, and so is the encouragement.',
       },
       {
         number: '05',
         title: 'Confidence in communication',
-        text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+        text: 'The goal isn’t a perfect test — it’s speaking without fear. When confidence comes, the certificates follow.',
       },
     ],
     stepsTitle: 'How we start',
-    stepsLead: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    stepsLead: 'Three simple steps — and you’re off. No paperwork, no stress, no commitments from the first phone call.',
     steps: [
       {
         title: 'You call',
-        text: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+        text: 'Call us on 210 981 0888, Monday to Friday, 15:30–21:00. Tell us about the student — age, level, goals — and we’ll listen.',
       },
       {
         title: 'We talk',
-        text: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
+        text: 'Together we find the right level and class. If needed, we have a short, relaxed placement chat — a conversation, not an exam.',
       },
       {
         title: 'We begin',
-        text: 'Cras mattis consectetur purus sit amet fermentum.',
+        text: 'We book a place in the class and you start. Books, notebooks and plenty of enthusiasm — we take care of the rest.',
       },
     ],
-    quote: 'Donec ullamcorper nulla non metus auctor fringilla.',
+    quote: '“To inspire every student to love the language they’re learning.” That’s been our goal from day one — and the reason we celebrate every small win like a big one.',
     cta: {
       title: 'Questions about how we teach?',
       primary: 'Contact us',
@@ -680,7 +685,7 @@ export const en: Content = {
   contact: {
     eyebrow: 'Contact',
     title: 'Come and meet us.',
-    lead: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
+    lead: 'Come and meet us — in person, by phone or with a message. Our door is open every afternoon, Monday to Friday.',
     infoTitle: 'Contact details',
     addressTitle: 'Address',
     phoneTitle: 'Phone',
@@ -689,13 +694,13 @@ export const en: Content = {
     hoursWeekend: 'Saturday & Sunday: closed',
     directionsCta: 'Get directions',
     mapTitle: 'The school on the map',
-    mapConsent: 'Aenean lacinia bibendum nulla sed consectetur.',
+    mapConsent: 'The Google map loads only if you choose it — so we share nothing with Google before you tell us to.',
     mapLoad: 'Load map',
-    mapNote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-    mapPrivacy: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    mapNote: 'You’ll find us at Pliadon 58, in Palaio Faliro — near the sea and the area’s bus stops.',
+    mapPrivacy: 'If you load the map, Google will see that you visited this page and will apply its own privacy policy. Without your consent, nothing loads.',
     form: {
       title: 'Contact form',
-      intro: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      intro: 'Write us a few words — about the student, the level or your question — and we’ll reply during opening hours. If you’re in a hurry, the phone is faster: 210 981 0888.',
       name: 'Full name',
       namePlaceholder: 'e.g. Maria Papadopoulou',
       email: 'Email',
@@ -729,7 +734,7 @@ export const en: Content = {
       errorBody: 'Something went wrong. Please try again or call us on 210 981 0888.',
       notConfiguredTitle: 'The form is not active yet.',
       notConfiguredBody: 'Email delivery has not been configured by the school yet. In the meantime, please call 210 981 0888.',
-      notice: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+      notice: 'Your message goes straight to the school, and only to answer your enquiry. We don’t share it with anyone else.',
       validation: {
         nameRequired: 'Please enter your name.',
         nameShort: 'That name looks too short.',
@@ -746,31 +751,31 @@ export const en: Content = {
   faq: {
     eyebrow: 'Frequently asked questions',
     title: 'What families ask us most.',
-    lead: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+    lead: 'What families in Palaio Faliro ask us most — with simple answers. If your question is missing, the phone is always open: 210 981 0888.',
     items: [
       {
         q: 'Which languages can I enrol in?',
-        a: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+        a: 'English and French, for children from age 4, teenagers and adults — from Baby Language to Proficiency.',
       },
       {
         q: 'How is the right level chosen?',
-        a: 'Cras mattis consectetur purus sit amet fermentum.',
+        a: 'With a conversation — and, if needed, a short, relaxed placement chat. It isn’t an exam, it’s a chat: we find where you are and start from there.',
       },
       {
         q: 'When do lessons take place?',
-        a: 'Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        a: 'Lessons take place in the afternoons, Monday to Friday, 15:30–21:00. Class times are set each year — call us to find out what applies this year.',
       },
       {
         q: 'How can I find out about fees?',
-        a: 'Maecenas faucibus mollis interdum, nulla vitae elit libero.',
+        a: 'For fees and available places, call us on 210 981 0888. Each year is shaped around the classes and students, so we prefer to tell you on the phone — accurately and without surprises.',
       },
       {
         q: 'Is there preparation for certificates?',
-        a: 'Aenean lacinia bibendum nulla sed consectetur.',
+        a: 'Yes — we prepare for the Michigan Language Assessment ECCE (Lower) and ECPE (Proficiency). In July 2026 our students achieved 100% success in the Michigan exams. For French, ask us what applies this year.',
       },
       {
         q: 'How can I get in touch?',
-        a: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        a: 'By phone on 210 981 0888 (Monday–Friday, 15:30–21:00), in person at Pliadon 58, or with the contact form on this page. And on social media: you’ll find us on Facebook and Instagram.',
       },
     ],
   },
@@ -778,55 +783,55 @@ export const en: Content = {
     eyebrow: 'Legal information',
     title: 'Privacy policy',
     updatedLabel: 'Last updated',
-    updated: 'November 2026',
-    notice: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    updated: 'December 2026',
+    notice: 'This policy is awaiting approval by the school. If you have a question about your data, call us on 210 981 0888.',
     sections: [
       {
         heading: 'Data controller',
         paragraphs: [
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+          'The data controller is Akontidou School of Foreign Languages, Pliadon 58, 175 62 Palaio Faliro — head of school Elena Akontidou, tel. 210 981 0888.',
+          'For data-protection questions you can reach the school by phone. An email contact address will be added once the school sets one.',
         ],
       },
       {
         heading: 'What data we collect',
         paragraphs: [
-          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-          'Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+          'Through the contact form we collect only what you write to us: your name, email, optionally your phone number, your subject of interest and your message.',
+          'The website uses no analytics and does not track your browsing. The only preference stored in your browser is your cookie choice.',
         ],
       },
       {
         heading: 'Purpose and legal basis',
         paragraphs: [
-          'Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
-          'Donec ullamcorper nulla non metus auctor fringilla.',
+          'We use the form’s details only to answer your enquiry — nothing else, nothing more.',
+          'The legal basis is your consent, which you give when you send the message. You can withdraw it at any time by calling us.',
         ],
       },
       {
         heading: 'Retention',
-        paragraphs: ['Maecenas faucibus mollis interdum, nulla vitae elit libero.'],
+        paragraphs: ['We keep messages only as long as needed to answer and follow up on your enquiry. The exact retention period will be set by the school.'],
       },
       {
         heading: 'Recipients',
         paragraphs: [
-          'Aenean lacinia bibendum nulla sed consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+          'Your details are not sold, rented or shared with third parties for advertising.',
+          'If you choose to load the Google map, Google receives your IP address and browsing information, under its own privacy policy.',
         ],
       },
       {
         heading: 'Your rights',
         paragraphs: [
-          'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+          'You have the right to access, correct and delete your details, and to restrict or object to their processing.',
+          'To exercise your rights, call us on 210 981 0888. You also have the right to complain to the Hellenic Data Protection Authority.',
         ],
       },
       {
         heading: 'Security',
-        paragraphs: ['Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.'],
+        paragraphs: ['The contact form is protected by an origin check, a submission limit and a spam filter. Messages are sent as plain text, without formatting.'],
       },
       {
         heading: 'Changes to this policy',
-        paragraphs: ['Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.'],
+        paragraphs: ['If anything in this policy changes, the “Last updated” date at the top of the page will be updated.'],
       },
     ],
   },
@@ -834,39 +839,39 @@ export const en: Content = {
     eyebrow: 'Legal information',
     title: 'Cookie policy',
     updatedLabel: 'Last updated',
-    updated: 'November 2026',
-    notice: 'Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.',
-    intro: 'Cras mattis consectetur purus sit amet fermentum.',
+    updated: 'December 2026',
+    notice: 'We use very few cookies — and we’ll tell you plainly: only the strictly necessary ones and, if you choose it, the Google map.',
+    intro: 'This website doesn’t track you. We have no analytics, no advertising, and we share nothing with third parties — unless you ask us to load the map.',
     categoriesTitle: 'Categories',
     categories: [
       {
         title: 'Strictly necessary',
-        text: 'Donec ullamcorper nulla non metus auctor fringilla.',
+        text: 'Your cookie choice, stored in your browser. Without it, we’d ask you every time you visit — and nobody wants that.',
         always: true,
       },
       {
         title: 'External content (Google Maps)',
-        text: 'Maecenas faucibus mollis interdum, nulla vitae elit libero. Aenean lacinia bibendum nulla sed consectetur.',
+        text: 'The map loads only if you press “Load map” or accept optional content. Then Google applies its own privacy policy.',
         always: false,
       },
       {
         title: 'Analytics and advertising',
-        text: 'Aenean lacinia bibendum nulla sed consectetur.',
+        text: 'We don’t use analytics or advertising cookies. At all. If that ever changes, you’ll see it here first — and we’ll ask you.',
         always: false,
       },
     ],
     manageTitle: 'Change your choice',
-    manageText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    manageText: 'Changed your mind? No problem — open the settings and choose again. Your choice is saved straight away.',
     manageCta: 'Open cookie settings',
   },
   notFound: {
     eyebrow: 'Error 404',
     title: 'This page could not be found.',
-    body: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    body: 'The page you’re looking for has probably moved — or never existed. Don’t worry: the school is where it’s always been, at Pliadon 58. Head back home and start from there.',
     cta: 'Back to home',
   },
   footer: {
-    tagline: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    tagline: 'A small neighbourhood school in Palaio Faliro — English and French, with play, conversation and plenty of love for language.',
     navTitle: 'Navigation',
     programmesTitle: 'Programmes',
     contactTitle: 'Contact',
@@ -874,16 +879,19 @@ export const en: Content = {
     privacy: 'Privacy policy',
     cookies: 'Cookie policy',
     cookieSettings: 'Cookie settings',
+    socialTitle: 'Follow us',
+    facebook: 'Facebook',
+    instagram: 'Instagram',
     hours: 'Monday – Friday, 15:30 – 21:00',
     hoursClosed: 'Saturday & Sunday closed',
     ownerLabel: 'Head of school',
     location: 'Palaio Faliro, Athens',
     rights: 'All rights reserved.',
-    verifiedNote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    verifiedNote: 'All details on this page come from the school itself. For fees and class times, call 210 981 0888.',
   },
   cookieBanner: {
     title: 'Cookies',
-    body: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+    body: 'We use only the strictly necessary cookies — and the Google map, only if you choose it. No analytics, no tracking. Your call:',
     acceptAll: 'Accept optional',
     essentialOnly: 'Essential only',
     policy: 'Cookie policy',

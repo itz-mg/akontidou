@@ -196,18 +196,33 @@ Run in this workspace on the delivered code:
 
 ## 10. Missing information required from the school
 
-The site is deliberately built so these can be added without redesign:
+In December 2026 the placeholder (Lorem ipsum) copy was replaced with final
+copy researched from the school's own Facebook page (10-year anniversary reel,
+20 August 2026) and Instagram (@akontidou_school — Michigan results, 15 July
+2026; "English with Bamboo", 7 September 2026). That research resolved some
+items and confirmed others as still missing. The site is deliberately built so
+the remaining items can be added without redesign:
 
-1. **Founding year** — the copy says only "δεκαετίες", never a year.
+**Resolved by research (December 2026):**
+
+- **History** — the school celebrated ten school years in August 2026; the copy says "ten school years", never a founding year (which is only implied, circa 2016, and is not stated).
+- **English examinations** — Michigan ECCE (Lower) and ECPE (Proficiency); July 2026 results were 100% passes (11 ECCE, 3 ECPE) with honours in Speaking, Listening and Grammar/Vocabulary/Reading.
+- **Activities** — Halloween dress-up, Christmas parties, themed dress-up days, an escape-room activity and the "English with Bamboo" children's course.
+- **Social profiles** — Facebook (linked from Instagram) and Instagram @akontidou_school are now linked in the footer.
+- **Opening hours** — Monday–Friday 15:30–21:00, confirmed by the school's listings.
+
+**Still missing — please confirm with the school:**
+
+1. **Founding year** — only "ten school years" (August 2026) is verified; do not state 2016 without confirmation.
 2. **Owner biography and qualifications** for Έλενα Ακοντίδου (the owner card has room for one paragraph).
 3. **Teacher team**: names, qualifications, native-speaker status, permission to publish photos.
-4. **Examinations actually supported** this year (Cambridge / Michigan / DELF / DALF levels).
+4. **Examinations actually supported this year for French** (DELF / DALF or other) — no public evidence of French exam preparation was found; the French copy deliberately points to the phone. No Cambridge/IELTS preparation was found either; only Michigan is verified.
 5. **Timetable, group sizes and fees** — deliberately absent; the FAQ points to the phone.
 6. **Email address** for enquiries — required before the contact form can be enabled.
 7. **Data-protection contact and retention period** for the privacy policy.
 8. **Logo and authentic photographs** (classrooms, events, certificates) with written permission.
-9. **Social profiles**, if any exist — none are linked.
-10. **Address confirmation**: the site uses Πλειάδων **58** (municipal listing); Google Maps shows "48" for the same place. Please confirm which is correct.
+9. **Address confirmation**: the site uses Πλειάδων **58** (school brief); the school's Instagram place listing shows **48** for the same place, at the same coordinates. Please confirm which is correct — this is the single most important fact to check.
+10. **Google rating** — the site shows 4.9 / 5 from 17 reviews (from the school brief); no independent Google rating was found in public search in December 2026. Please confirm it is current.
 11. Approval of the two policy pages by the school or its legal adviser.
 
 ---
