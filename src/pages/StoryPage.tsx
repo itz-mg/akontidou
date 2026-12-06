@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
@@ -7,6 +8,7 @@ import { useLocale } from '../lib/i18n';
 export function StoryPage() {
   const { locale, copy } = useLocale();
   const story = copy.story;
+  const teachers = story.teachers;
 
   return (
     <>
@@ -49,11 +51,36 @@ export function StoryPage() {
           ))}
 
           <Reveal>
-            <aside className="owner-card">
-              <p className="owner-card__label">{story.owner.label}</p>
-              <p className="owner-card__name">{story.owner.name}</p>
-              <p className="owner-card__text">{story.owner.text}</p>
-            </aside>
+            <section className="teachers" aria-labelledby="teachers-title">
+              <p className="eyebrow">{teachers.eyebrow}</p>
+              <h2 id="teachers-title" className="teachers__title">
+                {teachers.title}
+              </h2>
+              <p className="teachers__intro">{teachers.intro}</p>
+              <div className="teachers__grid">
+                {teachers.members.map((member) => (
+                  <article className="teacher-card" key={member.name}>
+                    <p className="teacher-card__monogram" aria-hidden="true">
+                      {member.initials}
+                    </p>
+                    <p className="teacher-card__role">{member.role}</p>
+                    <h3 className="teacher-card__name">{member.name}</h3>
+                    <p className="teacher-card__bio">{member.bio}</p>
+                    {member.instagram ? (
+                      <a
+                        className="link-arrow teacher-card__link"
+                        href={`https://www.instagram.com/${member.instagram}/`}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                      >
+                        @{member.instagram}
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            </section>
           </Reveal>
         </div>
       </section>

@@ -88,7 +88,7 @@ No authentic school photographs exist yet, so the site uses editorial imagery th
 
 To add authentic photography: place optimised files in `public/images/`, replace the matching `<img>` in `src/pages/HomePage.tsx` or `src/pages/StoryPage.tsx`, and update the caption/alt text in `src/content/el.ts` and `en.ts`. A generated still life was tried for the third grid cell and discarded because the model produced garbled lettering on the book cover; that cell is now a typographic plate instead.
 
-Do not state unverified facts. The copy avoids founding year, teacher names, qualifications, prices and exam offerings; it directs those questions to the phone instead.
+Do not state unverified facts. The copy avoids founding year, qualifications, prices and exam offerings; it directs those questions to the phone instead. Teacher names are stated only where verified (user confirmation, school posts, or the teachers' own public bios), and Ioanna's surname is not stated anywhere because it has not been confirmed.
 
 ---
 
@@ -211,14 +211,15 @@ the remaining items can be added without redesign:
 - **Social profiles** — Facebook (linked from Instagram) and Instagram @akontidou_school are now linked in the footer.
 - **Opening hours** — Monday–Friday 15:30–21:00, confirmed by the school's listings.
 - **Address** — confirmed by the user on 6 December 2026: Pleiádon **48** (not 58, as the original school brief said); the site now says 48 everywhere.
-- **Teacher team** — names confirmed by the user on 6 December 2026: Elena Akontidou (head of school), Lori Krikorian and Ioanna (no surname given for Ioanna). No biographies, qualifications or subjects were supplied, so none are stated.
+- **Teacher team** — names confirmed by the user on 6 December 2026: Elena Akontidou (head of school), Lori Krikorian and Ioanna (no surname given for Ioanna). A dedicated teachers section was added to the Story page in December 2026 from the school's own Instagram posts and the teachers' own public Instagram bios: Lori Krikorian (@lorikrikorian) teaches English from Pre Junior to C Senior and is thanked for the STYLE Level 4 success (16 July 2026); her bio gives English Language and Literature plus an MSc in Applications of Psychology in the School Community. Elena Akontidou (@elena_acon) links the school in her bio. Ioanna's card says plainly that her surname and subject are still to be confirmed. No photographs are used: both teachers' Instagram profiles are private and no usable public photo of any teacher was found, so the cards use typographic monograms instead of photos.
+- **French teaching** — French exam passes were congratulated on 22 July 2026, with thanks to "madame Zoe" (Instagram @zoi.bar, bio: "French teacher"), and a Chandeleur crêpe class was held on 18 February 2026. The exam board (DELF/DALF?) is still not stated anywhere public, so the French copy still points to the phone. Note: Zoe is a fourth teacher visible in the school's posts; the user named three teachers, so she is not on the site — confirm with the school whether she should be added.
 
 **Still missing — please confirm with the school:**
 
 1. **Founding year** — only "ten school years" (August 2026) is verified; do not state 2016 without confirmation.
-2. **Owner biography and qualifications** for Έλενα Ακοντίδου (the owner card has room for one paragraph).
-3. **Teacher team**: qualifications, subjects taught, native-speaker status, permission to publish photos (names are now confirmed — see above).
-4. **Examinations actually supported this year for French** (DELF / DALF or other) — no public evidence of French exam preparation was found; the French copy deliberately points to the phone. No Cambridge/IELTS preparation was found either; only Michigan is verified.
+2. **Owner biography and qualifications** for Έλενα Ακοντίδου — the Story page now has a teacher card for her, but no qualifications or longer biography have been verified; her public Instagram bio only links the school.
+3. **Teacher team**: Ioanna's surname and subject, native-speaker status for any teacher, and permission to publish photographs of the teachers (their Instagram profiles are private; the school's "THE team" photo, Instagram 10 November 2025, shows four women but does not name who is who, so it was not used). Also confirm whether Zoi Bar (French teacher, @zoi.bar) should be added as a fourth teacher card — see the resolved item above.
+4. **Examinations actually supported this year for French** (DELF / DALF or other) — French exam passes were congratulated in July 2026 (see the resolved item above), but the board name is still not stated anywhere public, so the French copy deliberately points to the phone. No Cambridge/IELTS preparation was found either; only Michigan is verified.
 5. **Timetable, group sizes and fees** — deliberately absent; the FAQ points to the phone.
 6. **Email address** for enquiries — required before the contact form can be enabled.
 7. **Data-protection contact and retention period** for the privacy policy.

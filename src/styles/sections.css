@@ -1540,18 +1540,60 @@
   }
 }
 
-.owner-card {
+.teachers {
   margin-top: 36px;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--accent);
-  background: var(--white);
-  padding: clamp(22px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(28px, 4vw, 44px);
   display: grid;
-  gap: 10px;
-  max-width: 42rem;
+  gap: 14px;
 }
 
-.owner-card__label {
+.teachers__title {
+  font-size: clamp(26px, 3.2vw, 42px);
+  max-width: 22ch;
+}
+
+.teachers__intro {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.teachers__grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+@media (min-width: 60rem) {
+  .teachers__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.teacher-card {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: clamp(22px, 3vw, 28px);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.teacher-card__monogram {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.teacher-card__role {
   font-family: var(--font-mono);
   font-size: 14px;
   letter-spacing: 0.16em;
@@ -1559,18 +1601,22 @@
   color: var(--muted);
 }
 
-.owner-card__name {
+.teacher-card__name {
   font-family: var(--font-display);
-  font-size: clamp(26px, 2.6vw, 34px);
+  font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 600;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.05;
 }
 
-.owner-card__text {
+.teacher-card__bio {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
+}
+
+.teacher-card__link {
+  margin-top: 4px;
 }
 
 /* Story figure */

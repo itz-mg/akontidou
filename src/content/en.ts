@@ -5,9 +5,16 @@
  * its Facebook page (10-year anniversary reel, 20 August 2026) and Instagram
  * (@akontidou_school — Michigan results, 15 July 2026; "English with Bamboo",
  * 7 September 2026), plus the school's own listings (phone, address, hours).
+ * Teacher cards (December 2026) come from the school's own Instagram posts
+ * (Lori Krikorian thanked for STYLE Level 4, 16 July 2026; "Miss Lori's"
+ * classes; "THE team", 10 November 2025) and the teachers' own public
+ * Instagram bios (@lorikrikorian, @elena_acon). Ioanna's surname and subject
+ * are still unknown — the user is asking the school — so her card says so
+ * plainly instead of inventing them.
  * Contact details, names and the English class ladder (class names, levels and
  * ages) are real and must not be replaced. Anything that could not be verified
- * — fees, timetables, teacher biographies (their names were confirmed by the user on 6 December 2026), French exam boards, an email
+ * — fees, timetables, teacher photographs (both teachers' profiles are
+ * private; no usable public photo was found), French exam boards, an email
  * address — is deliberately left to the phone (+30 210 981 0888), never invented.
  */
 import type { Content } from './el';
@@ -309,14 +316,38 @@ export const en: Content = {
         title: 'The people',
         paragraphs: [
           'Behind the school is Elena Akontidou — the head of the school — together with Lori Krikorian and Ioanna. Three teachers who love languages and, above all, the children learning them.',
-          'You’ll learn their stories best in person: drop by one afternoon and meet us. (And yes, our door is always open for a chat.)',
+          'Meet them one by one below — and in person, one afternoon at the school, even better.',
         ],
       },
     ],
-    owner: {
-      label: 'Head of school',
-      name: 'Elena Akontidou',
-      text: 'Elena Akontidou is the head of the school. Her dream — a school where children learn, grow and believe in themselves — is what we celebrated in our tenth year.',
+    teachers: {
+      eyebrow: 'Our team',
+      title: 'Our teachers',
+      intro:
+        'Three teachers, three different stories — and one shared love: watching children speak a foreign language as if it were their own.',
+      members: [
+        {
+          initials: 'EA',
+          name: 'Elena Akontidou',
+          role: 'Head of school',
+          bio: 'The soul of the school — and the dream behind it. Ten school years ago she opened the door at Pliadon 48 with one idea: a school where children learn, grow and believe in themselves. On her Instagram the school comes first — then travel, music and dogs.',
+          instagram: 'elena_acon',
+        },
+        {
+          initials: 'LK',
+          name: 'Lori Krikorian',
+          role: 'English',
+          bio: '“Miss Lori” to the little ones — and the bigger ones too. She teaches English from Pre Junior to C Senior, and her C Senior students aced every part of the STYLE Level 4 exam in summer 2026. She studied English Language and Literature and holds an MSc in Applications of Psychology in the School Community. In her classes, grammar becomes a game — like the day her A Senior class learned the days of the week dancing, with music and riddles.',
+          instagram: 'lorikrikorian',
+        },
+        {
+          initials: 'IO',
+          name: 'Ioanna',
+          role: 'Teacher',
+          bio: 'The third teacher in our team. Her surname and subject will be added here as soon as the school confirms them — until then, you’ll meet her in person, one afternoon at Pliadon 48.',
+          instagram: null,
+        },
+      ],
     },
     cta: {
       title: 'We would be glad to meet you.',

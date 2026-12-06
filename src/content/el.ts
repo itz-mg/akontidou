@@ -5,9 +5,16 @@
  * its Facebook page (10-year anniversary reel, 20 August 2026) and Instagram
  * (@akontidou_school — Michigan results, 15 July 2026; "English with Bamboo",
  * 7 September 2026), plus the school's own listings (phone, address, hours).
+ * Teacher cards (December 2026) come from the school's own Instagram posts
+ * (Lori Krikorian thanked for STYLE Level 4, 16 July 2026; "Miss Lori's"
+ * classes; "THE team", 10 November 2025) and the teachers' own public
+ * Instagram bios (@lorikrikorian, @elena_acon). Ioanna's surname and subject
+ * are still unknown — the user is asking the school — so her card says so
+ * plainly instead of inventing them.
  * Contact details, names and the English class ladder (class names, levels and
  * ages) are real and must not be replaced. Anything that could not be verified
- * — fees, timetables, teacher biographies (their names were confirmed by the user on 6 December 2026), French exam boards, an email
+ * — fees, timetables, teacher photographs (both teachers' profiles are
+ * private; no usable public photo was found), French exam boards, an email
  * address — is deliberately left to the phone (210 981 0888), never invented.
  */
 
@@ -308,14 +315,38 @@ export const el = {
         title: 'Οι άνθρωποι',
         paragraphs: [
           'Πίσω από τη σχολή είναι η Έλενα Ακοντίδου — η υπεύθυνη της σχολής — μαζί με τη Λόρι Κρικόριαν και την Ιωάννα. Τρεις δασκάλες που αγαπούν τις γλώσσες και, κυρίως, τα παιδιά που τις μαθαίνουν.',
-          'Τα βιογραφικά τους θα τα μάθετε καλύτερα από κοντά — περάστε ένα απόγευμα από τη σχολή και γνωριστείτε. (Και ναι, η πόρτα μας είναι πάντα ανοιχτή για μια κουβέντα.)',
+          'Γνώρισέ τες μία μία παρακάτω — κι από κοντά, ένα απόγευμα στη σχολή, ακόμα καλύτερα.',
         ],
       },
     ],
-    owner: {
-      label: 'Υπεύθυνη σχολής',
-      name: 'Έλενα Ακοντίδου',
-      text: 'Η Έλενα Ακοντίδου είναι η υπεύθυνη της σχολής. Το όνειρό της — μια σχολή όπου τα παιδιά μαθαίνουν, εξελίσσονται και πιστεύουν στον εαυτό τους — είναι αυτό που γιορτάσαμε στα δέκα μας χρόνια.',
+    teachers: {
+      eyebrow: 'Η ομάδα μας',
+      title: 'Οι δασκάλες μας',
+      intro:
+        'Τρεις δασκάλες, τρεις διαφορετικές ιστορίες — και μία κοινή αγάπη: να βλέπουν τα παιδιά να μιλάνε μια ξένη γλώσσα σαν να είναι δική τους.',
+      members: [
+        {
+          initials: 'ΕΑ',
+          name: 'Έλενα Ακοντίδου',
+          role: 'Υπεύθυνη σχολής',
+          bio: 'Η ψυχή της σχολής — και το όνειρο πίσω από αυτήν. Δέκα σχολικά χρόνια πριν άνοιξε την πόρτα της Πλειάδων 48 με μία ιδέα: μια σχολή όπου τα παιδιά μαθαίνουν, εξελίσσονται και πιστεύουν στον εαυτό τους. Στο Instagram της η σχολή έρχεται πρώτη — και μετά ταξίδια, μουσική και σκυλιά.',
+          instagram: 'elena_acon',
+        },
+        {
+          initials: 'ΛΚ',
+          name: 'Λόρι Κρικόριαν',
+          role: 'Αγγλικά',
+          bio: 'Η «Miss Lori» των μικρών — και των μεγάλων. Διδάσκει αγγλικά από το Pre Junior μέχρι το C Senior, και οι μαθητές της C Senior αρίστευσαν σε όλα τα μέρη της εξέτασης STYLE Level 4 το καλοκαίρι του 2026. Σπούδασε Αγγλική Γλώσσα και Φιλολογία και έκανε μεταπτυχιακό στις Εφαρμογές της Ψυχολογίας στη Σχολική Κοινότητα. Στις τάξεις της η γραμματική γίνεται παιχνίδι — όπως όταν οι A Senior έμαθαν τις μέρες της εβδομάδας χορεύοντας, με μουσική και γρίφους.',
+          instagram: 'lorikrikorian',
+        },
+        {
+          initials: 'ΙΩ',
+          name: 'Ιωάννα',
+          role: 'Δασκάλα',
+          bio: 'Η τρίτη δασκάλα της ομάδας μας. Το επώνυμο και η ειδικότητά της θα προστεθούν εδώ μόλις μας τα επιβεβαιώσει η σχολή — μέχρι τότε, θα τη γνωρίσεις από κοντά, ένα απόγευμα στην Πλειάδων 48.',
+          instagram: null,
+        },
+      ],
     },
     cta: {
       title: 'Θα χαρούμε να σας γνωρίσουμε.',
