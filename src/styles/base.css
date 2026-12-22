@@ -77,7 +77,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  /* No CSS smooth scrolling: it turned every programmatic scrollTo
+     (route-change top, ScrollTrigger refresh restore) into a long
+     animated drift that fought focus anchoring and landed links at
+     the bottom of the new page. Anchors are handled in Layout. */
+  scroll-behavior: auto;
 }
 
 body {

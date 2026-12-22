@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -12,10 +12,29 @@ function Frame() {
   const { copy } = useLocale();
   const location = useLocation();
 
-  useEffect(() => {
-    if (location.hash) return;
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [location.pathname, location.hash]);
+  /* Route change = top of new page, instantly. Root cause of "links take
+     me to the bottom": html{scroll-behavior:smooth} turned scrollTo(auto)
+     into a long smooth scroll, and the still-focused footer/nav link
+     (which persists across routes) scroll-anchored the viewport back to
+     itself, cancelling it. So: blur, force instant, manual restoration. */
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    const hash = location.hash;
+    if (hash && hash !== '#main') {
+      const target = document.querySelector(hash);
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 110;
+        window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' as ScrollBehavior });
+        return;
+      }
+    }
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }, [location.pathname, location.hash, location.key]);
 
   return (
     <>

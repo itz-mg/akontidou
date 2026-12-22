@@ -144,3 +144,11 @@ body.is-scrolled .site-header{box-shadow:0 14px 40px rgba(4,30,66,.16)!important
 
 .ssa-hero__eyebrow{position:relative;z-index:5}
 @media (max-width:1000px){.float-chip{z-index:2}.float-chip--a{top:23%}.float-chip--b{top:21%}}
+
+/* round 3: hero media clips its parallax; header shrink is transform-only
+   (no layout shift); slider scroll never chains to the page */
+.ssa-hero__media{overflow:hidden}
+.ssa-hero__media>img{will-change:transform}
+.header__inner{transition:transform .35s cubic-bezier(.22,.61,.36,1);transform-origin:50% 0}
+body.is-scrolled .header__inner{transform:scale(.92)}
+.teacher-slider{overscroll-behavior:contain}
