@@ -18,8 +18,8 @@ export function Footer() {
         <i className="lx-crop lx-crop--tl" aria-hidden="true" /><i className="lx-crop lx-crop--tr" aria-hidden="true" />
         <i className="lx-crop lx-crop--bl" aria-hidden="true" /><i className="lx-crop lx-crop--br" aria-hidden="true" />
         <img className="lx-footer__logo" src="/images/akontidou-logo.jpg" alt="Akontidou School of Foreign Languages" loading="lazy" />
-        <h2>{el ? 'Ξεκίνα τη διαδρομή σου εδώ' : 'Start your journey here'}</h2>
-        <p className="lx-hand">{el ? 'Μία σχολή, δύο γλώσσες, μία απλή διαδρομή' : 'One school, two languages, one simple journey'}</p>
+        <h2>{el ? 'Ξεκινήστε από εδώ' : 'Start your journey here'}</h2>
+        <p className="lx-hand">{el ? 'Αγγλικά και Γαλλικά, με σωστή καθοδήγηση σε κάθε επίπεδο' : 'One school, two languages, one simple journey'}</p>
         <p className="lx-footer__meta">
           {site.name[locale]} · {copy.footer.ownerLabel}: {site.owner[locale]}<br />
           {copy.common.addressValue} · {copy.footer.hours}

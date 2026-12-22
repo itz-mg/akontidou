@@ -92,7 +92,7 @@ export function Seo({ pageKey, locale }: SeoProps) {
       telephone: '+302109810888',
       description:
         locale === 'el'
-          ? 'Σχολή ξένων γλωσσών στο Παλαιό Φάληρο με τμήματα Αγγλικών και Γαλλικών.'
+          ? 'Σχολή Ξένων Γλωσσών στο Παλαιό Φάληρο, με τμήματα Αγγλικών και Γαλλικών για παιδιά, εφήβους και ενήλικες.'
           : 'A language school in Palaio Faliro, Athens, teaching English and French.',
       address: {
         '@type': 'PostalAddress',
