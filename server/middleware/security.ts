@@ -3,6 +3,8 @@ import type { NextFunction, Request, Response } from 'express';
 /**
  * Security headers. The development CSP is relaxed only for Vite's HMR client
  * and React refresh preamble; production ships a strict policy.
+ * Google Fonts is allow-listed for the Caveat/Playpen Sans handwriting
+ * stylesheet (fonts.googleapis.com) and its woff2 files (fonts.gstatic.com).
  */
 export function securityHeaders(isProduction: boolean) {
   const contentSecurityPolicy = isProduction
@@ -13,8 +15,8 @@ export function securityHeaders(isProduction: boolean) {
         "frame-ancestors 'self'",
         "form-action 'self'",
         "img-src 'self' data:",
-        "font-src 'self'",
-        "style-src 'self' 'unsafe-inline'",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "script-src 'self'",
         "connect-src 'self'",
         'frame-src https://www.google.com https://maps.google.com',
@@ -26,8 +28,8 @@ export function securityHeaders(isProduction: boolean) {
         "frame-ancestors 'self'",
         "form-action 'self'",
         "img-src 'self' data:",
-        "font-src 'self' data:",
-        "style-src 'self' 'unsafe-inline'",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "script-src 'self' 'unsafe-inline'",
         "connect-src 'self' ws: wss:",
         'frame-src https://www.google.com https://maps.google.com',
