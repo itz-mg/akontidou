@@ -58,6 +58,7 @@ export function HomePage() {
   const [slide, setSlide] = useState(0);
   const [lang, setLang] = useState<'english' | 'french'>('english');
   const [openFaq, setOpenFaq] = useState(0);
+  const [progTab, setProgTab] = useState(0);
   const [now, setNow] = useState(() => new Date());
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -72,10 +73,14 @@ export function HomePage() {
     orbit: ['hello', 'bonjour', 'A1', 'B2', 'C2', 'ECCE', 'ECPE', 'μπράβο!'],
     painA: 'Πολλά πράγματα αποσπούν την προσοχή', painB: 'από αυτό που έχει πραγματικά σημασία',
     pains: ['Ξέχασα να διαβάσω', 'Πού είναι το βιβλίο μου;', 'Πόσο διήρκεσε το μάθημα;', 'Έστειλα την εργασία;', 'Τι άλλαξε στις εξετάσεις;', 'Πάλι επανάληψη.', 'Αξίζει τον κόπο;', '«Μία άσκηση ακόμη»', 'Ποιο είναι το επίπεδό μου;', 'Κυνηγώ τους βαθμούς', 'Σημείωσα το λεξιλόγιο;'],
-    dashTitle: 'Γιατί να επιλέξετε την Ακοντίδου', dashHello: 'Καλό απόγευμα σε όλους', dashSub: 'Πλειάδων 48 · Δευτέρα–Παρασκευή 15:30–21:00',
-    dashCards: [['Ενδεικτικό τμήμα', 'Αγγλικά · A Senior'], ['Επίπεδα', 'Α1 έως Γ2'], ['Εξετάσεις Michigan, Ιούλιος 2026', '100% επιτυχία']],
-    dashRows: ['Baby Language · 4–5 ετών', 'Junior και Senior · Δημοτικό', 'Lower · ECCE', 'Proficiency · ECPE', 'Γαλλικά · Α1–Γ2'],
-    dashToast: 'Τα αποτελέσματα των εξετάσεων Michigan ανακοινώθηκαν', dashCta: 'Δείτε τα προγράμματα', openNow: 'Ώρες λειτουργίας',
+    dashTitle: 'Γιατί να επιλέξετε την Ακοντίδου', dashCta: 'Δείτε τα προγράμματα',
+    repKicker: 'Ενδεικτικός φάκελος μαθητή', repTitle: 'Η πρόοδος του μαθητή, με μια ματιά', repSub: 'Αγγλικά · Τμήμα A Senior · Επίπεδο Β1',
+    repTabs: ['Πρόοδος', 'Πρόγραμμα μαθημάτων', 'Σημείωση της δασκάλας'],
+    repSkills: [['Ομιλία', 86], ['Κατανόηση', 92], ['Γραμματική', 78], ['Λεξιλόγιο', 84]],
+    repPathLabel: 'Η πορεία στα επίπεδα', repNext: 'Επόμενος στόχος: Β2 · Lower (ECCE)',
+    repDays: [['Δευτέρα', 'Αγγλικά A Senior', '17:00–18:30'], ['Τετάρτη', 'Αγγλικά A Senior', '17:00–18:30'], ['Παρασκευή', 'Εξάσκηση στην ομιλία', '18:00–19:00']],
+    repNote: 'Μπράβο! Μιλάς με αυτοπεποίθηση και το λεξιλόγιό σου μεγαλώνει κάθε εβδομάδα. Συνέχισε έτσι — ο στόχος του Β2 είναι κοντά!',
+    repStamp: 'ECCE ✓ 100% επιτυχία · Ιούλιος 2026',
     taxHand: 'το κόστος της σύγχυσης', taxTitle: 'Η εκμάθηση μιας γλώσσας δεν χρειάζεται να είναι τόσο δύσκολη',
     taxCards: [['Εφαρμογές', 'λέξεις χωρίς εξάσκηση στην ομιλία', 'χωρίς καθοδήγηση'], ['Βίντεο', 'πολλές ώρες χωρίς ανατροφοδότηση', 'χωρίς καθοδήγηση'], ['Διάσπαρτα ιδιαίτερα μαθήματα', 'χωρίς συνέχεια', 'χωρίς πρόγραμμα'], ['Σχολή μακριά από το σπίτι', 'μεγαλύτερη μετακίνηση', 'περισσότερος χρόνος'], ['Σημειώσεις παντού', 'χωρίς οργάνωση', 'χωρίς έλεγχο'], ['Εξετάσεις χωρίς προετοιμασία', 'μεγάλο ρίσκο', 'χωρίς καθοδήγηση']],
     taxNotes: ['να επιλέγετε ξανά επίπεδο και τμήμα', 'να αντιγράφετε την ύλη στο τετράδιο', 'να μετράτε μόνοι σας τις ώρες', 'να ξαναγράφετε το λεξιλόγιο στην εργασία'],
@@ -113,10 +118,14 @@ export function HomePage() {
     orbit: ['hello', 'bonjour', 'A1', 'B2', 'C2', 'ECCE', 'ECPE', 'bravo!'],
     painA: 'Too many things pulling you away', painB: 'from the work that actually matters',
     pains: ['Forgot to revise', 'Where’s that book?', 'How long was the lesson?', 'Did I send the homework?', 'What changed in the exam?', 'Revision. Again.', 'Is this worth it?', '“Just one more exercise”', 'What level am I?', 'Chasing grades', 'Did I note the words?'],
-    dashTitle: 'Why choose Akontidou', dashHello: 'Good afternoon, everyone', dashSub: 'Pliadon 48 · Mon–Fri 15:30–21:00',
-    dashCards: [['Next lesson', 'English · A Senior'], ['Levels', 'A1 → C2'], ['Michigan July 2026', '100% success']],
-    dashRows: ['Baby Language · ages 4–5', 'Junior & Senior · Primary', 'Lower · ECCE', 'Proficiency · ECPE', 'Français · A1–C2'],
-    dashToast: 'Michigan results are ready', dashCta: 'See the programmes', openNow: 'Open now',
+    dashTitle: 'Why choose Akontidou', dashCta: 'See the programmes',
+    repKicker: 'Sample student folder', repTitle: 'Student progress, at a glance', repSub: 'English · A Senior class · Level B1',
+    repTabs: ['Progress', 'Class timetable', "Teacher's note"],
+    repSkills: [['Speaking', 86], ['Understanding', 92], ['Grammar', 78], ['Vocabulary', 84]],
+    repPathLabel: 'The level path', repNext: 'Next goal: B2 · Lower (ECCE)',
+    repDays: [['Monday', 'English A Senior', '17:00–18:30'], ['Wednesday', 'English A Senior', '17:00–18:30'], ['Friday', 'Speaking practice', '18:00–19:00']],
+    repNote: 'Well done! You speak with confidence and your vocabulary grows every week. Keep going — the B2 goal is close!',
+    repStamp: 'ECCE ✓ 100% success · July 2026',
     taxHand: 'the confusion tax', taxTitle: 'Learning shouldn’t cost this much',
     taxCards: [['Apps', 'words without speaking', 'on your own'], ['Videos', 'hours without guidance', 'on your own'], ['Tutors here and there', 'no continuity', 'scattered'], ['A school across town', 'another trip', 'scattered'], ['Notes everywhere', 'who checks them?', 'scattered'], ['Exams blind', 'no preparation', 'a gamble']],
     taxNotes: ['pick the level & class again', 'copy the scope into the notebook', 'log the hours by hand', 're-type the words in the homework'],
@@ -208,7 +217,6 @@ export function HomePage() {
 
   const tiles = mosaicTiles(wordIdx);
   const teachers = copy.story.teachers.members;
-  const levels = copy.levels.items;
   const moments = [
     { img: storyPhotos.certificates, alt: copy.story.figureAlt, title: el ? '100% επιτυχία στις εξετάσεις Michigan' : '100% Michigan success', body: copy.home.testimonials.items[0].quote, sign: el ? 'Ιούλιος 2026' : 'July 2026', role: '11 ECCE · 3 ECPE' },
     { img: storyPhotos.team, alt: copy.story.teachers.photoAlt, title: el ? 'Η ομάδα μας' : 'Our team', body: `${copy.story.teachers.photoCaption} — ${copy.story.teachers.intro}`, sign: teachers.map((m) => m.name.split(' ')[0]).join(' · '), role: el ? 'ΟΙ ΔΑΣΚΑΛΕΣ ΜΑΣ' : 'OUR TEACHERS' },
@@ -289,36 +297,63 @@ export function HomePage() {
           <div className="lx-plate lx-plate--sky" aria-hidden="true" />
           <div className="lx-plate lx-plate--coral" aria-hidden="true" />
           <div className="lx-plate lx-plate--sage" aria-hidden="true" />
-          <div className="lx-dash">
-            <aside className="lx-dash__side" aria-hidden="true">
-              <span className="lx-dash__logo">α</span>
-              {['⌂', '▦', '◔', '✎', '★', '☰'].map((g, i) => <span className={`lx-dash__icon${i === 0 ? ' is-on' : ''}`} key={g}>{g}</span>)}
-              <span className="lx-dash__avatar">{teachers[0].initials}</span>
-            </aside>
-            <div className="lx-dash__main">
-              <div className="lx-dash__head">
-                <div><p className="lx-dash__hello">{t.dashHello}</p><p className="lx-dash__sub">{t.dashSub}</p></div>
-                <span className="lx-dash__pill">{t.openNow} · 15:30–21:00</span>
+          <div className="lx-dash lx-report">
+            <div className="lx-report__spiral" aria-hidden="true">{Array.from({ length: 9 }).map((_, i) => <i key={i} />)}</div>
+            <div className="lx-report__main">
+              <div className="lx-report__head">
+                <div>
+                  <p className="lx-report__kicker">{t.repKicker}</p>
+                  <p className="lx-report__title">{t.repTitle}</p>
+                  <p className="lx-report__sub">{t.repSub}</p>
+                </div>
+                <span className="lx-report__badge" aria-hidden="true">α</span>
               </div>
-              <div className="lx-dash__cards">
-                {t.dashCards.map(([label, value], i) => (
-                  <div className={`lx-dash__card lx-dash__card--${i}`} key={label}>
-                    <small>{label}</small><strong>{value}</strong>
-                    {i === 2 && <span className="lx-dash__bar"><i style={{ width: '100%' }} /></span>}
-                    {i === 1 && <span className="lx-dash__dots">{levels.map((l) => <i key={l.code}>{l.code}</i>)}</span>}
+              <div className="lx-report__tabs" role="tablist" aria-label={t.repKicker}>
+                {t.repTabs.map((tab, i) => (
+                  <button type="button" role="tab" aria-selected={progTab === i} className={progTab === i ? 'is-on' : ''} key={tab} onClick={() => setProgTab(i)}>{tab}</button>
+                ))}
+              </div>
+              <div className="lx-report__panel" key={progTab}>
+                {progTab === 0 && (
+                  <>
+                    <div className="lx-report__skills">
+                      {t.repSkills.map(([label, value]) => (
+                        <div className="lx-report__skill" key={label as string}>
+                          <span>{label}</span>
+                          <span className="lx-report__bar"><i style={{ width: `${value}%` }} /></span>
+                          <b>{value}%</b>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="lx-report__pathlabel">{t.repPathLabel}</p>
+                    <div className="lx-report__path">
+                      {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((code, i) => (
+                        <span key={code} className={i < 2 ? 'is-done' : i === 2 ? 'is-now' : ''}>{i < 2 ? '✓ ' : ''}{code}</span>
+                      ))}
+                    </div>
+                    <p className="lx-report__next">{t.repNext}</p>
+                  </>
+                )}
+                {progTab === 1 && (
+                  <div className="lx-report__days">
+                    {t.repDays.map(([day, lesson, time]) => (
+                      <p key={day}><b>{day}</b><span>{lesson}</span><span className="lx-report__time">{time}</span></p>
+                    ))}
+                    <p className="lx-report__next">{el ? 'Πλειάδων 48 · Δευτέρα–Παρασκευή 15:30–21:00' : 'Pliadon 48 · Mon–Fri 15:30–21:00'}</p>
                   </div>
-                ))}
+                )}
+                {progTab === 2 && (
+                  <div className="lx-report__note">
+                    <p className="lx-hand">{t.repNote}</p>
+                    <p className="lx-report__sign"><b>{teachers[0].initials}</b>{teachers[0].name} · {teachers[0].role}</p>
+                  </div>
+                )}
               </div>
-              <div className="lx-dash__rows">
-                {t.dashRows.map((row, i) => (
-                  <p key={row}><i className={`lx-dot lx-dot--${PASTELS[i % PASTELS.length]}`} />{row}<span>{['Pre-A1', 'A1–B1', 'B2', 'C1–C2', 'A1–C2'][i]}</span></p>
-                ))}
-              </div>
-              <p className="lx-dash__teachers">
+              <p className="lx-report__teachers">
                 {teachers.map((m) => <span key={m.name}><b>{m.initials}</b>{m.name} · {m.role}</span>)}
               </p>
             </div>
-            <p className="lx-dash__toast" aria-hidden="true">✓ {t.dashToast}</p>
+            <p className="lx-report__stamp" aria-hidden="true">{t.repStamp}</p>
           </div>
           <div className="lx-dash__cta"><Cta to={href('english')}>{t.dashCta}</Cta></div>
         </div>
