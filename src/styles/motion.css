@@ -1,0 +1,150 @@
+/* ===========================================================================
+   Motion layer — cv3-level life on the Shady Side composition.
+   GSAP + ScrollTrigger + Lenis drive transforms; this file styles the
+   kinetic type, floating chips, stats, cursor, shine, horizontal journey,
+   menu overlay and CEFR animation. Reduced-motion kills all of it.
+   =========================================================================== */
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* scroll progress + cursor ring */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:200;background:linear-gradient(90deg,var(--gold),var(--pink),var(--turq));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.cursor-ring{position:fixed;top:0;left:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:2.5px solid var(--navy);border-radius:50%;z-index:300;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s;mix-blend-mode:multiply}
+.cursor-ring.is-hover{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(255,184,28,.35);border-color:var(--gold)}
+@media (pointer:coarse){.cursor-ring{display:none}}
+
+/* header shrinks + gains shadow after scroll */
+.site-header{transition:box-shadow .35s}
+body.is-scrolled .site-header{box-shadow:0 14px 40px rgba(4,30,66,.16)!important}
+.header__inner{transition:min-height .35s}
+body.is-scrolled .header__inner{min-height:64px}
+
+/* kinetic hero letters */
+.shout__word{display:inline-block;margin:0 .08em;opacity:1;transform:none;animation:none;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+.shout__char{display:inline-block;will-change:transform}
+.shout--hero .shout__word:nth-child(2){color:transparent;-webkit-text-stroke:3px var(--navy)}
+.shout--hero{font-size:clamp(44px,6.9vw,118px)}
+.shout--hero .shout__word:nth-child(3){color:var(--orange);text-shadow:5px 5px 0 var(--fluor)}
+
+/* greeting pill — γεια σου / hello / bonjour / bravo flip */
+.greeting-pill{position:relative;z-index:3;width:max-content;margin:0 auto 20px;background:var(--navy);color:var(--fluor);font-family:var(--font-serif);font-weight:800;font-size:clamp(20px,2.6vw,30px);padding:8px 26px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 14px 34px rgba(4,30,66,.28);overflow:hidden}
+.greeting-pill__word{display:inline-block;animation:greeting-flip .55s cubic-bezier(.22,.61,.36,1)}
+@keyframes greeting-flip{0%{transform:translateY(110%) rotate(4deg);opacity:0}100%{transform:none;opacity:1}}
+
+/* floating language chips / bubbles */
+.float-chip{position:absolute;z-index:4;font-family:var(--font-serif);font-weight:800;padding:10px 20px;border-radius:999px;box-shadow:0 16px 36px rgba(4,30,66,.22);pointer-events:none;white-space:nowrap}
+.float-chip--a{left:5%;top:24%;background:var(--fluor);color:var(--navy);font-size:26px;transform:rotate(-7deg)}
+.float-chip--b{right:5%;top:20%;background:var(--pink);color:#fff;font-size:24px;transform:rotate(6deg)}
+.float-chip--c{left:8%;top:52%;background:var(--turq);color:var(--navy);font-family:var(--font-display);letter-spacing:.08em;font-size:20px;transform:rotate(4deg)}
+.float-chip--d{right:9%;top:48%;background:var(--gold);color:var(--navy);font-size:30px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%}
+.float-chip--e{right:16%;top:66%;background:#fff;color:var(--navy);font-size:22px;transform:rotate(-5deg);z-index:6}
+
+/* stats strip with counters */
+.stats-strip{background:var(--navy);padding:clamp(44px,6vw,72px) 0;position:relative;overflow:hidden}
+.stats-strip__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,4vw,54px)}
+.stat{color:#fff;border-left:4px solid var(--gold);padding-left:20px;position:relative;overflow:hidden}
+.stat:nth-child(2){border-color:var(--turq)} .stat:nth-child(3){border-color:var(--pink)} .stat:nth-child(4){border-color:var(--green-fluor)}
+.stat__value{font-family:var(--font-display);font-weight:700;font-size:clamp(64px,8vw,118px);line-height:.95;color:var(--fluor)}
+.stat:nth-child(2) .stat__value{color:var(--turq)} .stat:nth-child(3) .stat__value{color:#ff9ed2} .stat:nth-child(4) .stat__value{color:var(--green-fluor)}
+.stat__label{font-weight:700;font-size:16.5px;max-width:24ch;margin-top:8px}
+
+/* marker highlights sweep (GSAP animates background-size) */
+.hl{background-repeat:no-repeat;background-size:100% 100%}
+
+/* ticker: GSAP velocity marquee */
+.ticker__track{will-change:transform}
+.ticker__item{transition:color .3s}
+.ticker:hover .ticker__item{color:var(--navy)}
+
+/* journey: pinned horizontal track on desktop */
+@media (min-width:1001px){
+  .journey{overflow:hidden;min-height:100vh;display:flex;align-items:center}
+  .journey .container{width:100%;max-width:none;padding-left:max(20px,calc((100vw - 1305px)/2))}
+  .flip-grid{display:flex;width:max-content;gap:28px;padding-right:8vw}
+  .flip-grid>div{flex:none}
+  .flip-card{width:min(38vw,540px);height:min(56vh,600px)}
+  .journey{padding:36px 0}
+  .journey .shout--section{font-size:clamp(48px,5.2vw,78px);margin-bottom:30px}
+}
+.flip-card__front::after,.programme-panel::after,.stat::after,.moments-ssa blockquote::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.34),transparent 62%)}
+.flip-card__front:hover::after,.programme-panel:hover::after,.stat:hover::after,.moments-ssa blockquote:hover::after{opacity:1}
+.programme-panel,.moments-ssa blockquote{position:relative;overflow:hidden;will-change:transform}
+.flip-card{transition:filter .4s,opacity .4s}
+.flip-card:hover .flip-card__front img{transform:scale(1.09) rotate(1deg)}
+.flip-card__front img{transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.plus-btn{animation:plus-pulse 2.6s ease-in-out infinite}
+@keyframes plus-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,184,28,.55)}50%{box-shadow:0 0 0 16px rgba(255,184,28,0)}}
+
+/* teacher slider: drag + progress */
+.teacher-slider{cursor:grab}
+.teacher-slider:active{cursor:grabbing}
+.teacher-progress{flex:1;height:6px;background:rgba(4,30,66,.16);border-radius:99px;overflow:hidden;margin-left:10px}
+.teacher-progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:99px;transition:width .55s cubic-bezier(.22,.61,.36,1)}
+.teacher-slide__portrait span{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.teacher-slide:hover .teacher-slide__portrait span{transform:scale(1.16) rotate(-4deg)}
+
+/* CEFR explorer animation */
+.level-panel--animated{animation:level-in .55s cubic-bezier(.22,.61,.36,1)}
+@keyframes level-in{0%{opacity:0;transform:translateY(34px) rotate(.6deg)}100%{opacity:1;transform:none}}
+.level-panel__code{display:inline-block;animation:level-code .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes level-code{0%{transform:translateY(60%) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.level-tab{transition:transform .3s,background .3s,color .3s}
+.level-tab:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.level-tab[aria-selected='true']{transform:translateY(-5px) scale(1.05)}
+.level-panel__list li{animation:level-in .5s both}
+.level-panel__list li:nth-child(2){animation-delay:.07s}
+.level-panel__list li:nth-child(3){animation-delay:.14s}
+.level-panel__list li:nth-child(4){animation-delay:.21s}
+
+/* menu overlay: clip reveal + staggered giant links */
+.mobile-menu{animation:menu-in .55s cubic-bezier(.22,.61,.36,1)}
+@keyframes menu-in{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
+.mobile-menu__link{animation:menu-link .65s cubic-bezier(.22,.61,.36,1) both;transition:transform .3s,color .3s}
+.mobile-menu__link:hover{transform:translateX(14px) skewX(-4deg);color:var(--orange)}
+.mobile-menu li:nth-child(1) .mobile-menu__link{animation-delay:.05s}
+.mobile-menu li:nth-child(2) .mobile-menu__link{animation-delay:.12s}
+.mobile-menu li:nth-child(3) .mobile-menu__link{animation-delay:.19s}
+.mobile-menu li:nth-child(4) .mobile-menu__link{animation-delay:.26s}
+.mobile-menu li:nth-child(5) .mobile-menu__link{animation-delay:.33s}
+.mobile-menu li:nth-child(6) .mobile-menu__link{animation-delay:.4s}
+@keyframes menu-link{0%{opacity:0;transform:translateY(56px) rotate(2deg)}100%{opacity:1;transform:none}}
+
+/* buttons: springy hover + shine sweep */
+.btn-roll{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s}
+.btn-roll:hover{transform:translateY(-3px) rotate(-.6deg)}
+.btn-roll::after{content:'';position:absolute;top:0;bottom:0;width:44%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .6s}
+.btn-roll:hover::after{left:120%}
+.orbit-badge{transition:background .3s,color .3s}
+.nav__link{transition:transform .3s}
+.nav__link:hover{transform:translateY(-2px)}
+
+/* story word + trio hover life */
+.story-row__word{transition:color .3s}
+.story-row:hover .story-row__word{color:var(--orange)}
+.trio__item{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.trio__item:hover{transform:translateY(-12px) rotate(-1deg)}
+.value-row>img{will-change:transform}
+.cta-ssa__phone{display:inline-block;transition:color .3s}
+.cta-ssa__phone:hover{color:#fff}
+
+@media (max-width:1000px){
+  .stats-strip__grid{grid-template-columns:1fr 1fr}
+  .float-chip--a{left:3%;top:19%;font-size:19px;padding:7px 14px}
+  .float-chip--b{right:3%;top:16%;font-size:18px;padding:7px 14px}
+  .float-chip--c{display:none}
+  .float-chip--d{right:6%;top:42%;width:48px;height:48px;font-size:22px}
+  .float-chip--e{display:none}
+  .shout--hero .shout__word:nth-child(2){-webkit-text-stroke:2px var(--navy)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cursor-ring,.scroll-progress{display:none}
+  .greeting-pill__word,.mobile-menu,.mobile-menu__link,.level-panel--animated,
+  .level-panel__code,.level-panel__list li,.plus-btn{animation:none}
+  .float-chip{transform:none}
+}
+
+.ssa-hero__eyebrow{position:relative;z-index:5}
+@media (max-width:1000px){.float-chip{z-index:2}.float-chip--a{top:23%}.float-chip--b{top:21%}}

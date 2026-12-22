@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Lightbulb, MessagesSquare, Plus, X } from 'lucide-react';
 import { Seo } from '../components/Seo';
@@ -96,11 +96,44 @@ export function HomePage() {
     open: 'Open', close: 'Close', prev: 'Previous', nextT: 'Next',
   };
 
+  const greetings = ['γεια σου!', 'hello!', 'bonjour!', 'bravo!'];
+  const [greeting, setGreeting] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setGreeting((g) => (g + 1) % greetings.length), 2200);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const stats = el
+    ? [{ n: 2, suffix: '', label: 'γλώσσες — αγγλικά & γαλλικά' }, { n: 4, suffix: '', label: 'δασκάλες που αγαπούν τη διδασκαλία' }, { n: 6, suffix: '', label: 'επίπεδα CEFR, A1 έως Γ2' }, { n: 4, suffix: '+', label: 'ηλικία έναρξης — από τα 4' }]
+    : [{ n: 2, suffix: '', label: 'languages — English & French' }, { n: 4, suffix: '', label: 'teachers who love teaching' }, { n: 6, suffix: '', label: 'CEFR levels, A1 to C2' }, { n: 4, suffix: '+', label: 'starting age — from age 4' }];
+
   const teachers = copy.story.teachers.members;
   const moveTeacher = (dir: number) => {
     const next = (teacher + dir + teachers.length) % teachers.length;
     setTeacher(next);
     sliderRef.current?.children[next]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
+
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => moveTeacher(1), 4200);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [teacher, paused]);
+
+  const onSliderScroll = () => {
+    const slider = sliderRef.current;
+    if (!slider) return;
+    const centre = slider.scrollLeft + slider.clientWidth / 2;
+    let best = 0; let bestDist = Infinity;
+    Array.from(slider.children).forEach((child, i) => {
+      const elc = child as HTMLElement;
+      const dist = Math.abs(elc.offsetLeft + elc.clientWidth / 2 - centre);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    if (best !== teacher) setTeacher(best);
   };
 
   return (
@@ -109,9 +142,21 @@ export function HomePage() {
       <section className="ssa-hero">
         <Spiro className="spiro--hero-left" />
         <Spiro className="spiro--hero-right" />
+        <p className="greeting-pill" aria-hidden="true">
+          <span key={greeting} className="greeting-pill__word">{greetings[greeting]}</span>
+        </p>
+        <span className="float-chip float-chip--a" aria-hidden="true">hello!</span>
+        <span className="float-chip float-chip--b" aria-hidden="true">bonjour!</span>
+        <span className="float-chip float-chip--c" aria-hidden="true">A1 → C2</span>
+        <span className="float-chip float-chip--d" aria-hidden="true">✦</span>
+        <span className="float-chip float-chip--e" aria-hidden="true">bravo!</span>
         <p className="ssa-hero__eyebrow">{copy.hero.eyebrow}</p>
         <h1 className="shout shout--hero" aria-label={t.shout.join(' ')}>
-          {t.shout.map((w, i) => <span key={w} className="shout__word" style={{ animationDelay: `${0.15 + i * 0.18}s` }}>{w}</span>)}
+          {t.shout.map((w) => (
+            <span key={w} className="shout__word" aria-hidden="true">
+              {Array.from(w).map((ch, i) => <span key={i} className="shout__char">{ch}</span>)}
+            </span>
+          ))}
         </h1>
         <div className="ssa-hero__media">
           <img src={homePhotos.hero} alt={copy.hero.imageAlt} width={1080} height={608} fetchPriority="high" decoding="async" />
@@ -127,6 +172,17 @@ export function HomePage() {
           ))}
         </div>
       </Link>
+
+      <section className="stats-strip" aria-label={el ? 'Η σχολή με αριθμούς' : 'The school in numbers'}>
+        <div className="container stats-strip__grid">
+          {stats.map((stat) => (
+            <div key={stat.label} className="stat">
+              <p className="stat__value"><span className="stat__num" data-count={stat.n}>0</span>{stat.suffix}</p>
+              <p className="stat__label">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {t.story.map((row, i) => (
         <section key={row.word} className={`story-row${i % 2 ? ' story-row--flip' : ''}`}>
@@ -248,7 +304,10 @@ export function HomePage() {
             <p className="lede">{copy.story.teachers.intro}</p>
           </Reveal>
         </div>
-        <div className="teacher-slider" ref={sliderRef} role="list" aria-label={copy.story.teachers.title}>
+        <div className="teacher-slider" ref={sliderRef} role="list" aria-label={copy.story.teachers.title}
+          onScroll={onSliderScroll}
+          onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+          onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
           {teachers.map((member, i) => (
             <article key={member.name} role="listitem"
               className={`teacher-slide teacher-slide--${i}${i === teacher ? ' is-centre' : ''}`}>
@@ -268,6 +327,9 @@ export function HomePage() {
           <span>{String(teacher + 1).padStart(2, '0')} / {String(teachers.length).padStart(2, '0')}</span>
           <button type="button" onClick={() => moveTeacher(-1)} aria-label={t.prev}><ArrowLeft size={22} aria-hidden="true" /></button>
           <button type="button" onClick={() => moveTeacher(1)} aria-label={t.nextT}><ArrowRight size={22} aria-hidden="true" /></button>
+          <span className="teacher-progress" aria-hidden="true">
+            <span style={{ width: `${((teacher + 1) / teachers.length) * 100}%` }} />
+          </span>
         </div>
         <div className="container moments-ssa">
           {copy.home.testimonials.items.map((item) => (
