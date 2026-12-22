@@ -5,6 +5,7 @@ import { Footer } from './Footer';
 import { MobileActions } from './MobileActions';
 import { CookieBanner } from './CookieBanner';
 import { MotionFX } from './MotionFX';
+import { Preloader } from './Preloader';
 import { LocaleProvider, useLocale } from '../lib/i18n';
 import type { Locale } from '../lib/site';
 
@@ -41,6 +42,8 @@ function Frame() {
       <a className="skip-link" href="#main">
         {copy.skipToContent}
       </a>
+      <Preloader />
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <MotionFX />
       <Header />
       <main id="main" tabIndex={-1}>
