@@ -12,8 +12,15 @@
     />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="preload" href="%BASE_URL%fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="%BASE_URL%fonts/playpen-greek.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="%BASE_URL%fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Handwriting: Caveat (Latin) + Playpen Sans (Greek subset — Caveat has no Greek).
+         Served by Google Fonts; the woff2 binaries are not in the repo, so do not
+         reference local caveat/playpen font files (they 404). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Playpen+Sans:wght@400..800&display=swap"
+    />
   </head>
   <body>
     <div id="root"></div>
