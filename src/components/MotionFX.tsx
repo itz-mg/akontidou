@@ -44,6 +44,7 @@ export function MotionFX() {
     document.body.appendChild(bar);
     const ring = document.createElement('div');
     ring.className = 'cursor-ring';
+    ring.innerHTML = '<span>OPEN</span>';
     if (fine) document.body.appendChild(ring);
 
     const cleanups: Array<() => void> = [];
@@ -52,8 +53,13 @@ export function MotionFX() {
       const ry = gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3' });
       const move = (e: MouseEvent) => { rx(e.clientX); ry(e.clientY); };
       const over = (e: MouseEvent) => {
-        const hit = (e.target as HTMLElement).closest('a,button,.flip-card,.teacher-slide');
+        const elx = e.target as HTMLElement;
+        const hit = elx.closest('a,button,.flip-card,.teacher-slide');
         ring.classList.toggle('is-hover', !!hit);
+        const labelled = elx.closest('.flip-card,.programme-panel,.teacher-slide,.ticker');
+        ring.classList.toggle('is-label', !!labelled);
+        const span = ring.querySelector('span');
+        if (span) span.textContent = elx.closest('.ticker') ? '→' : 'OPEN';
       };
       window.addEventListener('mousemove', move, { passive: true });
       window.addEventListener('mouseover', over, { passive: true });
@@ -232,6 +238,45 @@ export function MotionFX() {
       /* ---------- CTA ---------- */
       if (q('.cta-ssa')) reveal('.shout--cta .shout__line', { y: 52, opacity: 0 }, '.cta-ssa', 'top 78%');
 
+
+      /* ---------- $1M art layer ---------- */
+      // giant background words drift opposite scroll (scrub, reversible)
+      qa('[data-bgword]').forEach((sec) => {
+        const word = sec as HTMLElement;
+        gsap.fromTo(word, { '--bgx': '0px' } as gsap.TweenVars, {
+          '--bgx': '-120px', ease: 'none', immediateRender: false,
+          scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 1 },
+        });
+      });
+      // hero bg word + orbits parallax
+      if (q('.hero-bgword')) {
+        gsap.fromTo('.hero-bgword', { xPercent: -50, y: 0 }, {
+          xPercent: -50, y: 90, ease: 'none', immediateRender: false,
+          scrollTrigger: { trigger: '.ssa-hero', start: 'top top', end: 'bottom top', scrub: true },
+        });
+      }
+      // manifesto: words light up as you scroll (scrub, reversible,
+      // base opacity .22 in CSS so text is never fully hidden)
+      const mwords = qa('.manifesto__line .mword');
+      if (mwords.length) {
+        gsap.fromTo(mwords, { opacity: 0.22 }, {
+          opacity: 1, ease: 'none', stagger: 0.06, immediateRender: false,
+          scrollTrigger: { trigger: '.manifesto', start: 'top 78%', end: 'center 42%', scrub: 0.6 },
+        });
+      }
+      // chapter rail active state
+      qa('[data-chapter]').forEach((link) => {
+        const id = (link as HTMLAnchorElement).getAttribute('href') || '';
+        const target = id ? document.querySelector(id) : null;
+        if (!target) return;
+        ScrollTrigger.create({
+          trigger: target, start: 'top center', end: 'bottom center',
+          toggleClass: { targets: link, className: 'is-active' },
+        });
+      });
+      // footer giant rises in
+      if (q('.footer-giant')) reveal('.footer-giant', { y: 70, opacity: 0 }, '.footer-giant', 'top 96%');
+
       /* ---------- inner pages ---------- */
       const pageH1 = q('.page-hero h1');
       if (pageH1) {
@@ -261,6 +306,36 @@ export function MotionFX() {
           el.removeEventListener('mousemove', onMove);
           el.removeEventListener('mouseleave', onLeave);
         });
+      });
+    }
+
+
+    /* hero mouse parallax (desktop fine pointer): chips/spiro/bgword layers */
+    if (fine && document.querySelector('.ssa-hero')) {
+      const layers = gsap.utils.toArray<HTMLElement>('.float-chip,.spiro--hero-left,.spiro--hero-right,.greeting-pill');
+      const setters = layers.map((el, i) => ({
+        x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }),
+        y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3' }),
+        depth: 8 + (i % 4) * 7,
+      }));
+      const onHeroMove = (e: MouseEvent) => {
+        const nx = e.clientX / window.innerWidth - 0.5;
+        const ny = e.clientY / window.innerHeight - 0.5;
+        setters.forEach((s) => { s.x(nx * s.depth); s.y(ny * s.depth); });
+      };
+      window.addEventListener('mousemove', onHeroMove, { passive: true });
+      cleanups.push(() => window.removeEventListener('mousemove', onHeroMove));
+    }
+    /* spotlight vars for shine cards */
+    if (fine) {
+      document.querySelectorAll<HTMLElement>('.programme-panel,.flip-card__front,.stat,.moments-ssa blockquote').forEach((el) => {
+        const onMove = (e: MouseEvent) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+          el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+        };
+        el.addEventListener('mousemove', onMove);
+        cleanups.push(() => el.removeEventListener('mousemove', onMove));
       });
     }
 

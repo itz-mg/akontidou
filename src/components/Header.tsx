@@ -61,6 +61,7 @@ export function Header() {
               key={key}
               to={href(key)}
               className="nav__link"
+              data-i={String(desktopNav.indexOf(key)+1).padStart(2,'0')}
               aria-current={active === key ? 'page' : undefined}
             >
               {copy.nav[key]}

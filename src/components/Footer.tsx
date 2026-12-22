@@ -109,6 +109,7 @@ export function Footer() {
           </div>
         </div>
 
+        <p className="footer-giant" aria-hidden="true">{locale === 'el' ? 'ΑΚΟΝΤΙΔΟΥ' : 'AKONTIDOU'}</p>
         <div className="footer__bottom">
           <p>
             © {new Date().getFullYear()} {site.name[locale]}. {copy.footer.rights}

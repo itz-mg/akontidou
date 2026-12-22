@@ -156,7 +156,15 @@ export function HomePage() {
   return (
     <div className="ssa">
       <Seo pageKey="home" locale={locale} />
+      <nav className="chapter-rail" aria-label={el ? 'Κεφάλαια' : 'Chapters'}>
+        {[['#story', el ? 'Ιστορία' : 'Story'], ['#journey', el ? 'Διαδρομή' : 'Journey'], ['#programmes', el ? 'Προγράμματα' : 'Programmes'], ['#teachers', el ? 'Δασκάλες' : 'Teachers'], ['#values', el ? 'Αξίες' : 'Values'], ['#start', el ? 'Ξεκίνα' : 'Start']].map(([to,label]) => (
+          <a key={to} href={to} data-chapter={to}><span>{label}</span></a>
+        ))}
+      </nav>
       <section className="ssa-hero">
+        <p className="hero-bgword" aria-hidden="true">{el ? 'ΑΚΟΝΤΙΔΟΥ' : 'AKONTIDOU'}</p>
+        <span className="hero-orbit hero-orbit--a" aria-hidden="true" />
+        <span className="hero-orbit hero-orbit--b" aria-hidden="true" />
         <Spiro className="spiro--hero-left" />
         <Spiro className="spiro--hero-right" />
         <p className="greeting-pill" aria-hidden="true">
@@ -179,6 +187,7 @@ export function HomePage() {
           <img src={homePhotos.hero} alt={copy.hero.imageAlt} width={1080} height={608} fetchPriority="high" decoding="async" />
           <Badge label={t.badge} to={href('story')} />
           <p className="ssa-hero__lead">{copy.hero.lead}</p>
+          <span className="scroll-cue" aria-hidden="true"><i />{el ? 'Κύλισε' : 'Scroll'}</span>
         </div>
       </section>
 
@@ -202,7 +211,7 @@ export function HomePage() {
       </section>
 
       {t.story.map((row, i) => (
-        <section key={row.word} className={`story-row${i % 2 ? ' story-row--flip' : ''}`}>
+        <section key={row.word} id={i === 0 ? 'story' : undefined} data-bgword={row.word} className={`story-row${i % 2 ? ' story-row--flip' : ''}`}>
           <div className="container story-row__grid">
             <Reveal className="story-row__text">
               <p className="story-row__lead">{row.lead}</p>
@@ -217,7 +226,19 @@ export function HomePage() {
         </section>
       ))}
 
-      <section className="journey">
+      <section className="manifesto">
+        <div className="container">
+          <p className="manifesto__line">
+            {(el
+              ? 'Μια γλώσσα δεν μαθαίνεται. Ζείται — λέξη λέξη, γέλιο γέλιο, μέχρι να γίνει σπίτι σου.'
+              : 'A language is not learned. It is lived — word by word, laugh by laugh, until it feels like home.'
+            ).split(' ').map((w, i) => <span key={i} className="mword">{w} </span>)}
+          </p>
+          <p className="manifesto__sig">{el ? '— Το μανιφέστο της σχολής Ακοντίδου' : '— The Akontidou manifesto'}</p>
+        </div>
+      </section>
+
+      <section className="journey" id="journey" data-bgword={el ? 'ΔΙΑΔΡΟΜΗ' : 'JOURNEY'}>
         <div className="container">
           <Reveal>
             <h2 className="shout shout--section shout--center">
@@ -230,7 +251,7 @@ export function HomePage() {
               <Reveal key={card.verb} delay={i * 0.12}>
                 <article className={`flip-card${openCard === i ? ' is-open' : ''}${openCard !== null && openCard !== i ? ' is-dim' : ''}`}>
                   <div className="flip-card__inner">
-                    <div className="flip-card__front">
+                    <div className="flip-card__front" data-num={String(i + 1).padStart(2, '0')}>
                       <img src={card.img} alt={card.alt} loading="lazy" decoding="async" />
                       <div className="flip-card__shade" aria-hidden="true" />
                       <div className="flip-card__meta">
@@ -263,7 +284,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="signature">
+      <section className="signature" data-bgword={el ? 'ΚΙΝΗΣΗ' : 'MOVES'}>
         <div className="container">
           <Reveal><h2 className="serif-payoff serif-payoff--right">{t.world}</h2></Reveal>
           <div className="signature__panel">
@@ -287,7 +308,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="programmes-ssa">
+      <section className="programmes-ssa" id="programmes" data-bgword={el ? 'ΓΛΩΣΣΕΣ' : 'LANGUAGES'}>
         <div className="container">
           <Reveal>
             <p className="ssa-eyebrow">{copy.home.programmes.eyebrow}</p>
@@ -312,7 +333,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="teachers-ssa">
+      <section className="teachers-ssa" id="teachers" data-bgword={el ? 'ΔΑΣΚΑΛΕΣ' : 'TEACHERS'}>
         <Spiro className="spiro--teachers" />
         <div className="container">
           <Reveal>
@@ -356,7 +377,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="values-ssa">
+      <section className="values-ssa" id="values" data-bgword={el ? 'ΑΞΙΕΣ' : 'VALUES'}>
         <div className="container values-ssa__grid">
           <div className="values-ssa__rows">
             {copy.method.pillars.map((pillar, i) => (
@@ -390,7 +411,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="cta-ssa">
+      <section className="cta-ssa" id="start">
         <Spiro className="spiro--cta" />
         <div className="container cta-ssa__inner">
           <Reveal>
