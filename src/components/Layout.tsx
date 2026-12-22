@@ -4,6 +4,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { MobileActions } from './MobileActions';
 import { CookieBanner } from './CookieBanner';
+import { MotionFX } from './MotionFX';
 import { LocaleProvider, useLocale } from '../lib/i18n';
 import type { Locale } from '../lib/site';
 
@@ -21,6 +22,7 @@ function Frame() {
       <a className="skip-link" href="#main">
         {copy.skipToContent}
       </a>
+      <MotionFX />
       <Header />
       <main id="main" tabIndex={-1}>
         <div key={location.pathname} className="page-enter">

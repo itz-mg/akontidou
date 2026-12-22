@@ -71,7 +71,8 @@ export function LevelExplorer() {
       </div>
 
       <div
-        className="level-panel"
+        key={active.code}
+        className="level-panel level-panel--animated"
         role="tabpanel"
         id={`${baseId}-panel-${active.code}`}
         aria-labelledby={`${baseId}-tab-${active.code}`}
