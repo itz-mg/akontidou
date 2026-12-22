@@ -3,123 +3,51 @@ import { site } from '../lib/site';
 import { useLocale } from '../lib/i18n';
 import { useConsent } from '../lib/consent';
 
+/* Loopsii footer: sky/mint pixel-dither ground, two pixel figures
+   flanking a white start card with crop-mark frame, white strip below. */
 export function Footer() {
   const { locale, copy, href } = useLocale();
   const { openBanner } = useConsent();
-
+  const el = locale === 'el';
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer__grid">
-          <div>
-            <p className="footer__name">{site.name[locale]}</p>
-            <p className="footer__tagline">{copy.footer.tagline}</p>
-            <p className="footer__verify">
-              {copy.footer.ownerLabel}: {site.owner[locale]}
-              <br />
-              {copy.footer.location}
-              <br />
-              {copy.footer.verifiedNote}
-            </p>
-          </div>
-
-          <div>
-            <h2 className="footer__title">{copy.footer.navTitle}</h2>
-            <ul className="footer__list">
-              <li>
-                <Link to={href('story')}>{copy.nav.story}</Link>
-              </li>
-              <li>
-                <Link to={href('method')}>{copy.nav.method}</Link>
-              </li>
-              <li>
-                <Link to={href('faq')}>{copy.nav.faq}</Link>
-              </li>
-              <li>
-                <Link to={href('contact')}>{copy.nav.contact}</Link>
-              </li>
-            </ul>
-
-            <h2 className="footer__title" style={{ marginTop: '26px' }}>
-              {copy.footer.programmesTitle}
-            </h2>
-            <ul className="footer__list">
-              <li>
-                <Link to={href('english')}>{copy.nav.english}</Link>
-              </li>
-              <li>
-                <Link to={href('french')}>{copy.nav.french}</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="footer__title">{copy.footer.contactTitle}</h2>
-            <dl className="footer__contact">
-              <dt>{copy.common.addressLabel}</dt>
-              <dd>
-                {site.address.street}
-                <br />
-                {site.address.postalCode} {locale === 'el' ? site.address.city : site.address.cityEn}
-              </dd>
-              <dt>{copy.common.phoneLabel}</dt>
-              <dd>
-                <a href={site.phoneHref}>{site.phoneDisplay}</a>
-              </dd>
-              <dt>{copy.common.hoursLabel}</dt>
-              <dd>
-                {copy.footer.hours}
-                <br />
-                {copy.footer.hoursClosed}
-              </dd>
-            </dl>
-
-            <h2 className="footer__title" style={{ marginTop: '26px' }}>
-              {copy.footer.legalTitle}
-            </h2>
-            <ul className="footer__list">
-              <li>
-                <Link to={href('privacy')}>{copy.footer.privacy}</Link>
-              </li>
-              <li>
-                <Link to={href('cookies')}>{copy.footer.cookies}</Link>
-              </li>
-              <li>
-                <button type="button" onClick={openBanner}>
-                  {copy.footer.cookieSettings}
-                </button>
-              </li>
-            </ul>
-
-            <h2 className="footer__title" style={{ marginTop: '26px' }}>
-              {copy.footer.socialTitle}
-            </h2>
-            <ul className="footer__list">
-              <li>
-                <a href={site.social.facebook} target="_blank" rel="noreferrer noopener">
-                  {copy.footer.facebook}
-                </a>
-              </li>
-              <li>
-                <a href={site.social.instagram} target="_blank" rel="noreferrer noopener">
-                  {copy.footer.instagram}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <p className="footer-giant" aria-hidden="true">{locale === 'el' ? 'ΑΚΟΝΤΙΔΟΥ' : 'AKONTIDOU'}</p>
-        <div className="footer__bottom">
-          <p>
-            © {new Date().getFullYear()} {site.name[locale]}. {copy.footer.rights}
-          </p>
-          <p>{copy.footer.location}</p>
-          <div className="footer__bottom-links">
-            <Link to={href('privacy')}>{copy.footer.privacy}</Link>
-            <Link to={href('cookies')}>{copy.footer.cookies}</Link>
-          </div>
-        </div>
+    <footer className="lx-footer">
+      <div className="lx-footer__dither" aria-hidden="true" />
+      <span className="lx-footer__figure lx-footer__figure--a" aria-hidden="true" />
+      <span className="lx-footer__figure lx-footer__figure--b" aria-hidden="true" />
+      <div className="lx-footer__card">
+        <i className="lx-crop lx-crop--tl" aria-hidden="true" /><i className="lx-crop lx-crop--tr" aria-hidden="true" />
+        <i className="lx-crop lx-crop--bl" aria-hidden="true" /><i className="lx-crop lx-crop--br" aria-hidden="true" />
+        <img className="lx-footer__logo" src="/images/akontidou-logo-nobg.png" alt={el ? 'Ακοντίδου' : 'Akontidou'} loading="lazy" />
+        <h2>{el ? 'Ξεκίνα τη διαδρομή σου εδώ' : 'Start your journey here'}</h2>
+        <p className="lx-hand">{el ? 'Μία σχολή, δύο γλώσσες, μία απλή διαδρομή' : 'One school, two languages, one simple journey'}</p>
+        <p className="lx-footer__meta">
+          {site.name[locale]} · {copy.footer.ownerLabel}: {site.owner[locale]}<br />
+          {copy.common.addressValue} · {copy.footer.hours}
+        </p>
+        <a className="lx-cta" href={site.phoneHref}>
+          <span className="lx-cta__disc" aria-hidden="true">↗</span>
+          <span className="lx-cta__pill">{el ? `Καλέστε στο ${site.phoneDisplay}` : `Call ${site.phoneDisplay}`}</span>
+        </a>
+        <nav className="lx-footer__nav" aria-label={copy.footer.navTitle}>
+          <Link to={href('story')}>{copy.nav.story}</Link>
+          <Link to={href('english')}>{copy.nav.english}</Link>
+          <Link to={href('french')}>{copy.nav.french}</Link>
+          <Link to={href('method')}>{copy.nav.method}</Link>
+          <Link to={href('faq')}>{copy.nav.faq}</Link>
+          <Link to={href('contact')}>{copy.nav.contact}</Link>
+        </nav>
+      </div>
+      <div className="lx-footer__strip">
+        <span>
+          <a href={site.social.facebook} target="_blank" rel="noreferrer noopener">{copy.footer.facebook}</a>
+          <a href={site.social.instagram} target="_blank" rel="noreferrer noopener">{copy.footer.instagram}</a>
+        </span>
+        <span>© {new Date().getFullYear()} {el ? 'Ακοντίδου' : 'Akontidou'} · {copy.footer.location}</span>
+        <span>
+          <Link to={href('privacy')}>{copy.footer.privacy}</Link>
+          <Link to={href('cookies')}>{copy.footer.cookies}</Link>
+          <button type="button" onClick={openBanner}>{copy.footer.cookieSettings}</button>
+        </span>
       </div>
     </footer>
   );

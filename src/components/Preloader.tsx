@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-/** Award-style preloader: greeting morph + counter + curtain lift.
- *  Once per session, max ~1.5s, never blocks reduced-motion users,
- *  and always removes itself (timeout failsafe). */
+/* Loopsii loader: mint full-screen, hairline cross lines through a
+   centred square frame with crop-marks + α glyph, handwritten %
+   counter bottom-centre. Once per session, ≤1.6s, reduced-motion safe. */
 export function Preloader() {
   const [gone, setGone] = useState(() => {
     try {
@@ -12,7 +12,6 @@ export function Preloader() {
   });
   const [leaving, setLeaving] = useState(false);
   const [count, setCount] = useState(0);
-  const words = ['γεια σου', 'hello', 'bonjour', 'ΑΚΟΝΤΙΔΟΥ'];
 
   useEffect(() => {
     if (gone) return;
@@ -25,7 +24,7 @@ export function Preloader() {
       else {
         setLeaving(true);
         try { sessionStorage.setItem('akontidou-loaded', '1'); } catch { /* noop */ }
-        window.setTimeout(() => setGone(true), 650);
+        window.setTimeout(() => setGone(true), 550);
       }
     };
     raf = requestAnimationFrame(tick);
@@ -34,14 +33,16 @@ export function Preloader() {
   }, [gone]);
 
   if (gone) return null;
-  const word = words[Math.max(0, Math.min(words.length - 1, Math.floor(count / 28)))];
   return (
-    <div className={`preloader${leaving ? ' is-leaving' : ''}`} aria-hidden="true">
-      <div className="preloader__spiro" />
-      <p className="preloader__word" key={word}>{word}<span>.</span></p>
-      <p className="preloader__sub">Σχολή Ξένων Γλωσσών · Παλαιό Φάληρο</p>
-      <p className="preloader__count">{count}<small>%</small></p>
-      <div className="preloader__bar"><span style={{ transform: `scaleX(${count / 100})` }} /></div>
+    <div className={`lx-loader${leaving ? ' is-leaving' : ''}`} aria-hidden="true">
+      <span className="lx-loader__line lx-loader__line--h" />
+      <span className="lx-loader__line lx-loader__line--v" />
+      <span className="lx-loader__frame">
+        <i className="lx-crop lx-crop--tl" /><i className="lx-crop lx-crop--tr" />
+        <i className="lx-crop lx-crop--bl" /><i className="lx-crop lx-crop--br" />
+        <b>α</b>
+      </span>
+      <p className="lx-loader__count">{String(count).padStart(3, '0')} %</p>
     </div>
   );
 }

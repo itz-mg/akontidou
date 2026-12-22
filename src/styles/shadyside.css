@@ -7,7 +7,6 @@
    Greek-capable faces: Roboto Condensed (Anton has no Greek) + Playfair
    Display (Fraunces has no Greek) + Manrope body.
    =========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Roboto+Condensed:wght@600;700&display=swap');
 
 :root{
   --paper:#f2f3ee; --cream:#f2f3ee; --ink:#373535; --navy:#041e42; --navy-2:#193650;
