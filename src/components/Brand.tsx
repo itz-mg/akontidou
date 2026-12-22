@@ -8,8 +8,8 @@ export function Brand() {
   return (
     <Link to={href('home')} className="brand" aria-label={copy.nav.home}>
       <img
-        src="/images/akontidou-logo-nobg.png"
-        alt={locale === 'el' ? 'Ακοντίδου' : 'Akontidou'}
+        src="/images/akontidou-logo.jpg"
+        alt="Akontidou School of Foreign Languages"
         decoding="async"
         style={{ maxWidth: '70%' }}
       />

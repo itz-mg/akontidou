@@ -40,7 +40,7 @@ export function Preloader() {
       <span className="lx-loader__frame">
         <i className="lx-crop lx-crop--tl" /><i className="lx-crop lx-crop--tr" />
         <i className="lx-crop lx-crop--bl" /><i className="lx-crop lx-crop--br" />
-        <b>α</b>
+        <img className="lx-loader__logo" src="/images/akontidou-logo.jpg" alt="" />
       </span>
       <p className="lx-loader__count">{String(count).padStart(3, '0')} %</p>
     </div>

@@ -15,25 +15,25 @@
   --lx-section: calc(100 * var(--spacing));
   --lx-cont: calc(40 * var(--spacing));
   --lx-nav-h: calc(96 * var(--spacing));
-  --lx-mint: #8fd0ab;
+  --lx-mint: #8cceaa; /* exact logo mint, sampled */
   --lx-mint-light: #c9ecd6;
-  --lx-slate: #3d4f57;
-  --lx-ink: #14201f;
+  --lx-slate: #405159; /* exact logo slate, sampled */
+  --lx-ink: #405159;
   --lx-page: #f0f0f0;
   --lx-white: #fff;
-  --lx-coral: #fa8e66;
-  --lx-apricot: #f3bd77;
-  --lx-sky: #bce6fa;
-  --lx-steel: #9ec3d5;
-  --lx-sage: #aac2aa;
+  --lx-coral: #8cceaa;
+  --lx-apricot: #c9ecd6;
+  --lx-sky: #d7e3e6;
+  --lx-steel: #7d929a;
+  --lx-sage: #b9dcc8;
   --lx-hair: rgb(20 32 31 / 0.14);
-  --lx-graph: rgb(143 208 171 / 0.28);
+  --lx-graph: rgb(140 206 170 / 0.28);
   --lx-font: 'Manrope', 'Inter', system-ui, sans-serif;
   --lx-hand: 'Caveat', 'Playpen Sans', cursive;
   --lx-ease: cubic-bezier(0.84, 0, 0.16, 1);
   /* legacy token remap so inner pages inherit the system */
-  --paper: #f0f0f0; --ink: #14201f; --navy: #3d4f57; --mint: #8fd0ab;
-  --coral: #fa8e66; --sky: #9ec3d5; --sun: #f3bd77; --muted: #5c6b66;
+  --paper: #f0f0f0; --ink: #405159; --navy: #405159; --mint: #8cceaa;
+  --coral: #8cceaa; --sky: #7d929a; --sun: #c9ecd6; --muted: #5c6b66;
   --line: rgb(20 32 31 / 0.14); --font-display: var(--lx-font); --font-body: var(--lx-font);
   --font-serif: var(--lx-font); --art-serif: var(--lx-font); --art-round: var(--lx-font);
   --container: none; --gutter: var(--lx-cont); --section: var(--lx-section);
@@ -634,7 +634,7 @@ h1, h2, h3, h4 { font-family: var(--lx-font); font-weight: 600; letter-spacing: 
   position: absolute; inset: 0; pointer-events: none;
   background-image:
     radial-gradient(circle, rgb(90 140 190 / 0.55) 1.6px, transparent 1.7px),
-    radial-gradient(circle, rgb(143 208 171 / 0.6) 1.6px, transparent 1.7px),
+    radial-gradient(circle, rgb(140 206 170 / 0.6) 1.6px, transparent 1.7px),
     radial-gradient(circle, rgb(250 142 102 / 0.45) 1.4px, transparent 1.5px);
   background-size: 13px 13px, 17px 17px, 23px 23px;
   background-position: 0 0, 6px 9px, 11px 4px;
@@ -879,3 +879,13 @@ html, body { overflow-x: clip; }
 }
 .lx-footer__figure { width: calc(380 * var(--spacing)); mask-size: 11px 11px; -webkit-mask-size: 11px 11px; }
 @media (max-width: 767px) { .lx-pain__chips ul { max-width: 62vw; } }
+
+/* Brand integration: exact logo (mint #8cceaa on slate #405159) */
+.lx-nav__brand{display:inline-flex;align-items:center;background:#405159;border-radius:999px;padding:6px 14px 6px 10px}
+.lx-nav__logo{height:calc(58*var(--spacing));width:auto;display:block;border-radius:6px}
+.lx-menu__logo{height:64px;width:auto;border-radius:10px}
+.lx-loader{background:#405159;color:#fff}
+.lx-loader__frame{background:#405159;border-color:rgb(255 255 255/.4);width:auto;height:auto;padding:18px}
+.lx-loader__logo{width:min(420px,78vw);height:auto;display:block}
+.lx-footer__logo{max-width:min(420px,86vw);width:100%;height:auto;border-radius:16px}
+@media(max-width:767px){.lx-nav__logo{height:44px}.lx-nav__brand{padding:4px 10px 4px 6px}}

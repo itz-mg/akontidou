@@ -52,8 +52,7 @@ export function Header() {
     <header className={`lx-nav${scrolled ? ' is-shrunk' : ''}${dark ? ' is-dark' : ''}`}>
       <div className="lx-nav__pill">
         <Link to={href('home')} className="lx-nav__brand" aria-label={copy.nav.home}>
-          <span className="lx-nav__mark" aria-hidden="true">α</span>
-          <span className="lx-nav__word">AKONTIDOU</span>
+          <img className="lx-nav__logo" src="/images/akontidou-logo.jpg" alt="Akontidou School of Foreign Languages" />
         </Link>
         <nav className="lx-nav__links" aria-label={copy.nav.menuLabel}>
           {desktopNav.map((key) => (
@@ -82,7 +81,7 @@ export function Header() {
       {menuOpen && createPortal(
         <div className="lx-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label={copy.nav.menuLabel}>
           <div className="lx-menu__top">
-            <span className="lx-nav__brand"><span className="lx-nav__mark" aria-hidden="true">α</span><span className="lx-nav__word">AKONTIDOU</span></span>
+            <span className="lx-nav__brand"><img className="lx-menu__logo" src="/images/akontidou-logo.jpg" alt="Akontidou School of Foreign Languages" /></span>
             <button type="button" className="lx-nav__burger" onClick={() => setMenuOpen(false)} aria-label={copy.nav.menuClose} ref={closeButtonRef}>
               <X size={20} aria-hidden="true" />
             </button>
