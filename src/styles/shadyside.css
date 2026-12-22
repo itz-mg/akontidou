@@ -251,7 +251,7 @@ input,textarea,select{border-radius:0!important}
 @media (min-width:1024px){.menu-toggle{display:none}}
 .mobile-actions a,.mobile-actions button{color:#fff!important}
 .mobile-actions svg{color:var(--gold)}
-.shout--hero{font-size:clamp(52px,9.4vw,150px);white-space:nowrap}
+.shout--hero{font-size:clamp(48px,7.9vw,132px);white-space:nowrap}
 @media (max-width:700px){.shout--hero{white-space:normal;font-size:clamp(54px,16vw,76px)}}
 .btn-roll{text-decoration:none}
 .teacher-slide a{color:inherit}
