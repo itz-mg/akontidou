@@ -112,13 +112,30 @@ export function HomePage() {
   const moveTeacher = (dir: number) => {
     const next = (teacher + dir + teachers.length) % teachers.length;
     setTeacher(next);
-    sliderRef.current?.children[next]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    /* Scroll ONLY the slider container. scrollIntoView also scrolls the
+       page vertically — auto-advance was yanking the whole page to the
+       teachers section every 4.2s while the user scrolled elsewhere. */
+    const slider = sliderRef.current;
+    const child = slider?.children[next] as HTMLElement | undefined;
+    if (slider && child) {
+      slider.scrollTo({
+        left: child.offsetLeft - (slider.clientWidth - child.clientWidth) / 2,
+        behavior: 'smooth',
+      });
+    }
   };
 
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused) return;
-    const id = window.setInterval(() => moveTeacher(1), 4200);
+    const id = window.setInterval(() => {
+      /* Only auto-advance while the slider is actually on screen. */
+      const slider = sliderRef.current;
+      if (!slider) return;
+      const r = slider.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      moveTeacher(1);
+    }, 4200);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teacher, paused]);

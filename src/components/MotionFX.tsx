@@ -2,15 +2,22 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
- * cv3-level motion layer for the Shady Side composition:
- * Lenis smooth scroll, kinetic letter headlines, pinned horizontal journey,
- * parallax spirographs/photos, velocity marquee, magnetic buttons, tilt+shine
- * cards, counters, colour-morphing sections, cursor ring, scroll progress.
+ * Motion layer — alive but STABLE (2026-12-22 bugfix).
+ * Rules learned from the buggy version:
+ * - No Lenis: it broke anchor jumps / window.scrollTo and fought the pin.
+ * - No gsap.from() with immediateRender on scroll reveals: that hid every
+ *   below-fold element (opacity 0 / clip 100%) up front, and when trigger
+ *   positions went stale (lazy images, fonts, pin spacer) elements stayed
+ *   invisible or popped in late. All reveals use fromTo + immediateRender:false
+ *   + clearProps, so content is visible by default and only animates in.
+ * - No background colour morphs, no hero fade-to-15%, no giant spirograph
+ *   rotation/scale: those read as "stuff morphs while scrolling".
+ * - Refresh after load + fonts + images so trigger positions are real.
  * Everything is skipped under prefers-reduced-motion.
  */
 export function MotionFX() {
@@ -20,14 +27,10 @@ export function MotionFX() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fine = window.matchMedia('(pointer: fine)').matches;
     const desktop = window.matchMedia('(min-width: 1001px)').matches;
+    const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
+    const qa = <T extends Element = HTMLElement>(s: string) =>
+      gsap.utils.toArray<T>(s);
 
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
-    // scroll progress bar + cursor ring
     const bar = document.createElement('div');
     bar.className = 'scroll-progress';
     document.body.appendChild(bar);
@@ -44,16 +47,34 @@ export function MotionFX() {
         const hit = (e.target as HTMLElement).closest('a,button,.flip-card,.teacher-slide');
         ring.classList.toggle('is-hover', !!hit);
       };
-      window.addEventListener('mousemove', move);
-      window.addEventListener('mouseover', over);
+      window.addEventListener('mousemove', move, { passive: true });
+      window.addEventListener('mouseover', over, { passive: true });
       cleanups.push(() => {
         window.removeEventListener('mousemove', move);
         window.removeEventListener('mouseover', over);
       });
     }
 
+    /* Reveal helper: visible by default, animates once when reached,
+       inline styles cleared afterwards so nothing can get stuck hidden. */
+    const reveal = (
+      targets: gsap.TweenTarget,
+      from: gsap.TweenVars,
+      trigger: Element | string,
+      start = 'top 90%',
+    ) => {
+      const els = gsap.utils.toArray(targets as never);
+      if (!els.length) return;
+      gsap.fromTo(els, from, {
+        opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, skewY: 0,
+        duration: 0.95, ease: 'power3.out', stagger: 0.1,
+        immediateRender: false, clearProps: 'transform,opacity',
+        scrollTrigger: { trigger, start, once: true },
+      });
+    };
+
     const ctx = gsap.context(() => {
-      gsap.to(bar, {
+      gsap.fromTo(bar, { scaleX: 0 }, {
         scaleX: 1, ease: 'none',
         scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
       });
@@ -62,234 +83,139 @@ export function MotionFX() {
         toggleClass: { targets: document.body, className: 'is-scrolled' },
       });
 
-      /* ---------- hero: kinetic letters, clip reveal, parallax ---------- */
-      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-      heroTl
-        .from('.greeting-pill', { y: -30, opacity: 0, rotate: -6, duration: 0.7 }, 0)
-        .from('.ssa-hero__eyebrow', { y: 24, opacity: 0, letterSpacing: '0.6em', duration: 0.9 }, 0.05)
-        .from('.shout--hero .shout__char', {
-          yPercent: 130, rotate: 10, opacity: 0, duration: 1.05, stagger: 0.045,
-        }, 0.15)
-        .from('.ssa-hero__media', {
-          clipPath: 'inset(100% 4% 0% 4%)', duration: 1.2, ease: 'power4.inOut',
-        }, 0.45)
-        .from('.ssa-hero__media > img', { scale: 1.35, duration: 1.6, ease: 'power3.out' }, 0.45)
-        .from('.ssa-hero__lead', { x: 90, opacity: 0, duration: 0.8 }, 1.05)
-        .from('.orbit-badge', { scale: 0, rotate: -120, duration: 0.9, ease: 'elastic.out(1,0.55)' }, 1.1)
-        .from('.float-chip', {
-          scale: 0, opacity: 0, rotate: -20, duration: 0.7,
-          stagger: 0.09, ease: 'back.out(2.2)',
-        }, 0.9);
-
-      gsap.to('.ssa-hero__media > img', {
-        yPercent: 14, scale: 1.12, ease: 'none',
-        scrollTrigger: { trigger: '.ssa-hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.to('.shout--hero', {
-        yPercent: -55, opacity: 0.15, ease: 'none',
-        scrollTrigger: { trigger: '.ssa-hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.utils.toArray<HTMLElement>('.float-chip').forEach((chip, i) => {
-        gsap.to(chip, {
-          y: i % 2 ? -16 : 16, rotate: i % 2 ? 6 : -6,
-          duration: 2.2 + i * 0.35, yoyo: true, repeat: -1, ease: 'sine.inOut',
-        });
-        gsap.to(chip, {
-          yPercent: -160 - i * 40, ease: 'none',
+      /* ---------- hero: kinetic letters (load-in only, no scroll fade) ---------- */
+      if (q('.ssa-hero')) {
+        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+        tl.fromTo('.greeting-pill', { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, clearProps: 'transform,opacity' }, 0)
+          .fromTo('.shout--hero .shout__char',
+            { yPercent: 110, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.04, clearProps: 'transform,opacity' }, 0.1)
+          .fromTo('.ssa-hero__media > img', { scale: 1.18 },
+            { scale: 1, duration: 1.4, ease: 'power3.out', clearProps: 'transform' }, 0.35)
+          .fromTo('.orbit-badge', { scale: 0 },
+            { scale: 1, duration: 0.8, ease: 'back.out(1.8)', clearProps: 'transform' }, 0.9)
+          .fromTo('.float-chip', { scale: 0, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'back.out(2)', clearProps: 'opacity' }, 0.8);
+        /* gentle image parallax only — headline never fades/moves away */
+        gsap.fromTo('.ssa-hero__media > img', { yPercent: -4 }, {
+          yPercent: 4, ease: 'none',
           scrollTrigger: { trigger: '.ssa-hero', start: 'top top', end: 'bottom top', scrub: true },
         });
-      });
+        qa('.float-chip').forEach((chip, i) => {
+          gsap.to(chip, {
+            y: i % 2 ? -10 : 10, duration: 2.4 + i * 0.3,
+            yoyo: true, repeat: -1, ease: 'sine.inOut',
+          });
+        });
+      }
 
-      /* ---------- spirographs draw/rotate on scroll, everywhere ---------- */
-      gsap.utils.toArray<SVGSVGElement>('.spiro').forEach((spiro, i) => {
-        gsap.fromTo(spiro, { rotate: i % 2 ? 40 : -40, scale: 0.82 }, {
-          rotate: i % 2 ? -160 : 160, scale: 1.08, ease: 'none',
-          scrollTrigger: { trigger: spiro, start: 'top bottom', end: 'bottom top', scrub: 1 },
+      /* ---------- spirographs: slow, subtle rotation ---------- */
+      qa<SVGSVGElement>('.spiro').forEach((spiro, i) => {
+        gsap.fromTo(spiro, { rotate: i % 2 ? 18 : -18 }, {
+          rotate: i % 2 ? -18 : 18, ease: 'none',
+          scrollTrigger: { trigger: spiro, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
         });
       });
 
-      /* ---------- velocity marquee ticker ---------- */
-      const track = document.querySelector<HTMLElement>('.ticker__track');
+      /* ---------- marquee ticker: steady loop, no velocity skew ---------- */
+      const track = q('.ticker__track');
       if (track) {
         track.style.animation = 'none';
-        const loop = gsap.to(track, { xPercent: -50, duration: 18, ease: 'none', repeat: -1 });
-        ScrollTrigger.create({
-          start: 0, end: 'max',
-          onUpdate: (self) => {
-            const v = gsap.utils.clamp(-4, 4, self.getVelocity() / -350);
-            gsap.to(loop, { timeScale: 1 + Math.abs(v), duration: 0.3, overwrite: true });
-            gsap.to(track, { skewX: v * -2.2, duration: 0.3, overwrite: 'auto' });
-          },
+        gsap.fromTo(track, { xPercent: 0 }, {
+          xPercent: -50, duration: 22, ease: 'none', repeat: -1,
         });
       }
 
-      /* ---------- counters ---------- */
-      gsap.utils.toArray<HTMLElement>('.stat__num').forEach((el) => {
+      /* ---------- counters + stats ---------- */
+      qa('.stat__num').forEach((el) => {
         const target = Number(el.dataset.count || 0);
-        const obj = { n: 0 };
-        gsap.to(obj, {
-          n: target, duration: 1.6, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-          onUpdate: () => { el.textContent = String(Math.round(obj.n)); },
+        const obj = { n: target };
+        el.textContent = String(target);
+        ScrollTrigger.create({
+          trigger: el, start: 'top 92%', once: true,
+          onEnter: () => {
+            obj.n = 0;
+            gsap.to(obj, {
+              n: target, duration: 1.4, ease: 'power3.out',
+              onUpdate: () => { el.textContent = String(Math.round(obj.n)); },
+            });
+          },
         });
       });
-      gsap.from('.stat', {
-        y: 70, opacity: 0, rotate: -2, stagger: 0.12, duration: 0.9, ease: 'power4.out',
-        scrollTrigger: { trigger: '.stats-strip', start: 'top 85%', once: true },
-      });
+      if (q('.stats-strip')) reveal('.stat', { y: 44, opacity: 0 }, '.stats-strip');
 
-      /* ---------- story chapters: clip reveals + counter-parallax ---------- */
-      gsap.utils.toArray<HTMLElement>('.story-row').forEach((row) => {
+      /* ---------- story chapters ---------- */
+      qa('.story-row').forEach((row) => {
         const photo = row.querySelector('.story-row__photo');
-        const word = row.querySelector('.story-row__word');
-        const lead = row.querySelector('.story-row__lead');
-        const payoff = row.querySelector('.serif-payoff');
-        gsap.from(photo, {
-          clipPath: 'inset(0 0 100% 0)', scale: 1.18, duration: 1.25, ease: 'power4.inOut',
-          scrollTrigger: { trigger: row, start: 'top 72%', once: true },
-        });
-        gsap.from([lead, payoff], {
-          y: 80, opacity: 0, stagger: 0.16, duration: 1, ease: 'power4.out',
-          scrollTrigger: { trigger: row, start: 'top 68%', once: true },
-        });
-        gsap.to(photo, {
-          y: -70, ease: 'none',
-          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true },
-        });
-        gsap.fromTo(word, { x: -70, rotate: -14 }, {
-          x: 40, rotate: 4, ease: 'none',
-          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true },
-        });
+        if (photo) reveal(photo, { y: 50, opacity: 0 }, row, 'top 82%');
+        const texts = row.querySelectorAll('.story-row__lead, .serif-payoff');
+        if (texts.length) reveal(texts, { y: 44, opacity: 0 }, row, 'top 80%');
       });
-
-      /* marker highlights sweep in */
-      gsap.utils.toArray<HTMLElement>('.hl').forEach((hl) => {
+      qa('.hl').forEach((hl) => {
         gsap.fromTo(hl, { backgroundSize: '0% 100%' }, {
           backgroundSize: '100% 100%', ease: 'none',
-          scrollTrigger: { trigger: hl, start: 'top 88%', end: 'top 55%', scrub: true },
+          scrollTrigger: { trigger: hl, start: 'top 92%', end: 'top 60%', scrub: true },
         });
       });
 
-      /* ---------- section shout headlines ---------- */
-      gsap.utils.toArray<HTMLElement>('.shout--section, .shout--panel, .shout--cta').forEach((h) => {
-        gsap.from(h, {
-          y: 110, opacity: 0, skewY: 3, duration: 1.1, ease: 'power4.out',
-          scrollTrigger: { trigger: h, start: 'top 86%', once: true },
-        });
-      });
+      /* ---------- section headlines ---------- */
+      qa('.shout--section, .shout--panel').forEach((h) =>
+        reveal(h, { y: 56, opacity: 0 }, h, 'top 92%'));
 
-      /* ---------- journey: pinned horizontal scroll (desktop) ---------- */
-      const grid = document.querySelector<HTMLElement>('.flip-grid');
+      /* ---------- journey: pinned horizontal (desktop), stable pin ---------- */
+      const grid = q('.flip-grid');
       if (grid && desktop) {
-        const distance = () => Math.max(0, grid.scrollWidth - window.innerWidth + 120);
-        gsap.to(grid, {
+        const distance = () => Math.max(0, grid.scrollWidth - window.innerWidth + 80);
+        gsap.fromTo(grid, { x: 0 }, {
           x: () => -distance(), ease: 'none',
           scrollTrigger: {
-            trigger: '.journey', start: 'top top', end: () => `+=${distance() + 500}`,
-            pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+            trigger: '.journey', start: 'top top',
+            end: () => `+=${distance()}`,
+            pin: true, pinSpacing: true, scrub: 0.6,
+            invalidateOnRefresh: true, anticipatePin: 1,
           },
         });
-        gsap.from('.flip-card', {
-          rotateY: 24, y: 90, stagger: 0.15, duration: 1, ease: 'power3.out',
-          scrollTrigger: { trigger: '.journey', start: 'top 70%', once: true },
-        });
       } else if (grid) {
-        gsap.from('.flip-card', {
-          y: 110, opacity: 0, rotate: -2, stagger: 0.16, duration: 1, ease: 'power4.out',
-          scrollTrigger: { trigger: grid, start: 'top 82%', once: true },
+        reveal('.flip-card', { y: 56, opacity: 0 }, grid, 'top 88%');
+      }
+
+      /* ---------- signature + trio ---------- */
+      if (q('.signature__panel')) reveal('.signature__panel', { y: 60, opacity: 0 }, '.signature__panel', 'top 88%');
+      if (q('.trio')) reveal('.trio__item', { y: 48, opacity: 0 }, '.trio', 'top 90%');
+
+      /* ---------- programmes / teachers / values / moments ---------- */
+      if (q('.programme-panels')) {
+        reveal('.programme-panel', { y: 64, opacity: 0 }, '.programme-panels', 'top 88%');
+      }
+      /* teacher slides own their opacity via .is-centre CSS — never GSAP it */
+      if (q('.teacher-slider')) reveal('.teacher-slider', { y: 48, opacity: 0 }, '.teacher-slider', 'top 92%');
+      qa('.value-row').forEach((row) => reveal(row, { y: 48, opacity: 0 }, row, 'top 90%'));
+      if (q('.moments-ssa')) reveal('.moments-ssa blockquote', { y: 48, opacity: 0 }, '.moments-ssa', 'top 90%');
+
+      /* ---------- CTA ---------- */
+      if (q('.cta-ssa')) reveal('.shout--cta .shout__line', { y: 52, opacity: 0 }, '.cta-ssa', 'top 78%');
+
+      /* ---------- inner pages ---------- */
+      const pageH1 = q('.page-hero h1');
+      if (pageH1) {
+        gsap.fromTo(pageH1, { y: 44, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+          clearProps: 'transform,opacity',
         });
       }
-      /* journey background colour-morphs while pinned */
-      gsap.to('.journey', {
-        backgroundColor: '#ffe9a8', ease: 'none',
-        scrollTrigger: { trigger: '.journey', start: 'top 60%', end: 'bottom top', scrub: true },
-      });
-
-      /* ---------- signature panel: pinned scale-in + media parallax ---------- */
-      gsap.from('.signature__panel', {
-        scale: 0.88, rotate: -1.6, y: 90, duration: 1.2, ease: 'power3.out',
-        scrollTrigger: { trigger: '.signature__panel', start: 'top 85%', once: true },
-      });
-      gsap.to('.signature__media img', {
-        yPercent: 10, scale: 1.14, ease: 'none',
-        scrollTrigger: { trigger: '.signature__panel', start: 'top bottom', end: 'bottom top', scrub: true },
-      });
-      gsap.from('.trio__item', {
-        y: 90, opacity: 0, stagger: 0.16, duration: 1, ease: 'back.out(1.6)',
-        scrollTrigger: { trigger: '.trio', start: 'top 84%', once: true },
-      });
-      gsap.utils.toArray<HTMLElement>('.trio__icon').forEach((icon, i) => {
-        gsap.to(icon, {
-          rotate: i % 2 ? -8 : 8, y: -10, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut',
-        });
-      });
-
-      /* ---------- programmes + values + teachers reveals ---------- */
-      gsap.from('.programme-panel', {
-        y: 120, opacity: 0, rotate: (i: number) => (i ? 2.5 : -2.5),
-        stagger: 0.18, duration: 1.1, ease: 'power4.out',
-        scrollTrigger: { trigger: '.programme-panels', start: 'top 84%', once: true },
-      });
-      gsap.from('.programme-panel li', {
-        x: -34, opacity: 0, stagger: 0.07, duration: 0.6, ease: 'power3.out',
-        scrollTrigger: { trigger: '.programme-panels', start: 'top 70%', once: true },
-      });
-      gsap.to('.teachers-ssa', {
-        backgroundColor: '#d7f5ec', ease: 'none',
-        scrollTrigger: { trigger: '.teachers-ssa', start: 'top 70%', end: 'center center', scrub: true },
-      });
-      gsap.from('.teacher-slide', {
-        y: 130, opacity: 0, rotate: 3, stagger: 0.13, duration: 1, ease: 'power4.out',
-        scrollTrigger: { trigger: '.teacher-slider', start: 'top 86%', once: true },
-      });
-      gsap.utils.toArray<HTMLElement>('.value-row').forEach((row) => {
-        gsap.from(row, {
-          clipPath: 'inset(0 100% 0 0)', duration: 1.15, ease: 'power4.inOut',
-          scrollTrigger: { trigger: row, start: 'top 84%', once: true },
-        });
-        gsap.fromTo(row.querySelector('img'), { scale: 1.22, y: -26 }, {
-          scale: 1.05, y: 26, ease: 'none',
-          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true },
-        });
-      });
-      gsap.from('.moments-ssa blockquote', {
-        y: 80, opacity: 0, rotate: (i: number) => (i ? 2 : -2),
-        stagger: 0.16, duration: 1, ease: 'back.out(1.5)',
-        scrollTrigger: { trigger: '.moments-ssa', start: 'top 86%', once: true },
-      });
-
-      /* ---------- CTA finale ---------- */
-      gsap.from('.shout--cta .shout__line', {
-        x: (i: number) => (i % 2 ? 160 : -160), opacity: 0, stagger: 0.14,
-        duration: 1.1, ease: 'power4.out',
-        scrollTrigger: { trigger: '.cta-ssa', start: 'top 72%', once: true },
-      });
-      gsap.to('.spiro--cta', {
-        scale: 1.35, ease: 'none',
-        scrollTrigger: { trigger: '.cta-ssa', start: 'top bottom', end: 'bottom top', scrub: true },
-      });
-
-      /* ---------- inner pages: hero + cards ---------- */
-      gsap.from('.page-hero h1', {
-        y: 90, opacity: 0, skewY: 2, duration: 1, ease: 'power4.out',
-      });
-      gsap.utils.toArray<HTMLElement>('.teacher-card,.pillar,.step,.audience,.faq-item').forEach((card) => {
-        gsap.from(card, {
-          y: 70, opacity: 0, duration: 0.9, ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 90%', once: true },
-        });
-      });
+      qa('.teacher-card,.pillar,.step,.audience,.faq-item').forEach((card) =>
+        reveal(card, { y: 44, opacity: 0 }, card, 'top 94%'));
     });
 
-    /* magnetic buttons + tilt/shine cards (pointer only) */
+    /* magnetic buttons (pointer only, small pull, always returns) */
     if (fine) {
-      document.querySelectorAll<HTMLElement>('.btn-roll,.orbit-badge,.cta-ssa__phone').forEach((el) => {
+      document.querySelectorAll<HTMLElement>('.btn-roll,.orbit-badge').forEach((el) => {
         const xTo = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3' });
         const yTo = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3' });
         const onMove = (e: MouseEvent) => {
           const r = el.getBoundingClientRect();
-          xTo((e.clientX - r.left - r.width / 2) * 0.32);
-          yTo((e.clientY - r.top - r.height / 2) * 0.32);
+          xTo((e.clientX - r.left - r.width / 2) * 0.22);
+          yTo((e.clientY - r.top - r.height / 2) * 0.22);
         };
         const onLeave = () => { xTo(0); yTo(0); };
         el.addEventListener('mousemove', onMove);
@@ -299,35 +225,29 @@ export function MotionFX() {
           el.removeEventListener('mouseleave', onLeave);
         });
       });
-      document.querySelectorAll<HTMLElement>('.programme-panel,.moments-ssa blockquote,.stat').forEach((el) => {
-        const onMove = (e: MouseEvent) => {
-          const r = el.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          el.style.setProperty('--mx', `${px * 100}%`);
-          el.style.setProperty('--my', `${py * 100}%`);
-          gsap.to(el, {
-            rotateY: (px - 0.5) * 9, rotateX: (0.5 - py) * 9,
-            transformPerspective: 900, duration: 0.45, ease: 'power2.out',
-          });
-        };
-        const onLeave = () => gsap.to(el, { rotateX: 0, rotateY: 0, duration: 0.7, ease: 'elastic.out(1,0.5)' });
-        el.addEventListener('mousemove', onMove);
-        el.addEventListener('mouseleave', onLeave);
-        cleanups.push(() => {
-          el.removeEventListener('mousemove', onMove);
-          el.removeEventListener('mouseleave', onLeave);
-        });
-      });
     }
 
-    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+    /* Refresh when layout is truly settled: fonts, images, full load.
+       This is what keeps trigger positions (and the pin) honest. */
+    let refreshTimer = 0;
+    const scheduleRefresh = () => {
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    };
+    const onLoad = () => scheduleRefresh();
+    window.addEventListener('load', onLoad);
+    document.fonts?.ready.then(scheduleRefresh).catch(() => undefined);
+    document.querySelectorAll('img').forEach((img) => {
+      if (!img.complete) img.addEventListener('load', scheduleRefresh, { once: true });
+    });
+    const late = window.setTimeout(() => ScrollTrigger.refresh(), 1500);
+
     return () => {
-      window.clearTimeout(refresh);
+      window.clearTimeout(refreshTimer);
+      window.clearTimeout(late);
+      window.removeEventListener('load', onLoad);
       cleanups.forEach((fn) => fn());
       ctx.revert();
-      gsap.ticker.remove(raf);
-      lenis.destroy();
       bar.remove();
       ring.remove();
     };

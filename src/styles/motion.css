@@ -5,8 +5,6 @@
    menu overlay and CEFR animation. Reduced-motion kills all of it.
    =========================================================================== */
 
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /* scroll progress + cursor ring */
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:200;background:linear-gradient(90deg,var(--gold),var(--pink),var(--turq));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
@@ -14,11 +12,9 @@ html.lenis, html.lenis body { height: auto; }
 .cursor-ring.is-hover{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(255,184,28,.35);border-color:var(--gold)}
 @media (pointer:coarse){.cursor-ring{display:none}}
 
-/* header shrinks + gains shadow after scroll */
+/* header gains shadow after scroll (no height change: that shifted layout) */
 .site-header{transition:box-shadow .35s}
 body.is-scrolled .site-header{box-shadow:0 14px 40px rgba(4,30,66,.16)!important}
-.header__inner{transition:min-height .35s}
-body.is-scrolled .header__inner{min-height:64px}
 
 /* kinetic hero letters */
 .shout__word{display:inline-block;margin:0 .08em;opacity:1;transform:none;animation:none;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
