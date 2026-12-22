@@ -62,58 +62,58 @@ export function HomePage() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   const t = el ? {
-    heroA: 'Μία σχολή για', heroB: 'τα',
-    words: ['αγγλικά', 'γαλλικά', 'hello', 'bonjour', 'πτυχία', 'παιδιά', 'εφήβους', 'ενήλικες', 'τραγούδια', 'παιχνίδια', 'όνειρα'],
-    heroSub: 'Αγγλικά και γαλλικά στο Παλαιό Φάληρο, από 4 ετών μέχρι το Proficiency. Μία σχολή, οι ίδιες δασκάλες, καθαρή διαδρομή.',
-    heroCta: 'Καλέστε μας', corners: ['ΟΜΙΛΙΑ', 'ΠΑΙΧΝΙΔΙ', 'ΠΤΥΧΙΑ', 'ΕΠΙΚΟΙΝΩΝΙΑ'],
-    introHand: 'Τι είναι η Ακοντίδου',
-    intro: 'Η Ακοντίδου βοηθά παιδιά, εφήβους και ενήλικες να μάθουν αγγλικά και γαλλικά χωρίς άγχος — λιγότερο μπέρδεμα, περισσότερη ομιλία.',
-    introSide: 'Πρώτες λέξεις → πρώτες προτάσεις → αυτοπεποίθηση → πτυχίο. Τόσο απλά.',
+    heroA: 'Σχολή ξένων γλωσσών', heroB: 'για',
+    words: ['παιδιά', 'εφήβους', 'ενήλικες', 'όλους'],
+    heroSub: 'Αγγλικά και Γαλλικά στο Παλαιό Φάληρο, για παιδιά από 4 ετών, εφήβους και ενήλικες. Ξεκάθαρα επίπεδα, σταθερή πρόοδος και προετοιμασία για τις εξετάσεις.',
+    heroCta: 'Καλέστε μας στο', corners: ['ΟΜΙΛΙΑ', 'ΚΑΤΑΝΟΗΣΗ', 'ΕΞΕΤΑΣΕΙΣ', 'ΕΠΙΚΟΙΝΩΝΙΑ'],
+    introHand: 'Γνωρίστε τη σχολή μας',
+    intro: 'Στη σχολή Ακοντίδου, τα παιδιά, οι έφηβοι και οι ενήλικες μαθαίνουν Αγγλικά και Γαλλικά με σωστή καθοδήγηση, χωρίς άγχος και με έμφαση στην ομιλία.',
+    introSide: 'Πρώτες λέξεις, πρώτες προτάσεις, αυτοπεποίθηση και, όταν έρθει η ώρα, επιτυχία στις εξετάσεις.',
     orbit: ['hello', 'bonjour', 'A1', 'B2', 'C2', 'ECCE', 'ECPE', 'μπράβο!'],
-    painA: 'Πολλά πράγματα σε τραβάνε μακριά', painB: 'από αυτό που πραγματικά μετράει',
-    pains: ['Ξέχασα να διαβάσω', 'Πού είναι το βιβλίο;', 'Πόσο κράτησε το μάθημα;', 'Έστειλα την εργασία;', 'Τι άλλαξε στην εξέταση;', 'Πάλι επανάληψη.', 'Αξίζει τον κόπο;', '«Μία ακόμα άσκηση»', 'Ποιο είναι το επίπεδό μου;', 'Κυνηγάω βαθμούς', 'Σημείωσα τις λέξεις;'],
-    dashTitle: 'Γι’ αυτό υπάρχει η Ακοντίδου', dashHello: 'Καλό απόγευμα, τάξη', dashSub: 'Πλειάδων 48 · Δευ–Παρ 15:30–21:00',
-    dashCards: [['Επόμενο μάθημα', 'Αγγλικά · A Senior'], ['Επίπεδα', 'Α1 → Γ2'], ['Michigan Ιούλιος 2026', '100% επιτυχία']],
-    dashRows: ['Baby Language · 4–5 ετών', 'Junior & Senior · Δημοτικό', 'Lower · ECCE', 'Proficiency · ECPE', 'Français · Α1–Γ2'],
-    dashToast: 'Τα αποτελέσματα Michigan είναι έτοιμα', dashCta: 'Δείτε τα προγράμματα', openNow: 'Ανοιχτά τώρα',
-    taxHand: 'το κόστος του μπερδέματος', taxTitle: 'Η εκμάθηση δεν πρέπει να κοστίζει τόσο',
-    taxCards: [['Εφαρμογές', 'λέξεις χωρίς ομιλία', 'μόνος σου'], ['Βίντεο', 'ώρες χωρίς καθοδήγηση', 'μόνος σου'], ['Ιδιαίτερα εδώ κι εκεί', 'χωρίς συνέχεια', 'σκόρπια'], ['Φροντιστήριο αλλού', 'άλλη μετακίνηση', 'σκόρπια'], ['Σημειώσεις παντού', 'ποιος τις ελέγχει;', 'σκόρπια'], ['Εξετάσεις στα τυφλά', 'χωρίς προετοιμασία', 'ρίσκο']],
-    taxNotes: ['διάλεξε πάλι επίπεδο & τάξη', 'αντίγραψε την ύλη στο τετράδιο', 'μέτρα τις ώρες με το χέρι', 'ξαναγράψε τις λέξεις στην εργασία'],
-    taxTotalALabel: 'διαφορετικά μέρη', taxTotalBLabel: 'σχολή, όλα ενωμένα', taxSync: 'εσύ τα κρατάς συγχρονισμένα',
-    orbitLeft: 'Όλη η διαδρομή, σε μία σχολή', orbitRight: 'Όλα πάνω της, συνδεδεμένα.',
-    orbitLabels: ['Μάθημα', 'Λέξεις', 'Εργασίες', 'Ώρες', 'Πτυχίο', 'Γιορτή'], orbitCentre: 'Ο μαθητής',
-    oneSchool: 'Όλα τα παραπάνω', oneSchoolSub: 'μία σχολή, Πλειάδων 48',
-    enrolTitle: 'Μπες χωρίς να αφήσεις τίποτα πίσω',
-    enrolBody: 'Φέρε ό,τι ήδη ξέρεις — από το σχολείο, από εφαρμογές, από προηγούμενα μαθήματα. Βρίσκουμε μαζί το επίπεδό σου με μια χαλαρή κουβέντα, όχι εξέταση, και συνεχίζεις από εκεί.',
-    enrolCta: 'Καλέστε στο 210 981 0888',
-    hlTitle: 'Όλα γύρω από τη γλώσσα σου, τακτοποιημένα',
-    foldersTitle: 'Γύρνα στο να μιλάς τη γλώσσα',
-    foldersBody: 'Από το Baby Language μέχρι το Proficiency και τα γαλλικά Α1–Γ2: κάθε τάξη έχει τον φάκελό της, τον ρυθμό της και τα αστεία της. Εσύ φέρε μόνο την περιέργειά σου.',
-    foldersCta: 'Η ιστορία της σχολής',
-    folderNames: ['Baby Language', 'Pre-Junior', 'A Junior', 'C Senior', 'Pre-Lower', 'Lower', 'Proficiency', 'Français', 'Γιορτές'],
-    stagesHand: 'Τι περιλαμβάνεται', stagesTitle: 'Όλα όσα χρειάζεσαι, σε κάθε στάδιο.',
-    momentsTitle: 'Ακούσαμε από τους πρώτους.',
-    pricingHand: 'δύο γλώσσες, μία σχολή', pricingTitle: 'Ένα πρόγραμμα. Όλα μέσα.', included: 'Τι περιλαμβάνεται',
-    callBar: 'Καλέστε για δίδακτρα & θέσεις — 210 981 0888',
-    roadHand: 'Η διαδρομή', roadTitle: 'Όχι ψεύτικες ημερομηνίες. Μόνο το πραγματικό σχέδιο.', roadWord: 'ΔΙΑΔΡΟΜΗ', live: 'Τώρα', next: 'Επόμενο',
-    waitTitle: 'Έτοιμοι για πιο εύκολη εκμάθηση;',
-    waitBody: 'Περάστε ένα απόγευμα από την Πλειάδων 48 ή πάρτε μας τηλέφωνο. Θα σας κεράσουμε μια κουβέντα — και μια λέξη στα αγγλικά.',
-    waitCta: 'Επικοινωνία', waitBigLabel: 'σχολικά χρόνια στο Παλαιό Φάληρο',
-    waitStats: [['4.9', '4,9', 'αστέρια στο Google · 17 αξιολογήσεις'], ['100', '100%', 'Michigan, Ιούλιος 2026 · 11 ECCE + 3 ECPE']],
-    faqHand: 'Συχνές ερωτήσεις', faqTitle: 'Καλές ερωτήσεις, ίσιες απαντήσεις.',
-    outro: ['Μίλα', 'παίξε,', 'μάθε,', 'λάμψε', 'εσύ'],
+    painA: 'Πολλά πράγματα αποσπούν την προσοχή', painB: 'από αυτό που έχει πραγματικά σημασία',
+    pains: ['Ξέχασα να διαβάσω', 'Πού είναι το βιβλίο μου;', 'Πόσο διήρκεσε το μάθημα;', 'Έστειλα την εργασία;', 'Τι άλλαξε στις εξετάσεις;', 'Πάλι επανάληψη.', 'Αξίζει τον κόπο;', '«Μία άσκηση ακόμη»', 'Ποιο είναι το επίπεδό μου;', 'Κυνηγώ τους βαθμούς', 'Σημείωσα το λεξιλόγιο;'],
+    dashTitle: 'Γιατί να επιλέξετε την Ακοντίδου', dashHello: 'Καλό απόγευμα σε όλους', dashSub: 'Πλειάδων 48 · Δευτέρα–Παρασκευή 15:30–21:00',
+    dashCards: [['Ενδεικτικό τμήμα', 'Αγγλικά · A Senior'], ['Επίπεδα', 'Α1 έως Γ2'], ['Εξετάσεις Michigan, Ιούλιος 2026', '100% επιτυχία']],
+    dashRows: ['Baby Language · 4–5 ετών', 'Junior και Senior · Δημοτικό', 'Lower · ECCE', 'Proficiency · ECPE', 'Γαλλικά · Α1–Γ2'],
+    dashToast: 'Τα αποτελέσματα των εξετάσεων Michigan ανακοινώθηκαν', dashCta: 'Δείτε τα προγράμματα', openNow: 'Ώρες λειτουργίας',
+    taxHand: 'το κόστος της σύγχυσης', taxTitle: 'Η εκμάθηση μιας γλώσσας δεν χρειάζεται να είναι τόσο δύσκολη',
+    taxCards: [['Εφαρμογές', 'λέξεις χωρίς εξάσκηση στην ομιλία', 'χωρίς καθοδήγηση'], ['Βίντεο', 'πολλές ώρες χωρίς ανατροφοδότηση', 'χωρίς καθοδήγηση'], ['Διάσπαρτα ιδιαίτερα μαθήματα', 'χωρίς συνέχεια', 'χωρίς πρόγραμμα'], ['Σχολή μακριά από το σπίτι', 'μεγαλύτερη μετακίνηση', 'περισσότερος χρόνος'], ['Σημειώσεις παντού', 'χωρίς οργάνωση', 'χωρίς έλεγχο'], ['Εξετάσεις χωρίς προετοιμασία', 'μεγάλο ρίσκο', 'χωρίς καθοδήγηση']],
+    taxNotes: ['να επιλέγετε ξανά επίπεδο και τμήμα', 'να αντιγράφετε την ύλη στο τετράδιο', 'να μετράτε μόνοι σας τις ώρες', 'να ξαναγράφετε το λεξιλόγιο στην εργασία'],
+    taxTotalALabel: 'διαφορετικά μέρη', taxTotalBLabel: 'μία σχολή για όλα', taxSync: 'εσείς προσπαθείτε να τα συντονίσετε όλα',
+    orbitLeft: 'Ολόκληρη η πορεία σας σε μία σχολή', orbitRight: 'Όλα οργανωμένα και συνδεδεμένα.',
+    orbitLabels: ['Μάθημα', 'Λεξιλόγιο', 'Εργασίες', 'Πρόγραμμα', 'Πιστοποιητικό', 'Επιτυχία'], orbitCentre: 'Ο μαθητής',
+    oneSchool: 'Όλα τα παραπάνω', oneSchoolSub: 'σε μία σχολή, στην Πλειάδων 48',
+    enrolTitle: 'Συνεχίστε από το επίπεδο στο οποίο βρίσκεστε',
+    enrolBody: 'Είτε έχετε διδαχθεί τη γλώσσα στο σχολείο είτε σε άλλα μαθήματα, θα διαπιστώσουμε μαζί το επίπεδό σας και θα επιλέξουμε το κατάλληλο τμήμα για να συνεχίσετε.',
+    enrolCta: 'Καλέστε μας στο 210 981 0888',
+    hlTitle: 'Όλα οργανωμένα γύρω από τη μάθησή σας',
+    foldersTitle: 'Επιστρέψτε σε αυτό που έχει σημασία: την ομιλία',
+    foldersBody: 'Από το Baby Language έως το Proficiency και από τα πρώτα βήματα στα Γαλλικά έως το Γ2, κάθε τμήμα έχει σαφή στόχο και σταθερή πορεία.',
+    foldersCta: 'Γνωρίστε τη σχολή',
+    folderNames: ['Baby Language', 'Pre-Junior', 'A Junior', 'C Senior', 'Pre-Lower', 'Lower', 'Proficiency', 'Γαλλικά', 'Γιορτές'],
+    stagesHand: 'Τι περιλαμβάνει το πρόγραμμα', stagesTitle: 'Όσα χρειάζεται ο μαθητής σε κάθε στάδιο.',
+    momentsTitle: 'Στιγμές από τη σχολή μας.',
+    pricingHand: 'δύο γλώσσες, μία σχολή', pricingTitle: 'Επιλέξτε τη γλώσσα που σας ενδιαφέρει.', included: 'Το πρόγραμμα περιλαμβάνει',
+    callBar: 'Για δίδακτρα και διαθέσιμες θέσεις, καλέστε μας στο 210 981 0888',
+    roadHand: 'Η πορεία του μαθητή', roadTitle: 'Από τα πρώτα βήματα έως το Proficiency.', roadWord: 'ΠΟΡΕΙΑ', live: 'Τώρα', next: 'Επόμενο στάδιο',
+    waitTitle: 'Θέλετε να ξεκινήσετε;',
+    waitBody: 'Επισκεφθείτε μας στην Πλειάδων 48 ή καλέστε μας στο τηλέφωνο. Θα συζητήσουμε την ηλικία, το επίπεδο και τον στόχο του μαθητή και θα σας προτείνουμε το κατάλληλο τμήμα.',
+    waitCta: 'Επικοινωνία', waitBigLabel: 'χρόνια λειτουργίας στο Παλαιό Φάληρο',
+    waitStats: [['4.9', '4,9', 'αστέρια στην Google · 17 αξιολογήσεις'], ['100', '100%', 'επιτυχία στις εξετάσεις Michigan, Ιούλιος 2026 · 11 ECCE και 3 ECPE']],
+    faqHand: 'Συχνές ερωτήσεις', faqTitle: 'Απαντήσεις στις βασικές σας ερωτήσεις.',
+    outro: ['Μιλάμε', 'μαθαίνουμε', 'προοδεύουμε', 'πετυχαίνουμε', 'μαζί'],
   } : {
-    heroA: 'One school for', heroB: 'your',
-    words: ['English', 'French', 'hello', 'bonjour', 'certificates', 'children', 'teenagers', 'adults', 'songs', 'games', 'dreams'],
-    heroSub: 'English and French in Palaio Faliro, from age 4 to Proficiency. One school, the same teachers, a clear journey.',
-    heroCta: 'Call us', corners: ['SPEAKING', 'PLAY', 'CERTIFICATES', 'COMMUNICATION'],
-    introHand: 'What is Akontidou',
-    intro: 'Akontidou helps children, teenagers and adults learn English and French without stress — less confusion, more speaking.',
-    introSide: 'First words → first sentences → confidence → certificate. That simple.',
+    heroA: 'A language school', heroB: 'for',
+    words: ['children', 'teenagers', 'adults', 'everyone'],
+    heroSub: 'English and French in Palaio Faliro for children from age 4, teenagers and adults. Clear levels, steady progress and proper exam preparation.',
+    heroCta: 'Call us on', corners: ['SPEAKING', 'UNDERSTANDING', 'EXAMS', 'COMMUNICATION'],
+    introHand: 'Meet our school',
+    intro: 'At Akontidou, children, teenagers and adults learn English and French with proper guidance, without stress and with an emphasis on speaking.',
+    introSide: 'First words, first sentences, confidence and, when the time comes, success in the exams.',
     orbit: ['hello', 'bonjour', 'A1', 'B2', 'C2', 'ECCE', 'ECPE', 'bravo!'],
     painA: 'Too many things pulling you away', painB: 'from the work that actually matters',
     pains: ['Forgot to revise', 'Where’s that book?', 'How long was the lesson?', 'Did I send the homework?', 'What changed in the exam?', 'Revision. Again.', 'Is this worth it?', '“Just one more exercise”', 'What level am I?', 'Chasing grades', 'Did I note the words?'],
-    dashTitle: 'That’s why Akontidou exists', dashHello: 'Good afternoon, class', dashSub: 'Pliadon 48 · Mon–Fri 15:30–21:00',
+    dashTitle: 'Why choose Akontidou', dashHello: 'Good afternoon, everyone', dashSub: 'Pliadon 48 · Mon–Fri 15:30–21:00',
     dashCards: [['Next lesson', 'English · A Senior'], ['Levels', 'A1 → C2'], ['Michigan July 2026', '100% success']],
     dashRows: ['Baby Language · ages 4–5', 'Junior & Senior · Primary', 'Lower · ECCE', 'Proficiency · ECPE', 'Français · A1–C2'],
     dashToast: 'Michigan results are ready', dashCta: 'See the programmes', openNow: 'Open now',
@@ -133,15 +133,15 @@ export function HomePage() {
     foldersCta: 'Our story',
     folderNames: ['Baby Language', 'Pre-Junior', 'A Junior', 'C Senior', 'Pre-Lower', 'Lower', 'Proficiency', 'Français', 'Celebrations'],
     stagesHand: 'What’s included', stagesTitle: 'Everything you need, at every stage.',
-    momentsTitle: 'Heard from the early ones.',
-    pricingHand: 'two languages, one school', pricingTitle: 'One programme. Everything included.', included: 'What’s included',
-    callBar: 'Call for fees & places — 210 981 0888',
-    roadHand: 'The roadmap', roadTitle: 'No fake dates. Just the actual plan.', roadWord: 'JOURNEY', live: 'Now', next: 'Up next',
-    waitTitle: 'Ready for an easier way to learn?',
-    waitBody: 'Drop by Pliadon 48 one afternoon or give us a call. We’ll treat you to a chat — and a word in English.',
-    waitCta: 'Contact', waitBigLabel: 'school years in Palaio Faliro',
+    momentsTitle: 'Moments from our school.',
+    pricingHand: 'two languages, one school', pricingTitle: 'Choose the language that interests you.', included: 'The programme includes',
+    callBar: 'For fees and available places, call us on 210 981 0888',
+    roadHand: 'The student journey', roadTitle: 'From the first steps to Proficiency.', roadWord: 'JOURNEY', live: 'Now', next: 'Next stage',
+    waitTitle: 'Would you like to start?',
+    waitBody: 'Visit us at Pliadon 48 or call us. We will discuss the student’s age, level and goal and recommend the right class.',
+    waitCta: 'Contact', waitBigLabel: 'years in Palaio Faliro',
     waitStats: [['4.9', '4.9', 'stars on Google · 17 reviews'], ['100', '100%', 'Michigan, July 2026 · 11 ECCE + 3 ECPE']],
-    faqHand: 'FAQ', faqTitle: 'Good questions, straight answers.',
+    faqHand: 'FAQ', faqTitle: 'Answers to your main questions.',
     outro: ['Speak', 'play,', 'learn,', 'shine', 'you'],
   };
 
@@ -210,16 +210,16 @@ export function HomePage() {
   const teachers = copy.story.teachers.members;
   const levels = copy.levels.items;
   const moments = [
-    { img: storyPhotos.certificates, alt: copy.story.figureAlt, title: el ? '100% επιτυχία Michigan' : '100% Michigan success', body: copy.home.testimonials.items[0].quote, sign: el ? 'Ιούλιος 2026' : 'July 2026', role: '11 ECCE · 3 ECPE' },
+    { img: storyPhotos.certificates, alt: copy.story.figureAlt, title: el ? '100% επιτυχία στις εξετάσεις Michigan' : '100% Michigan success', body: copy.home.testimonials.items[0].quote, sign: el ? 'Ιούλιος 2026' : 'July 2026', role: '11 ECCE · 3 ECPE' },
     { img: storyPhotos.team, alt: copy.story.teachers.photoAlt, title: el ? 'Η ομάδα μας' : 'Our team', body: `${copy.story.teachers.photoCaption} — ${copy.story.teachers.intro}`, sign: teachers.map((m) => m.name.split(' ')[0]).join(' · '), role: el ? 'ΟΙ ΔΑΣΚΑΛΕΣ ΜΑΣ' : 'OUR TEACHERS' },
     { img: storyPhotos.moments.bamboo, alt: copy.story.moments.items[0].alt, title: copy.story.moments.items[0].caption, body: copy.home.testimonials.items[1].quote, sign: 'Bamboo', role: 'A JUNIOR' },
-    { img: storyPhotos.moments.pizza, alt: copy.story.moments.items[1].alt, title: copy.story.moments.items[1].caption, body: el ? 'Η γραμματική γίνεται παιχνίδι — φέτα φέτα, «is» και «are».' : 'Grammar becomes a game — slice by slice, “is” and “are”.', sign: 'Miss Lori', role: el ? 'ΑΓΓΛΙΚΑ' : 'ENGLISH' },
-    { img: storyPhotos.moments.rainbows, alt: copy.story.moments.items[2].alt, title: copy.story.moments.items[2].caption, body: el ? 'Χειροποίητα ουράνια τόξα των Junior στην πόρτα της τάξης — δέκα σχολικά χρόνια γεμάτα χρώμα.' : 'Handmade Junior rainbows on the classroom door — ten school years full of colour.', sign: el ? '10 χρόνια' : '10 years', role: el ? 'ΠΑΛΑΙΟ ΦΑΛΗΡΟ' : 'PALAIO FALIRO' },
+    { img: storyPhotos.moments.pizza, alt: copy.story.moments.items[1].alt, title: copy.story.moments.items[1].caption, body: el ? 'Μαθαίνουμε τη γραμματική με ευχάριστο τρόπο, μέσα από εκπαιδευτικά παιχνίδια.' : 'Grammar becomes a game — slice by slice, “is” and “are”.', sign: 'Miss Lori', role: el ? 'ΑΓΓΛΙΚΑ' : 'ENGLISH' },
+    { img: storyPhotos.moments.rainbows, alt: copy.story.moments.items[2].alt, title: copy.story.moments.items[2].caption, body: el ? 'Χειροποίητες κατασκευές των μαθητών Junior κοσμούν την πόρτα της τάξης.' : 'Handmade Junior rainbows on the classroom door — ten school years full of colour.', sign: el ? '10 χρόνια' : '10 years', role: el ? 'ΠΑΛΑΙΟ ΦΑΛΗΡΟ' : 'PALAIO FALIRO' },
   ];
   const faqExtra = el ? [
-    { q: 'Από ποια ηλικία ξεκινάμε;', a: 'Από 4 ετών, στο Baby Language (4–5 ετών) — με τραγούδια, χρώματα και παραμύθια. Έφηβοι και ενήλικες ξεκινούν στο επίπεδό τους.' },
-    { q: 'Πού είστε και πότε ανοίγετε;', a: 'Πλειάδων 48, 175 62 Παλαιό Φάληρο. Δευτέρα έως Παρασκευή, 15:30–21:00· Σάββατο και Κυριακή κλειστά.' },
-    { q: 'Ποιοι διδάσκουν;', a: 'Η Έλενα Ακοντίδου (υπεύθυνη σχολής), η Λόρι Κρικόριαν (αγγλικά), η Ζωή Μπαρ (γαλλικά) και η Ιωάννα.' },
+    { q: 'Από ποια ηλικία μπορούν να ξεκινήσουν τα παιδιά;', a: 'Από 4 ετών, στο τμήμα Baby Language για παιδιά 4–5 ετών. Οι έφηβοι και οι ενήλικες εντάσσονται στο τμήμα που αντιστοιχεί στο επίπεδό τους.' },
+    { q: 'Πού βρίσκεται η σχολή και ποιες είναι οι ώρες λειτουργίας;', a: 'Η σχολή βρίσκεται στην Πλειάδων 48, 175 62 Παλαιό Φάληρο, και λειτουργεί Δευτέρα έως Παρασκευή, 15:30–21:00. Το Σάββατο και την Κυριακή παραμένει κλειστή.' },
+    { q: 'Ποιες είναι οι δασκάλες της σχολής;', a: 'Η Έλενα Ακοντίδου είναι η υπεύθυνη της σχολής. Η Λόρι Κρικόριαν διδάσκει Αγγλικά, η Ζωή Μπαρ διδάσκει Γαλλικά και στην ομάδα συμμετέχει επίσης η Ιωάννα.' },
   ] : [
     { q: 'What age can we start?', a: 'From age 4, in Baby Language (ages 4–5) — with songs, colours and stories. Teenagers and adults start at their level.' },
     { q: 'Where are you and when are you open?', a: 'Pliadon 48, 175 62 Palaio Faliro. Monday to Friday, 15:30–21:00; closed Saturday and Sunday.' },
@@ -340,19 +340,19 @@ export function HomePage() {
           </div>
         </div>
         <div className="lx-carousel__controls">
-          <button type="button" className="lx-ellipse-btn" aria-label={el ? 'Προηγούμενο' : 'Previous'} onClick={() => setSlide((s) => (s - 1 + moments.length) % moments.length)}>←</button>
+          <button type="button" className="lx-ellipse-btn" aria-label={el ? 'Προηγούμενη εικόνα' : 'Previous'} onClick={() => setSlide((s) => (s - 1 + moments.length) % moments.length)}>←</button>
           <span className="lx-carousel__count">{String(slide + 1).padStart(2, '0')} / {String(moments.length).padStart(2, '0')}</span>
-          <button type="button" className="lx-ellipse-btn" aria-label={el ? 'Επόμενο' : 'Next'} onClick={() => setSlide((s) => (s + 1) % moments.length)}>→</button>
+          <button type="button" className="lx-ellipse-btn" aria-label={el ? 'Επόμενη εικόνα' : 'Next'} onClick={() => setSlide((s) => (s + 1) % moments.length)}>→</button>
         </div>
       </section>
 
       <section className="lx-pricing lx-graph" id="pricing">
         <p className="lx-hand lx-hand--centre lx-reveal">{t.pricingHand}</p>
         <h2 className="lx-h2 lx-h2--centre lx-reveal">{t.pricingTitle}</h2>
-        <div className="lx-toggle" role="group" aria-label={el ? 'Γλώσσα' : 'Language'}>
+        <div className="lx-toggle" role="group" aria-label={el ? 'Επιλογή γλώσσας' : 'Language'}>
           <button type="button" className={lang === 'english' ? 'is-on' : ''} aria-pressed={lang === 'english'} onClick={() => setLang('english')}>{copy.nav.english}</button>
           <button type="button" className={lang === 'french' ? 'is-on' : ''} aria-pressed={lang === 'french'} onClick={() => setLang('french')}>{copy.nav.french}</button>
-          <span className="lx-toggle__hand">{el ? 'διάλεξε γλώσσα!' : 'pick a language!'}</span>
+          <span className="lx-toggle__hand">{el ? 'επιλέξτε γλώσσα' : 'pick a language!'}</span>
         </div>
         <div className="lx-pricing__pair">
           <div className={`lx-plan lx-plan--${lang}`}>
@@ -380,10 +380,10 @@ export function HomePage() {
         <div className="lx-road__arc" aria-hidden="true" />
         <div className="lx-road__cards">
           {[
-            { n: '01', color: 'steel', title: 'Baby → Pre-Junior', items: el ? ['4–6 ετών, Pre-A1', 'Τραγούδια, χρώματα, παραμύθια', 'Τα πρώτα «hello» γελώντας'] : ['Ages 4–6, Pre-A1', 'Songs, colours, stories', 'First “hellos”, laughing'], badge: t.live },
-            { n: '02', color: 'apricot', title: 'Junior → Senior', items: el ? ['6–13 ετών, A1–B1', 'Πρώτες ιστορίες και αστεία', 'Σταθερή πρόοδος χωρίς άγχος'] : ['Ages 6–13, A1–B1', 'First stories and jokes', 'Steady progress, no stress'], badge: t.live },
-            { n: '03', color: 'sage', title: 'Pre-Lower → Lower', items: el ? ['12–15 ετών, B1–B2', 'Στρατηγική και αυτοπεποίθηση', 'ECCE της Michigan'] : ['Ages 12–15, B1–B2', 'Strategy and confidence', 'Michigan ECCE'], badge: t.next },
-            { n: '04', color: 'coral', title: 'Proficiency · Français', items: el ? ['15+, Γ1–Γ2 · ECPE', 'Γαλλικά Α1–Γ2 με φινέτσα', 'Η κορυφή της διαδρομής'] : ['15+, C1–C2 · ECPE', 'French A1–C2 with finesse', 'The top of the journey'], badge: t.next },
+            { n: '01', color: 'steel', title: 'Baby → Pre-Junior', items: el ? ['4–6 ετών · Pre-A1', 'Τραγούδια, χρώματα και παραμύθια', 'Πρώτη επαφή με τα Αγγλικά'] : ['Ages 4–6, Pre-A1', 'Songs, colours, stories', 'First “hellos”, laughing'], badge: t.live },
+            { n: '02', color: 'apricot', title: 'Junior → Senior', items: el ? ['6–13 ετών · Α1–Β1', 'Ανάγνωση, γραφή και ομιλία', 'Σταθερή πρόοδος χωρίς άγχος'] : ['Ages 6–13, A1–B1', 'First stories and jokes', 'Steady progress, no stress'], badge: t.live },
+            { n: '03', color: 'sage', title: 'Pre-Lower → Lower', items: el ? ['12–15 ετών · Β1–Β2', 'Συστηματική προετοιμασία για τις εξετάσεις', 'Πιστοποιητικό ECCE του Michigan'] : ['Ages 12–15, B1–B2', 'Strategy and confidence', 'Michigan ECCE'], badge: t.next },
+            { n: '04', color: 'coral', title: 'Proficiency · Français', items: el ? ['Από 15 ετών · Γ1–Γ2 · ECPE', 'Γαλλικά για επίπεδα Α1 έως Γ2', 'Προχωρημένη γνώση της γλώσσας'] : ['15+, C1–C2 · ECPE', 'French A1–C2 with finesse', 'The top of the journey'], badge: t.next },
           ].map((card) => (
             <article className={`lx-road__card lx-road__card--${card.color}`} key={card.n}>
               <header>
