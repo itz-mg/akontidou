@@ -5,7 +5,6 @@
    Sits on top of shadyside.css + motion.css. Stable-scroll rules preserved:
    no CSS smooth scroll, content visible by default, transform/opacity only.
    =========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&display=swap');
 :root{--art-serif:'Playfair Display',Georgia,serif;--art-round:'Unbounded','Roboto Condensed',sans-serif;
 --glass:rgba(255,255,255,.55);--glass-line:rgba(255,255,255,.75)}
 html{scrollbar-color:var(--navy) var(--cream)}
