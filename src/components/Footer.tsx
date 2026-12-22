@@ -49,6 +49,16 @@ export function Footer() {
           <button type="button" onClick={openBanner}>{copy.footer.cookieSettings}</button>
         </span>
       </div>
+      <a
+        className="lx-madeby"
+        href="https://manolisg.xyz"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={el ? 'Made by MG — manolisg.xyz (ανοίγει σε νέα καρτέλα)' : 'Made by MG — manolisg.xyz (opens in a new tab)'}
+      >
+        <span className="lx-madeby__paper" aria-hidden="true" />
+        <span className="lx-madeby__text">Made by <strong>MG</strong> <span aria-hidden="true">↗</span></span>
+      </a>
     </footer>
   );
 }
