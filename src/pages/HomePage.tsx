@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Seo } from '../components/Seo';
 import { useLocale } from '../lib/i18n';
 import { site } from '../lib/site';
-import { homePhotos } from '../lib/photos-home';
 import { storyPhotos } from '../lib/photos-story';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,9 +50,6 @@ function Cta({ to, href: ext, children, light }: { to?: string; href?: string; c
 function CropMarks() {
   return (<><i className="lx-crop lx-crop--tl" aria-hidden="true" /><i className="lx-crop lx-crop--tr" aria-hidden="true" /><i className="lx-crop lx-crop--bl" aria-hidden="true" /><i className="lx-crop lx-crop--br" aria-hidden="true" /></>);
 }
-function Glyph({ kind }: { kind: string }) {
-  return <span className={`lx-glyph lx-glyph--${kind}`} aria-hidden="true"><i /><i /><i /></span>;
-}
 
 export function HomePage() {
   const { locale, copy, href } = useLocale();
@@ -62,18 +58,17 @@ export function HomePage() {
   const [slide, setSlide] = useState(0);
   const [lang, setLang] = useState<'english' | 'french'>('english');
   const [openFaq, setOpenFaq] = useState(0);
-  const [openStage, setOpenStage] = useState(0);
   const [now, setNow] = useState(() => new Date());
   const rootRef = useRef<HTMLDivElement>(null);
 
   const t = el ? {
     heroA: 'Μία σχολή για', heroB: 'τα',
     words: ['αγγλικά', 'γαλλικά', 'hello', 'bonjour', 'πτυχία', 'παιδιά', 'εφήβους', 'ενήλικες', 'τραγούδια', 'παιχνίδια', 'όνειρα'],
-    heroSub: 'Η Ακοντίδου είναι η σχολή ξένων γλωσσών του Παλαιού Φαλήρου για όλη την οικογένεια: αγγλικά και γαλλικά από το πρώτο «hello» των 4 ετών μέχρι το Proficiency — όλα σε ένα μέρος, με τις ίδιες δασκάλες.',
+    heroSub: 'Αγγλικά και γαλλικά στο Παλαιό Φάληρο, από 4 ετών μέχρι το Proficiency. Μία σχολή, οι ίδιες δασκάλες, καθαρή διαδρομή.',
     heroCta: 'Καλέστε μας', corners: ['ΟΜΙΛΙΑ', 'ΠΑΙΧΝΙΔΙ', 'ΠΤΥΧΙΑ', 'ΕΠΙΚΟΙΝΩΝΙΑ'],
     introHand: 'Τι είναι η Ακοντίδου',
     intro: 'Η Ακοντίδου βοηθά παιδιά, εφήβους και ενήλικες να μάθουν αγγλικά και γαλλικά χωρίς άγχος — λιγότερο μπέρδεμα, περισσότερη ομιλία.',
-    introSide: 'Κάθε μαθητής ακολουθεί την ίδια διαδρομή: πρώτες λέξεις, πρώτες προτάσεις, αυτοπεποίθηση, πτυχίο. Εμείς κρατάμε όλα τα κομμάτια ενωμένα — τάξη, επίπεδο, εξέταση, γιορτή.',
+    introSide: 'Πρώτες λέξεις → πρώτες προτάσεις → αυτοπεποίθηση → πτυχίο. Τόσο απλά.',
     orbit: ['hello', 'bonjour', 'A1', 'B2', 'C2', 'ECCE', 'ECPE', 'μπράβο!'],
     painA: 'Πολλά πράγματα σε τραβάνε μακριά', painB: 'από αυτό που πραγματικά μετράει',
     pains: ['Ξέχασα να διαβάσω', 'Πού είναι το βιβλίο;', 'Πόσο κράτησε το μάθημα;', 'Έστειλα την εργασία;', 'Τι άλλαξε στην εξέταση;', 'Πάλι επανάληψη.', 'Αξίζει τον κόπο;', '«Μία ακόμα άσκηση»', 'Ποιο είναι το επίπεδό μου;', 'Κυνηγάω βαθμούς', 'Σημείωσα τις λέξεις;'],
@@ -110,11 +105,11 @@ export function HomePage() {
   } : {
     heroA: 'One school for', heroB: 'your',
     words: ['English', 'French', 'hello', 'bonjour', 'certificates', 'children', 'teenagers', 'adults', 'songs', 'games', 'dreams'],
-    heroSub: 'Akontidou is Palaio Faliro’s foreign-language school for the whole family: English and French from a first “hello” at age 4 to Proficiency — all in one place, with the same teachers.',
+    heroSub: 'English and French in Palaio Faliro, from age 4 to Proficiency. One school, the same teachers, a clear journey.',
     heroCta: 'Call us', corners: ['SPEAKING', 'PLAY', 'CERTIFICATES', 'COMMUNICATION'],
     introHand: 'What is Akontidou',
     intro: 'Akontidou helps children, teenagers and adults learn English and French without stress — less confusion, more speaking.',
-    introSide: 'Every student follows the same loop: first words, first sentences, confidence, certificate. We keep every piece connected — class, level, exam, celebration.',
+    introSide: 'First words → first sentences → confidence → certificate. That simple.',
     orbit: ['hello', 'bonjour', 'A1', 'B2', 'C2', 'ECCE', 'ECPE', 'bravo!'],
     painA: 'Too many things pulling you away', painB: 'from the work that actually matters',
     pains: ['Forgot to revise', 'Where’s that book?', 'How long was the lesson?', 'Did I send the homework?', 'What changed in the exam?', 'Revision. Again.', 'Is this worth it?', '“Just one more exercise”', 'What level am I?', 'Chasing grades', 'Did I note the words?'],
@@ -201,21 +196,8 @@ export function HomePage() {
           scrollTrigger: { trigger: elm, start: 'top 88%', once: true },
         });
       });
-      gsap.fromTo('.lx-payoff__ring', { rotate: -14 }, { rotate: 14, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.lx-payoff', start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.utils.toArray<HTMLElement>('.lx-folder').forEach((f, i) => {
-        gsap.fromTo(f, { y: 26 }, { y: -10 - i * 2, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.lx-folders', start: 'top bottom', end: 'bottom top', scrub: true } });
-      });
       gsap.utils.toArray<HTMLElement>('.lx-road__card').forEach((card) => {
         gsap.fromTo(card, { rotate: 7, y: 90 }, { rotate: 0, y: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: card, start: 'top 105%', end: 'top 45%', scrub: 0.5 } });
-      });
-      gsap.fromTo('.lx-outro__word', { y: 120, opacity: 0 }, {
-        y: 0, opacity: 1, stagger: 0.12, ease: 'power3.out', immediateRender: false, clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.lx-outro', start: 'top 80%', once: true },
-      });
-      gsap.fromTo('.lx-chip', { y: 44, opacity: 0, rotate: -2 }, {
-        y: 0, opacity: 1, rotate: 0, stagger: 0.07, duration: 0.7, ease: 'back.out(1.4)',
-        immediateRender: false, clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.lx-pain__chips', start: 'top 78%', once: true },
       });
     }, root);
     const refresh = () => ScrollTrigger.refresh();
@@ -227,24 +209,12 @@ export function HomePage() {
   const tiles = mosaicTiles(wordIdx);
   const teachers = copy.story.teachers.members;
   const levels = copy.levels.items;
-  const hlColors = ['steel', 'mint', 'coral', 'sage', 'apricot', 'sky'];
   const moments = [
     { img: storyPhotos.certificates, alt: copy.story.figureAlt, title: el ? '100% επιτυχία Michigan' : '100% Michigan success', body: copy.home.testimonials.items[0].quote, sign: el ? 'Ιούλιος 2026' : 'July 2026', role: '11 ECCE · 3 ECPE' },
     { img: storyPhotos.team, alt: copy.story.teachers.photoAlt, title: el ? 'Η ομάδα μας' : 'Our team', body: `${copy.story.teachers.photoCaption} — ${copy.story.teachers.intro}`, sign: teachers.map((m) => m.name.split(' ')[0]).join(' · '), role: el ? 'ΟΙ ΔΑΣΚΑΛΕΣ ΜΑΣ' : 'OUR TEACHERS' },
     { img: storyPhotos.moments.bamboo, alt: copy.story.moments.items[0].alt, title: copy.story.moments.items[0].caption, body: copy.home.testimonials.items[1].quote, sign: 'Bamboo', role: 'A JUNIOR' },
     { img: storyPhotos.moments.pizza, alt: copy.story.moments.items[1].alt, title: copy.story.moments.items[1].caption, body: el ? 'Η γραμματική γίνεται παιχνίδι — φέτα φέτα, «is» και «are».' : 'Grammar becomes a game — slice by slice, “is” and “are”.', sign: 'Miss Lori', role: el ? 'ΑΓΓΛΙΚΑ' : 'ENGLISH' },
     { img: storyPhotos.moments.rainbows, alt: copy.story.moments.items[2].alt, title: copy.story.moments.items[2].caption, body: el ? 'Χειροποίητα ουράνια τόξα των Junior στην πόρτα της τάξης — δέκα σχολικά χρόνια γεμάτα χρώμα.' : 'Handmade Junior rainbows on the classroom door — ten school years full of colour.', sign: el ? '10 χρόνια' : '10 years', role: el ? 'ΠΑΛΑΙΟ ΦΑΛΗΡΟ' : 'PALAIO FALIRO' },
-  ];
-  const stages = el ? [
-    { pill: 'ΞΕΚΙΝΑ', title: 'Μετέτρεψε μια κουβέντα σε εγγραφή', cards: [['Τηλεφώνημα', 'Καλέστε στο 210 981 0888, Δευ–Παρ 15:30–21:00.', 'ovals'], ['Επίπεδο', 'Το βρίσκουμε μαζί, με κουβέντα — όχι εξέταση.', 'asterisk'], ['Τάξη', 'Baby Language έως Proficiency, γαλλικά Α1–Γ2.', 'semi'], ['Πρόγραμμα', 'Για δίδακτρα και θέσεις, ένα τηλεφώνημα αρκεί.', 'wave']] },
-    { pill: 'ΜΑΘΕ', title: 'Κράτα κάθε μάθημα σε κίνηση', cards: [['Ομιλία', 'Μιλάμε από το πρώτο μάθημα. Λάθη επιτρέπονται!', 'ovals'], ['Παιχνίδι', 'Τραγούδια, ιστορίες, γιορτές και escape room.', 'asterisk'], ['Γραμματική', 'Ο χάρτης — κομμάτι κομμάτι, με παιχνίδια.', 'semi'], ['Λεξιλόγιο', 'Οι λέξεις ο θησαυρός: εικόνες και ιστορίες.', 'wave'], ['Κατανόηση', 'Μέχρι το αυτί να «πιάνει» τη γλώσσα.', 'ring']] },
-    { pill: 'ΕΞΕΤΑΣΕ', title: 'Ξέρεις τι έρχεται — και είσαι έτοιμος', cards: [['ECCE', 'Προετοιμασία Lower της Michigan, μεθοδικά.', 'ovals'], ['ECPE', 'Proficiency χωρίς πανικό, με εξάσκηση.', 'asterisk'], ['Γαλλικά Α1–Γ2', 'Κοινό Ευρωπαϊκό Πλαίσιο — ρωτήστε μας.', 'semi'], ['Αποτελέσματα', 'Ιούλιος 2026: 100% — 11 ECCE + 3 ECPE.', 'wave']] },
-    { pill: 'ΠΙΣΤΟΠΟΙΗΣΕ', title: 'Ξέρεις πού πας μετά', cards: [['Πτυχίο', 'Το χαρτί που ανοίγει πόρτες.', 'ovals'], ['Αυτοπεποίθηση', 'Να μιλάς παντού, χωρίς φόβο.', 'asterisk'], ['Επόμενο επίπεδο', 'Από Α1 σε Γ2, σκαλί σκαλί.', 'semi'], ['Γιορτή', 'Halloween, Χριστούγεννα, κρέπες — γιορτάζουμε.', 'wave']] },
-  ] : [
-    { pill: 'START', title: 'Turn a conversation into enrolment', cards: [['Phone call', 'Call 210 981 0888, Mon–Fri 15:30–21:00.', 'ovals'], ['Level', 'We find it together, with a chat — not an exam.', 'asterisk'], ['Class', 'Baby Language to Proficiency, French A1–C2.', 'semi'], ['Schedule', 'For fees and places, one call is enough.', 'wave']] },
-    { pill: 'LEARN', title: 'Keep every lesson moving', cards: [['Speaking', 'We speak from lesson one. Mistakes allowed!', 'ovals'], ['Play', 'Songs, stories, celebrations and escape rooms.', 'asterisk'], ['Grammar', 'The map — piece by piece, through games.', 'semi'], ['Vocabulary', 'Words are the treasure: pictures and stories.', 'wave'], ['Listening', 'Until your ear “catches” the language.', 'ring']] },
-    { pill: 'EXAMINE', title: 'Know what’s coming — and be ready', cards: [['ECCE', 'Michigan Lower preparation, methodically.', 'ovals'], ['ECPE', 'Proficiency without panic, with practice.', 'asterisk'], ['French A1–C2', 'Common European Framework — ask us.', 'semi'], ['Results', 'July 2026: 100% — 11 ECCE + 3 ECPE.', 'wave']] },
-    { pill: 'CERTIFY', title: 'Know where you go next', cards: [['Certificate', 'The paper that opens doors.', 'ovals'], ['Confidence', 'Speak anywhere, without fear.', 'asterisk'], ['Next level', 'From A1 to C2, step by step.', 'semi'], ['Celebration', 'Halloween, Christmas, crêpes — we celebrate.', 'wave']] },
   ];
   const faqExtra = el ? [
     { q: 'Από ποια ηλικία ξεκινάμε;', a: 'Από 4 ετών, στο Baby Language (4–5 ετών) — με τραγούδια, χρώματα και παραμύθια. Έφηβοι και ενήλικες ξεκινούν στο επίπεδό τους.' },
@@ -255,7 +225,7 @@ export function HomePage() {
     { q: 'Where are you and when are you open?', a: 'Pliadon 48, 175 62 Palaio Faliro. Monday to Friday, 15:30–21:00; closed Saturday and Sunday.' },
     { q: 'Who teaches?', a: 'Elena Akontidou (head of school), Lori Krikorian (English), Zoi Bar (French) and Ioanna.' },
   ];
-  const faqItems = [...copy.faq.items, ...faqExtra];
+  const faqItems = [...copy.faq.items, ...faqExtra].slice(0, 4);
   const prog = copy.programmes[lang];
   const hh = now.getHours() % 12;
   const mm = now.getMinutes();
@@ -313,17 +283,6 @@ export function HomePage() {
         <p className="lx-intro__side lx-reveal">{t.introSide}</p>
       </section>
 
-      <section className="lx-pain" data-nav-dark>
-        <div className="lx-pain__bg" aria-hidden="true"><img src={homePhotos.about} alt="" loading="lazy" /></div>
-        <h2 className="lx-pain__a">{t.painA}</h2>
-        <div className="lx-pain__chips">
-          <span className="lx-paren" aria-hidden="true">(</span>
-          <ul>{t.pains.map((pain) => <li className="lx-chip" key={pain}>{pain}</li>)}</ul>
-          <span className="lx-paren" aria-hidden="true">)</span>
-        </div>
-        <h2 className="lx-pain__b">{t.painB}</h2>
-      </section>
-
       <section className="lx-dashsec">
         <h2 className="lx-h2 lx-reveal">{t.dashTitle}</h2>
         <div className="lx-dashwrap">
@@ -363,121 +322,6 @@ export function HomePage() {
           </div>
           <div className="lx-dash__cta"><Cta to={href('english')}>{t.dashCta}</Cta></div>
         </div>
-      </section>
-
-      <section className="lx-tax" id="programmes">
-        <p className="lx-hand lx-hand--centre lx-reveal">{t.taxHand}</p>
-        <h2 className="lx-h2 lx-h2--centre lx-reveal">{t.taxTitle}</h2>
-        <div className="lx-tax__grid">
-          {t.taxCards.map(([name, desc, price], i) => (
-            <article className={`lx-tax__card lx-tax__card--${i} lx-reveal`} key={name}>
-              <span className={`lx-tax__icon lx-tax__icon--${PASTELS[i % PASTELS.length]}`} aria-hidden="true">{['▦', '▶', '✎', '⌂', '☰', '◔'][i]}</span>
-              <h3>{name}</h3><p>{desc}</p><strong>{price}</strong>
-            </article>
-          ))}
-          {t.taxNotes.map((note, i) => <p className={`lx-tax__note lx-tax__note--${i}`} key={note}>{note} ↷</p>)}
-          <div className="lx-tax__total lx-tax__total--a">
-            <CropMarks />
-            <strong><span data-count="6" data-final="6">6</span><sup>+</sup></strong>
-            <span>{t.taxTotalALabel}</span>
-          </div>
-          <div className="lx-tax__total lx-tax__total--b">
-            <strong><span data-count="11" data-final="11">11</span><sup>+</sup></strong>
-            <span>{el ? 'τάξεις & τμήματα' : 'classes & groups'}</span>
-            <em>{t.taxSync}</em>
-          </div>
-        </div>
-
-        <div className="lx-payoff">
-          <p className="lx-payoff__side">{t.orbitLeft}</p>
-          <div className="lx-payoff__orbit" aria-hidden="true">
-            <div className="lx-payoff__ring">
-              {t.orbitLabels.map((label, i) => (
-                <span className="lx-payoff__label" key={label} style={{ '--a': `${i * 60}deg` } as React.CSSProperties}>{label}</span>
-              ))}
-            </div>
-            <span className="lx-payoff__glyph">α</span>
-            <span className="lx-payoff__centre">{t.orbitCentre}</span>
-          </div>
-          <p className="lx-payoff__side">{t.orbitRight}</p>
-        </div>
-
-        <div className="lx-oneschool lx-reveal">
-          <span className="lx-tax__icon lx-tax__icon--mint" aria-hidden="true">α</span>
-          <div><h3>{el ? 'Ακοντίδου' : 'Akontidou'}</h3><p>{t.oneSchool}</p></div>
-          <strong><span data-count="1" data-final="1">1</span><small>{t.taxTotalBLabel}</small></strong>
-        </div>
-        <div className="lx-enrol lx-reveal">
-          <div><h3>{t.enrolTitle}</h3><p>{t.enrolBody}</p></div>
-          <Cta href={site.phoneHref}>{t.enrolCta}</Cta>
-        </div>
-      </section>
-
-      <section className="lx-highlights">
-        <h2 className="lx-h2 lx-h2--centre lx-reveal">{t.hlTitle}</h2>
-        <div className="lx-hl__stack">
-          {levels.map((level, i) => (
-            <article className={`lx-hl lx-hl--${hlColors[i]}`} key={level.code} style={{ top: `calc(var(--lx-nav-h) + ${i * 14}px)` }}>
-              <div className="lx-hl__text">
-                <p className="lx-hl__count"><b>{i + 1}</b><span className="lx-hand">/{levels.length}</span></p>
-                <h3>{level.code} — {level.name}</h3>
-                <p className="lx-hl__summary">{level.summary}</p>
-                <ul>
-                  {level.canDo.map((c) => <li key={c}>{c}</li>)}
-                  <li>{i < 2 ? (el ? 'Παιχνίδι, τραγούδια και ιστορίες' : 'Play, songs and stories') : i < 4 ? (el ? 'Σταθερή πρόοδος, χωρίς άγχος' : 'Steady progress, no stress') : (el ? 'Ακρίβεια — και χιούμορ' : 'Precision — and humour')}</li>
-                  <li>{el ? 'Αγγλικά & γαλλικά' : 'English & French'}</li>
-                </ul>
-              </div>
-              <div className="lx-hl__mock" aria-hidden="true">
-                {i === 0 && (<div className="lx-mock lx-mock--gauge"><small>{el ? 'Πρόοδος' : 'Progress'}</small><div className="lx-gauge"><span>71%</span></div><p>A1 → {el ? 'πρώτες λέξεις' : 'first words'}</p></div>)}
-                {i === 1 && (<div className="lx-mock lx-mock--board">{['Baby', 'Junior', 'Senior'].map((col, ci) => (<div key={col}><small>{col}</small>{[0, 1, 2].map((r) => <i className={`lx-board__card lx-board__card--${PASTELS[(ci + r) % PASTELS.length]}`} key={r} />)}</div>))}<span className="lx-cursor lx-cursor--a">{el ? 'Μαθητής' : 'Student'}</span><span className="lx-cursor lx-cursor--b">{el ? 'Δασκάλα' : 'Teacher'}</span></div>)}
-                {i === 2 && (<div className="lx-mock lx-mock--timeline">{['A Junior', 'C Senior', 'D Senior', 'Pre-Lower'].map((row, ri) => <p key={row}><span>{row}</span><i style={{ marginLeft: `${ri * 16}%`, width: `${52 - ri * 6}%` }} className={`lx-tl lx-tl--${PASTELS[ri % PASTELS.length]}`} /></p>)}</div>)}
-                {i === 3 && (<div className="lx-mock lx-mock--chat"><p className="lx-bubble">{el ? 'Πότε είναι το ECCE;' : 'When is the ECCE?'}</p><p className="lx-bubble lx-bubble--me">{el ? 'Είσαι έτοιμος — εξάσκηση και χωρίς πανικό.' : 'You’re ready — practice, no panic.'}</p><p className="lx-bubble">B2 ✓</p></div>)}
-                {i === 4 && (<div className="lx-mock lx-mock--speak"><div className="lx-wave">{Array.from({ length: 18 }, (_, w) => <i key={w} style={{ height: `${18 + ((w * 13) % 44)}px` }} />)}</div><p>{el ? 'Μίλα — η γλώσσα γίνεται εργαλείο' : 'Speak — language becomes a tool'}</p></div>)}
-                {i === 5 && (<div className="lx-mock lx-mock--cert"><span className="lx-cert__seal">α</span><strong>ECPE</strong><p>{el ? 'Proficiency · Ιούλιος 2026 · 100%' : 'Proficiency · July 2026 · 100%'}</p><small>11 ECCE · 3 ECPE</small></div>)}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="lx-folders">
-        <div className="lx-folders__cta lx-reveal">
-          <h2>{t.foldersTitle}</h2>
-          <p>{t.foldersBody}</p>
-          <Cta to={href('story')}>{t.foldersCta}</Cta>
-        </div>
-        <div className="lx-folders__stack" aria-hidden="true">
-          {t.folderNames.map((name, i) => (
-            <div className={`lx-folder lx-folder--${PASTELS[i % PASTELS.length]}`} key={name} style={{ '--off': `${(i % 3) * 12}%` } as React.CSSProperties}>
-              <span className="lx-folder__tab">{name}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="lx-stages" id="features">
-        <p className="lx-hand lx-hand--centre lx-reveal">{t.stagesHand}</p>
-        <h2 className="lx-h2 lx-h2--centre lx-reveal">{t.stagesTitle}</h2>
-        {stages.map((stage, si) => (
-          <div className={`lx-stage${openStage === si ? ' is-open' : ''}`} key={stage.pill}>
-            <button type="button" className="lx-stage__head" aria-expanded={openStage === si} onClick={() => setOpenStage(openStage === si ? -1 : si)}>
-              <span className="lx-stage__pill">{stage.pill}</span>
-              <span className="lx-stage__title">{stage.title}</span>
-              <span className="lx-stage__icon" aria-hidden="true">+</span>
-            </button>
-            <div className="lx-stage__cards">
-              {stage.cards.map(([title, desc, glyph], ci) => (
-                <article className={`lx-feature lx-feature--${PASTELS[(si + ci) % PASTELS.length]}`} key={title} tabIndex={0}>
-                  <h3>{title}</h3>
-                  {ci === 0 && <span className="lx-feature__hand">{el ? 'ξεκίνα εδώ' : 'start here'}</span>}
-                  <Glyph kind={glyph} />
-                  <p>{desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        ))}
       </section>
 
       <section className="lx-moments">
@@ -601,10 +445,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="lx-outro" aria-label={t.outro.join(' ')}>
-        <div className="lx-dither" aria-hidden="true" />
-        {t.outro.map((word, i) => <span className={`lx-outro__word lx-outro__word--${i}`} key={word}>{word}</span>)}
-      </section>
     </div>
   );
 }

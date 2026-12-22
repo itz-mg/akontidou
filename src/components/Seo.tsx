@@ -54,7 +54,7 @@ export function Seo({ pageKey, locale }: SeoProps) {
   const meta = copy.meta[pageKey];
   const base = canonicalBase();
   const url = `${base}${routes[pageKey][locale]}`;
-  const socialImage = `${base}/images/hero-books.webp`;
+  const socialImage = `${base}/images/akontidou-logo.jpg`;
 
   useEffect(() => {
     document.title = meta.title;
@@ -69,9 +69,9 @@ export function Seo({ pageKey, locale }: SeoProps) {
     setMeta('property', 'og:locale', ogLocale[locale]);
     setMeta('property', 'og:locale:alternate', ogLocale[locale === 'el' ? 'en' : 'el']);
     setMeta('property', 'og:image', socialImage);
-    setMeta('property', 'og:image:width', '1800');
-    setMeta('property', 'og:image:height', '1013');
-    setMeta('property', 'og:image:alt', copy.hero.imageAlt);
+    setMeta('property', 'og:image:width', '967');
+    setMeta('property', 'og:image:height', '430');
+    setMeta('property', 'og:image:alt', 'Akontidou School of Foreign Languages');
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:image', socialImage);
     setMeta('name', 'twitter:title', meta.title);

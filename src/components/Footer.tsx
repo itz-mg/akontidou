@@ -17,7 +17,7 @@ export function Footer() {
       <div className="lx-footer__card">
         <i className="lx-crop lx-crop--tl" aria-hidden="true" /><i className="lx-crop lx-crop--tr" aria-hidden="true" />
         <i className="lx-crop lx-crop--bl" aria-hidden="true" /><i className="lx-crop lx-crop--br" aria-hidden="true" />
-        <img className="lx-footer__logo" src="/images/akontidou-logo-nobg.png" alt={el ? 'Ακοντίδου' : 'Akontidou'} loading="lazy" />
+        <img className="lx-footer__logo" src="/images/akontidou-logo.jpg" alt="Akontidou School of Foreign Languages" loading="lazy" />
         <h2>{el ? 'Ξεκίνα τη διαδρομή σου εδώ' : 'Start your journey here'}</h2>
         <p className="lx-hand">{el ? 'Μία σχολή, δύο γλώσσες, μία απλή διαδρομή' : 'One school, two languages, one simple journey'}</p>
         <p className="lx-footer__meta">
