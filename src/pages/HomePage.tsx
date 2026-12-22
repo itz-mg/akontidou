@@ -1,245 +1,334 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Lightbulb, MessagesSquare, Plus, X } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { Reveal } from '../components/Reveal';
 import { LevelExplorer } from '../components/LevelExplorer';
-import { ContactBand } from '../components/ContactBand';
 import { useLocale } from '../lib/i18n';
 import { homePhotos } from '../lib/photos-home';
+import { storyPhotos } from '../lib/photos-story';
+import { site } from '../lib/site';
+
+/** Spirograph / guilloché line-art, the graphic system borrowed from the
+ *  Shady Side reference: thin rotated ellipses, one accent colour per use. */
+function Spiro({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`spiro ${className}`} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      {Array.from({ length: 18 }, (_, i) => (
+        <ellipse key={i} cx="100" cy="100" rx="92" ry="38" fill="none" strokeWidth="1"
+          transform={`rotate(${i * 10} 100 100)`} />
+      ))}
+    </svg>
+  );
+}
+
+function Badge({ label, to }: { label: string; to: string }) {
+  return (
+    <Link className="orbit-badge" to={to} aria-label={label}>
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <defs><path id="badge-circle" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0" /></defs>
+        <text><textPath href="#badge-circle">{`${label} • ${label} • `}</textPath></text>
+      </svg>
+      <ArrowUpRight size={30} aria-hidden="true" />
+    </Link>
+  );
+}
 
 export function HomePage() {
   const { locale, copy, href } = useLocale();
-  const home = copy.home;
+  const el = locale === 'el';
+  const [openCard, setOpenCard] = useState<number | null>(null);
+  const [teacher, setTeacher] = useState(0);
+  const [openValue, setOpenValue] = useState<number | null>(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const t = el ? {
+    shout: ['ΜΙΛΑ', 'ΤΗ', 'ΓΛΩΣΣΑ'],
+    badge: 'ΓΝΩΡΙΣΕ ΜΑΣ',
+    ticker: 'ΑΓΓΛΙΚΑ / ΓΑΛΛΙΚΑ',
+    story: [
+      { lead: 'Πιστεύουμε ότι η μάθηση πρέπει να είναι ζωντανή και χαρούμενη…', payoff: <>…για να γίνεις ο <mark className="hl hl--turq">αρχιτέκτονας</mark> της δικής σου <mark className="hl hl--turq">περιπέτειας</mark>.</>, img: homePhotos.about, alt: copy.home.intro.imageAlt, word: 'hello!' },
+      { lead: 'Δίνουμε χώρο στις δασκάλες να διδάσκουν με αγάπη…', payoff: <>…για να νιώσεις τη <mark className="hl hl--yellow">χαρά</mark> να μιλάς μια <mark className="hl hl--yellow">ξένη γλώσσα</mark>.</>, img: storyPhotos.team, alt: copy.story.teachers.photoAlt, word: 'bonjour!' },
+      { lead: 'Πάμε πέρα από το βιβλίο — γιορτές, παιχνίδια, escape room…', payoff: <>…για να είσαι <mark className="hl hl--pink">έτοιμος</mark> για εξετάσεις <mark className="hl hl--pink">και για τον κόσμο</mark>.</>, img: storyPhotos.certificates, alt: copy.story.figureAlt, word: 'bravo!' },
+    ],
+    journeySmall: 'ΘΑ', journey: ['ΕΞΕΡΕΥΝΗΣΕΙΣ,', 'ΜΕΓΑΛΩΣΕΙΣ', 'ΑΝΘΙΣΕΙΣ.'], journeyAnd: 'ΚΑΙ',
+    cards: [
+      { verb: 'ΕΞΕΡΕΥΝΗΣΕ', age: '4 – 6 ετών', sub: 'BABY LANGUAGE & PRE-JUNIOR', img: homePhotos.hero, alt: copy.hero.imageAlt, body: 'Τα πρώτα αγγλικά, μαθημένα γελώντας: τραγούδια, χρώματα, ζώα και παραμύθια. Η γλώσσα ξεκινά σαν παιχνίδι — γιατί είναι παιχνίδι.', to: 'english' as const },
+      { verb: 'ΜΕΓΑΛΩΣΕ', age: '6 – 13 ετών', sub: 'JUNIOR & SENIOR', img: homePhotos.about, alt: copy.home.intro.imageAlt, body: 'Τα χρόνια που η γλώσσα «κολλάει» καλύτερα. Από τις πρώτες προτάσεις μέχρι το B1, με σταθερή πρόοδο και πολλή ενθάρρυνση — χωρίς άγχος.', to: 'english' as const },
+      { verb: 'ΑΝΘΙΣΕ', age: '13 ετών και άνω', sub: 'LOWER · PROFICIENCY · ΓΑΛΛΙΚΑ', img: storyPhotos.certificates, alt: copy.story.figureAlt, body: 'Σοβαρά βήματα, ξεκάθαροι στόχοι: ECCE και ECPE της Michigan, γαλλικά Α1–Γ2 και η αυτοπεποίθηση να μιλάς παντού.', to: 'french' as const },
+    ],
+    world: <>Κάνε τον <mark className="hl hl--green">κόσμο</mark> την <mark className="hl hl--green">τάξη</mark> σου.</>,
+    learning: ['ΜΑΘΗΣΗ', 'που', 'ΚΙΝΕΙΤΑΙ.'],
+    trio: [
+      { icon: Lightbulb, title: 'ΣΚΕΨΗ ΠΟΥ ΚΙΝΕΙΤΑΙ', body: 'Πρώτα καταλαβαίνουμε, μετά αποστηθίζουμε. Αν κάτι δεν «κάθεται», το ξαναλέμε αλλιώς — με παράδειγμα, με παιχνίδι, με αστείο.' },
+      { icon: Compass, title: 'ΣΚΟΠΟΣ ΠΟΥ ΚΙΝΕΙΤΑΙ', body: 'Ο στόχος δεν είναι το τέλειο τεστ — είναι να μιλάς χωρίς φόβο. Όταν έρθει το θάρρος, τα πτυχία ακολουθούν.' },
+      { icon: MessagesSquare, title: 'ΣΥΝΔΕΣΕΙΣ ΠΟΥ ΚΙΝΟΥΝΤΑΙ', body: 'Κανείς δεν μαθαίνει γλώσσα σιωπηλά. Μιλάμε, ρωτάμε, παίζουμε ρόλους — και μερικές φορές τραγουδάμε.' },
+    ],
+    bigger: <>Γίνε μέρος <mark className="hl hl--yellow">κάτι μεγαλύτερου</mark>.</>,
+    valuesTitle: ['ΚΙΝΟΥΜΑΣΤΕ', 'ΜΕ ΤΟΝ ΚΟΣΜΟ', 'ΓΙΑ ΝΑ ΜΠΟΡΕΙΣ', 'ΚΙ ΕΣΥ.'],
+    ctaSmall: 'ΗΡΘΕ Η ΩΡΑ ΝΑ', cta: ['ΜΙΛΗΣΕΙΣ', 'ΤΗ', 'ΓΛΩΣΣΑ'], next: 'Κάνε το επόμενο βήμα',
+    open: 'Άνοιγμα', close: 'Κλείσιμο', prev: 'Προηγούμενη', nextT: 'Επόμενη',
+  } : {
+    shout: ['SPEAK', 'THE', 'LANGUAGE'],
+    badge: 'MEET US',
+    ticker: 'ENGLISH / FRENCH',
+    story: [
+      { lead: 'We believe learning should be expansive and exciting…', payoff: <>…so you can be the <mark className="hl hl--turq">architect</mark> of your own <mark className="hl hl--turq">adventure</mark>.</>, img: homePhotos.about, alt: copy.home.intro.imageAlt, word: 'hello!' },
+      { lead: 'We empower teachers who love teaching…', payoff: <>…so you can feel the <mark className="hl hl--yellow">joy</mark> of speaking a <mark className="hl hl--yellow">new language</mark>.</>, img: storyPhotos.team, alt: copy.story.teachers.photoAlt, word: 'bonjour!' },
+      { lead: 'We go beyond the textbook — parties, games, an escape room…', payoff: <>…so you’ll be <mark className="hl hl--pink">ready</mark> for exams <mark className="hl hl--pink">and the world</mark>.</>, img: storyPhotos.certificates, alt: copy.story.figureAlt, word: 'bravo!' },
+    ],
+    journeySmall: 'YOU WILL', journey: ['EXPLORE,', 'GROW,', 'FLOURISH.'], journeyAnd: 'AND',
+    cards: [
+      { verb: 'EXPLORE', age: 'Ages 4 – 6', sub: 'BABY LANGUAGE & PRE-JUNIOR', img: homePhotos.hero, alt: copy.hero.imageAlt, body: 'First English, learned laughing: songs, colours, animals and stories. Language starts as a game — because it is one.', to: 'english' as const },
+      { verb: 'GROW', age: 'Ages 6 – 13', sub: 'JUNIOR & SENIOR', img: homePhotos.about, alt: copy.home.intro.imageAlt, body: 'The years when language sticks best. From first sentences to B1, with steady progress and lots of encouragement — no stress.', to: 'english' as const },
+      { verb: 'FLOURISH', age: 'Ages 13 and over', sub: 'LOWER · PROFICIENCY · FRENCH', img: storyPhotos.certificates, alt: copy.story.figureAlt, body: 'Serious steps, clear goals: Michigan ECCE and ECPE, French A1–C2, and the confidence to speak anywhere.', to: 'french' as const },
+    ],
+    world: <>Make the <mark className="hl hl--green">world</mark> your <mark className="hl hl--green">classroom</mark>.</>,
+    learning: ['LEARNING', 'that', 'MOVES.'],
+    trio: [
+      { icon: Lightbulb, title: 'THINKING THAT MOVES', body: 'First we understand, then we memorise. If something doesn’t “sit”, we say it differently — with an example, a game, a joke.' },
+      { icon: Compass, title: 'PURPOSE THAT MOVES', body: 'The goal isn’t a perfect test — it’s speaking without fear. When confidence comes, the certificates follow.' },
+      { icon: MessagesSquare, title: 'CONNECTIONS THAT MOVE', body: 'Nobody learns a language in silence. We speak, ask, role-play — and sometimes sing.' },
+    ],
+    bigger: <>Be part of something <mark className="hl hl--yellow">bigger</mark>.</>,
+    valuesTitle: ['WE MOVE', 'WITH THE WORLD', 'SO YOU', 'CAN TOO.'],
+    ctaSmall: 'IT’S TIME TO', cta: ['SPEAK', 'THE', 'LANGUAGE'], next: 'Take the Next Step',
+    open: 'Open', close: 'Close', prev: 'Previous', nextT: 'Next',
+  };
+
+  const teachers = copy.story.teachers.members;
+  const moveTeacher = (dir: number) => {
+    const next = (teacher + dir + teachers.length) % teachers.length;
+    setTeacher(next);
+    sliderRef.current?.children[next]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
 
   return (
-    <>
+    <div className="ssa">
       <Seo pageKey="home" locale={locale} />
+      <section className="ssa-hero">
+        <Spiro className="spiro--hero-left" />
+        <Spiro className="spiro--hero-right" />
+        <p className="ssa-hero__eyebrow">{copy.hero.eyebrow}</p>
+        <h1 className="shout shout--hero" aria-label={t.shout.join(' ')}>
+          {t.shout.map((w, i) => <span key={w} className="shout__word" style={{ animationDelay: `${0.15 + i * 0.18}s` }}>{w}</span>)}
+        </h1>
+        <div className="ssa-hero__media">
+          <img src={homePhotos.hero} alt={copy.hero.imageAlt} width={1080} height={608} fetchPriority="high" decoding="async" />
+          <Badge label={t.badge} to={href('story')} />
+          <p className="ssa-hero__lead">{copy.hero.lead}</p>
+        </div>
+      </section>
 
-      <section className="hero">
-        <div className="hero__media">
-          <img
-            src={homePhotos.hero}
-            alt={copy.hero.imageAlt}
-            width={1080}
-            height={608}
-            fetchPriority="high"
-            decoding="async"
-          />
+      <Link className="ticker" to={href('english')} aria-label={copy.home.programmes.title}>
+        <div className="ticker__track" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i} className="ticker__item">{t.ticker} <Spiro className="spiro--ticker" /></span>
+          ))}
         </div>
-        <div className="hero__overlay" aria-hidden="true" />
-        <div className="hero__bubbles" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="hero__inner">
-          <div className="container">
-            <p className="eyebrow eyebrow--on-dark">{copy.hero.eyebrow}</p>
-            <h1 className="hero__title">
-              <span className="hero__title-line">{copy.hero.title}</span>
-              <span className="hero__title-accent">{copy.hero.titleAccent}</span>
-            </h1>
-            <p className="hero__lead">{copy.hero.lead}</p>
-            <div className="hero__actions">
-              <Link className="btn btn--gold" to={href('english')}>
-                {copy.hero.primary}
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link className="hero__secondary" to={href('contact')}>
-                {copy.hero.secondary}
-              </Link>
-            </div>
+      </Link>
+
+      {t.story.map((row, i) => (
+        <section key={row.word} className={`story-row${i % 2 ? ' story-row--flip' : ''}`}>
+          <div className="container story-row__grid">
+            <Reveal className="story-row__text">
+              <p className="story-row__lead">{row.lead}</p>
+              <h2 className="serif-payoff">{row.payoff}</h2>
+            </Reveal>
+            <Reveal className="story-row__visual" delay={0.08}>
+              <Spiro className={`spiro--story spiro--story-${i}`} />
+              <img className="story-row__photo" src={row.img} alt={row.alt} loading="lazy" decoding="async" />
+              <span className="story-row__word" aria-hidden="true">{row.word}</span>
+            </Reveal>
           </div>
-        </div>
-        <p className="hero__meta">{copy.hero.meta}</p>
-      </section>
+        </section>
+      ))}
 
-      <section className="info-band" aria-label={copy.trust.title}>
-        <div className="container">
-          <div className="info-band__grid">
-            {copy.band.items.map((item) => (
-              <div className="info-band__item" key={`${item.label}-${item.value}`}>
-                <p className="info-band__label">{item.label}</p>
-                <p className="info-band__value">
-                  {item.value}
-                  <span className="info-band__note">{item.note}</span>
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="about">
-        <div className="container about__grid">
-          <Reveal>
-            <p className="eyebrow">{home.intro.eyebrow}</p>
-            <h2 style={{ marginTop: '16px' }}>{home.intro.title}</h2>
-            <div className="about__body">
-              {home.intro.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <p className="about__link">
-              <Link className="link-arrow" to={href('story')}>
-                {home.intro.link}
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </p>
-            <p className="about__signature">
-              {home.intro.signature}
-              <span>{home.intro.signatureRole}</span>
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <figure>
-              <div className="about__figure">
-                <img
-                  src={homePhotos.about}
-                  alt={home.intro.imageAlt}
-                  width={900}
-                  height={1125}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption className="about__caption">{home.intro.caption}</figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="lang">
+      <section className="journey">
         <div className="container">
           <Reveal>
-            <header className="lang__head">
-              <p className="lang__index">
-                <span>{copy.programmes.english.index} / {copy.english.eyebrow}</span>
-                <span>{copy.programmes.english.levels}</span>
-              </p>
-              <h2 className="lang__title">{copy.programmes.english.display}</h2>
-              <p className="lang__subtitle">{copy.programmes.english.tagline}</p>
-            </header>
+            <h2 className="shout shout--section shout--center">
+              <small>{t.journeySmall}</small>
+              {t.journey[0]} {t.journey[1]} <small>{t.journeyAnd}</small> {t.journey[2]}
+            </h2>
           </Reveal>
-
-          <div className="lang__body">
-            <Reveal>
-              <p className="lang__text">{copy.programmes.english.summary}</p>
-              <p className="lang__text" style={{ marginTop: '14px' }}>
-                {home.programmes.lead}
-              </p>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <ul className="lang__list">
-                {copy.programmes.english.points.map((point, index) => (
-                  <li key={point}>
-                    <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-
-          <p className="lang__cta">
-            <Link className="link-arrow" to={href('english')}>
-              {copy.programmes.english.title}
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </p>
-
-          <Reveal>
-            <LevelExplorer />
-            <p className="levels__note">{copy.levels.note}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="lang lang--alt">
-        <div className="container">
-          <Reveal>
-            <header className="lang__head">
-              <p className="lang__index">
-                <span>{copy.programmes.french.index} / {copy.french.eyebrow}</span>
-                <span>{copy.programmes.french.levels}</span>
-              </p>
-              <h2 className="lang__title">{copy.programmes.french.display}</h2>
-              <p className="lang__subtitle">{copy.programmes.french.tagline}</p>
-            </header>
-          </Reveal>
-
-          <div className="lang__body">
-            <Reveal>
-              <ul className="lang__list">
-                {copy.programmes.french.points.map((point, index) => (
-                  <li key={point}>
-                    <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <p className="lang__text">{copy.programmes.french.summary}</p>
-              <p className="lang__note">{copy.french.exams[0]}</p>
-              <p className="lang__cta">
-                <Link className="link-arrow" to={href('french')}>
-                  {copy.programmes.french.title}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="testimonials section">
-        <div className="container">
-          <Reveal className="section-head">
-            <p className="eyebrow">{home.testimonials.eyebrow}</p>
-            <h2>{home.testimonials.title}</h2>
-          </Reveal>
-
-          <div className="testimonial-lead">
-            <Reveal>
-              <figure className="testimonial testimonial--lead">
-                <blockquote className="testimonial__quote">{home.testimonials.items[0].quote}</blockquote>
-                <figcaption className="testimonial__meta">
-                  {home.testimonials.source} · {home.testimonials.items[0].year}
-                </figcaption>
-              </figure>
-            </Reveal>
-
-            <Reveal delay={0.06} className="testimonial-aside">
-              <p className="testimonial-aside__value">{copy.common.reviewsValue}</p>
-              <p className="testimonial-aside__label">{copy.common.reviewsLabel}</p>
-              <p className="testimonial-aside__text">{copy.common.reviewsNote}</p>
-              <p className="testimonials__note">{home.testimonials.note}</p>
-            </Reveal>
-          </div>
-
-          <div className="testimonial-grid">
-            {home.testimonials.items.slice(1).map((item, index) => (
-              <Reveal key={item.quote} delay={index * 0.06}>
-                <figure className="testimonial">
-                  <blockquote className="testimonial__quote">{item.quote}</blockquote>
-                  <figcaption className="testimonial__meta">
-                    {home.testimonials.source} · {item.year}
-                  </figcaption>
-                </figure>
+          <div className={`flip-grid${openCard !== null ? ' flip-grid--active' : ''}`}>
+            {t.cards.map((card, i) => (
+              <Reveal key={card.verb} delay={i * 0.12}>
+                <article className={`flip-card${openCard === i ? ' is-open' : ''}${openCard !== null && openCard !== i ? ' is-dim' : ''}`}>
+                  <div className="flip-card__inner">
+                    <div className="flip-card__front">
+                      <img src={card.img} alt={card.alt} loading="lazy" decoding="async" />
+                      <div className="flip-card__shade" aria-hidden="true" />
+                      <div className="flip-card__meta">
+                        <p className="flip-card__verb">{card.verb}</p>
+                        <p className="flip-card__age">{card.age}</p>
+                        <p className="flip-card__sub">{card.sub}</p>
+                      </div>
+                      <button type="button" className="plus-btn" aria-expanded={openCard === i}
+                        aria-label={`${t.open}: ${card.verb}`} onClick={() => setOpenCard(i)}>
+                        <Plus size={22} aria-hidden="true" />
+                      </button>
+                    </div>
+                    <div className="flip-card__back">
+                      <p className="flip-card__verb">{card.verb}</p>
+                      <p className="flip-card__age">{card.age}</p>
+                      <p className="flip-card__body">{card.body}</p>
+                      <Link className="btn-roll btn-roll--gold" to={href(card.to)}>
+                        <span>{copy.home.programmes.cta}</span><span aria-hidden="true">{copy.home.programmes.cta}</span>
+                      </Link>
+                      <button type="button" className="plus-btn plus-btn--close" aria-expanded={openCard === i}
+                        aria-label={`${t.close}: ${card.verb}`} onClick={() => setOpenCard(null)}>
+                        <X size={22} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
-
         </div>
       </section>
 
-      <ContactBand title={home.cta.title} body={home.cta.body} />
-    </>
+      <section className="signature">
+        <div className="container">
+          <Reveal><h2 className="serif-payoff serif-payoff--right">{t.world}</h2></Reveal>
+          <div className="signature__panel">
+            <h3 className="shout shout--panel">
+              {t.learning[0]} <small>{t.learning[1]}</small> {t.learning[2]}
+            </h3>
+            <div className="signature__media">
+              <img src={storyPhotos.team} alt={copy.story.teachers.photoAlt} loading="lazy" decoding="async" />
+              <p>{copy.story.teachers.photoCaption}</p>
+            </div>
+          </div>
+          <div className="trio">
+            {t.trio.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.12} className="trio__item">
+                <span className="trio__icon"><Spiro className="spiro--trio" /><item.icon size={34} aria-hidden="true" /></span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="programmes-ssa">
+        <div className="container">
+          <Reveal>
+            <p className="ssa-eyebrow">{copy.home.programmes.eyebrow}</p>
+            <h2 className="serif-payoff">{copy.home.programmes.title}</h2>
+            <p className="lede">{copy.home.programmes.lead}</p>
+          </Reveal>
+          <div className="programme-panels">
+            {[copy.programmes.english, copy.programmes.french].map((p) => (
+              <Reveal key={p.key} className={`programme-panel programme-panel--${p.accent}`}>
+                <p className="programme-panel__index">{p.index} · {p.levels}</p>
+                <h3 className="shout shout--programme">{p.display}</h3>
+                <p className="programme-panel__tagline">{p.tagline}</p>
+                <ul>{p.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                <Link className="btn-roll" to={href(p.key as 'english' | 'french')}>
+                  <span>{copy.home.programmes.cta}</span><span aria-hidden="true">{copy.home.programmes.cta}</span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <p className="levels__note">{copy.home.programmes.note}</p>
+          <LevelExplorer />
+        </div>
+      </section>
+
+      <section className="teachers-ssa">
+        <Spiro className="spiro--teachers" />
+        <div className="container">
+          <Reveal>
+            <p className="ssa-eyebrow">{copy.story.teachers.eyebrow}</p>
+            <h2 className="serif-payoff">{t.bigger}</h2>
+            <p className="lede">{copy.story.teachers.intro}</p>
+          </Reveal>
+        </div>
+        <div className="teacher-slider" ref={sliderRef} role="list" aria-label={copy.story.teachers.title}>
+          {teachers.map((member, i) => (
+            <article key={member.name} role="listitem"
+              className={`teacher-slide teacher-slide--${i}${i === teacher ? ' is-centre' : ''}`}>
+              <p className="teacher-slide__role">{member.role}</p>
+              <div className="teacher-slide__portrait" aria-hidden="true"><span>{member.initials}</span><Spiro className="spiro--portrait" /></div>
+              <h3 className="teacher-slide__name">{member.name}</h3>
+              <p className="teacher-slide__bio">{member.bio}</p>
+              {member.instagram && (
+                <a className="link-arrow" href={`https://www.instagram.com/${member.instagram}/`} target="_blank" rel="noreferrer noopener">
+                  @{member.instagram} <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+        <div className="container teacher-pager">
+          <span>{String(teacher + 1).padStart(2, '0')} / {String(teachers.length).padStart(2, '0')}</span>
+          <button type="button" onClick={() => moveTeacher(-1)} aria-label={t.prev}><ArrowLeft size={22} aria-hidden="true" /></button>
+          <button type="button" onClick={() => moveTeacher(1)} aria-label={t.nextT}><ArrowRight size={22} aria-hidden="true" /></button>
+        </div>
+        <div className="container moments-ssa">
+          {copy.home.testimonials.items.map((item) => (
+            <blockquote key={item.quote}><p>{item.quote}</p><cite>{copy.home.testimonials.source} · {item.year}</cite></blockquote>
+          ))}
+          <p className="levels__note">{copy.home.testimonials.note} {copy.common.reviewsValue} — {copy.common.reviewsNote}</p>
+        </div>
+      </section>
+
+      <section className="values-ssa">
+        <div className="container values-ssa__grid">
+          <div className="values-ssa__rows">
+            {copy.method.pillars.map((pillar, i) => (
+              <div key={pillar.number} className="value-row">
+                <img src={[homePhotos.about, storyPhotos.team, storyPhotos.certificates][i]}
+                  alt={[copy.home.intro.imageAlt, copy.story.teachers.photoAlt, copy.story.figureAlt][i]}
+                  loading="lazy" decoding="async" />
+                <h3>{pillar.title}</h3>
+                <button type="button" className="plus-btn" aria-expanded={openValue === i}
+                  aria-label={`${t.open}: ${pillar.title}`}
+                  onClick={() => setOpenValue(openValue === i ? null : i)}>
+                  {openValue === i ? <X size={22} aria-hidden="true" /> : <Plus size={22} aria-hidden="true" />}
+                </button>
+                {openValue === i && (
+                  <div className="value-panel" role="region" aria-label={pillar.title}>
+                    <p className="value-panel__num">{pillar.number}</p>
+                    <h4>{pillar.title}</h4>
+                    <p>{pillar.text}</p>
+                    <Link className="link-arrow" to={href('method')}>{copy.nav.method} <ArrowRight size={14} aria-hidden="true" /></Link>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <Reveal className="values-ssa__title">
+            <h2 className="shout shout--section">
+              {t.valuesTitle.map((line) => <span key={line} className="shout__line">{line}</span>)}
+            </h2>
+            <p className="lede">{copy.method.quote}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="cta-ssa">
+        <Spiro className="spiro--cta" />
+        <div className="container cta-ssa__inner">
+          <Reveal>
+            <h2 className="shout shout--cta">
+              <small>{t.ctaSmall}</small>
+              {t.cta.map((w) => <span key={w} className="shout__line">{w}</span>)}
+            </h2>
+            <p className="cta-ssa__body">{copy.home.cta.body}</p>
+            <div className="cta-ssa__actions">
+              <Link className="btn-roll btn-roll--gold btn-roll--large" to={href('contact')}>
+                <span>{t.next}</span><span aria-hidden="true">{t.next}</span>
+              </Link>
+              <a className="cta-ssa__phone" href={site.phoneHref}>{site.phoneDisplay}</a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </div>
   );
 }
