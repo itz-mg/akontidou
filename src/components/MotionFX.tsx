@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.defaults({ pinType: 'fixed' });
 
 /**
  * Motion layer — alive but STABLE (2026-12-22 bugfix).
@@ -15,8 +16,15 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  *   positions went stale (lazy images, fonts, pin spacer) elements stayed
  *   invisible or popped in late. All reveals use fromTo + immediateRender:false
  *   + clearProps, so content is visible by default and only animates in.
- * - No background colour morphs, no hero fade-to-15%, no giant spirograph
- *   rotation/scale: those read as "stuff morphs while scrolling".
+ * - Round 3 (Manolis: animations removed = worse): colour morphs, hero
+ *   fade, marquee velocity, spirograph rotation and header shrink are back,
+ *   but ONLY as smooth reversible scrubs / transform-only — no steps.
+ * - Pinning: pinType:'fixed' forced. A transformed ancestor (.page-enter)
+ *   at mount made ScrollTrigger choose transform-pinning; the pinned
+ *   journey's rect top was -3896px — it literally flew off screen.
+ * - Hero image: ONE scrub tween owns its transform (scale 1.08->1.0 +
+ *   parallax). Before, a load-in scale tween and the scrub tween fought
+ *   over the same transform and scale stuck at 1.18, then jumped.
  * - Refresh after load + fonts + images so trigger positions are real.
  * Everything is skipped under prefers-reduced-motion.
  */
@@ -63,13 +71,15 @@ export function MotionFX() {
       trigger: Element | string,
       start = 'top 90%',
     ) => {
-      const els = gsap.utils.toArray(targets as never);
+      const els = gsap.utils.toArray(targets as never) as HTMLElement[];
       if (!els.length) return;
+      const trig = typeof trigger === 'string' ? q(trigger) : trigger;
+      if (trig && trig.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       gsap.fromTo(els, from, {
         opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, skewY: 0,
         duration: 0.95, ease: 'power3.out', stagger: 0.1,
         immediateRender: false, clearProps: 'transform,opacity',
-        scrollTrigger: { trigger, start, once: true },
+        scrollTrigger: { trigger, start, once: true, toggleActions: 'play none none none' },
       });
     };
 
@@ -90,17 +100,23 @@ export function MotionFX() {
           .fromTo('.shout--hero .shout__char',
             { yPercent: 110, opacity: 0 },
             { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.04, clearProps: 'transform,opacity' }, 0.1)
-          .fromTo('.ssa-hero__media > img', { scale: 1.18 },
-            { scale: 1, duration: 1.4, ease: 'power3.out', clearProps: 'transform' }, 0.35)
+          .fromTo('.ssa-hero__media', { clipPath: 'inset(0 0 100% 0)' },
+            { clipPath: 'inset(0 0 0% 0)', duration: 1.1, ease: 'power3.out', clearProps: 'clipPath' }, 0.35)
           .fromTo('.orbit-badge', { scale: 0 },
             { scale: 1, duration: 0.8, ease: 'back.out(1.8)', clearProps: 'transform' }, 0.9)
           .fromTo('.float-chip', { scale: 0, opacity: 0 },
             { scale: 1, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'back.out(2)', clearProps: 'opacity' }, 0.8);
-        /* gentle image parallax only — headline never fades/moves away */
-        gsap.fromTo('.ssa-hero__media > img', { yPercent: -4 }, {
-          yPercent: 4, ease: 'none',
-          scrollTrigger: { trigger: '.ssa-hero', start: 'top top', end: 'bottom top', scrub: true },
-        });
+        /* ONE scrub tween owns the hero image transform: continuous
+           scale 1.08 -> 1.0 with parallax, no step, fully reversible. */
+        gsap.fromTo('.ssa-hero__media > img',
+          { scale: 1.08, yPercent: -3 },
+          { scale: 1, yPercent: 3, ease: 'none',
+            scrollTrigger: { trigger: '.ssa-hero', start: 'top top', end: 'bottom top', scrub: true } });
+        /* gentle headline fade/drift on scroll (restored, subtle) */
+        gsap.fromTo('.shout--hero, .ssa-hero__eyebrow, .greeting-pill',
+          { opacity: 1, y: 0 },
+          { opacity: 0.25, y: -36, ease: 'none', immediateRender: false,
+            scrollTrigger: { trigger: '.ssa-hero', start: 'top top', end: 'bottom top', scrub: true } });
         qa('.float-chip').forEach((chip, i) => {
           gsap.to(chip, {
             y: i % 2 ? -10 : 10, duration: 2.4 + i * 0.3,
@@ -111,18 +127,26 @@ export function MotionFX() {
 
       /* ---------- spirographs: slow, subtle rotation ---------- */
       qa<SVGSVGElement>('.spiro').forEach((spiro, i) => {
-        gsap.fromTo(spiro, { rotate: i % 2 ? 18 : -18 }, {
-          rotate: i % 2 ? -18 : 18, ease: 'none',
+        gsap.fromTo(spiro, { rotate: i % 2 ? 45 : -45 }, {
+          rotate: i % 2 ? -45 : 45, ease: 'none',
           scrollTrigger: { trigger: spiro, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
         });
       });
 
-      /* ---------- marquee ticker: steady loop, no velocity skew ---------- */
+      /* ---------- marquee ticker: loop + scroll-velocity boost ---------- */
       const track = q('.ticker__track');
       if (track) {
         track.style.animation = 'none';
-        gsap.fromTo(track, { xPercent: 0 }, {
+        const marquee = gsap.fromTo(track, { xPercent: 0 }, {
           xPercent: -50, duration: 22, ease: 'none', repeat: -1,
+        });
+        ScrollTrigger.create({
+          start: 0, end: 'max',
+          onUpdate: (self) => {
+            const boost = gsap.utils.clamp(1, 4, 1 + Math.abs(self.getVelocity()) / 900);
+            gsap.to(marquee, { timeScale: boost, duration: 0.3, overwrite: true,
+              onComplete: () => gsap.to(marquee, { timeScale: 1, duration: 1.2 }) });
+          },
         });
       }
 
@@ -171,13 +195,26 @@ export function MotionFX() {
           scrollTrigger: {
             trigger: '.journey', start: 'top top',
             end: () => `+=${distance()}`,
-            pin: true, pinSpacing: true, scrub: 0.6,
+            pin: true, pinType: 'fixed', pinSpacing: true, scrub: 0.6,
             invalidateOnRefresh: true, anticipatePin: 1,
           },
         });
       } else if (grid) {
         reveal('.flip-card', { y: 56, opacity: 0 }, grid, 'top 88%');
       }
+
+      /* ---------- subtle background colour morphs (scrub, reversible) ---------- */
+      const morph = (sel: string, from: string, to: string) => {
+        const el = q(sel); if (!el) return;
+        gsap.fromTo(el, { backgroundColor: from }, {
+          backgroundColor: to, ease: 'none', immediateRender: false,
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: true },
+        });
+      };
+      morph('.journey', '#f2f3ee', '#fdf0cf');
+      morph('.teachers-ssa', '#f2f3ee', '#e2f5ec');
+      morph('.signature', '#f2f3ee', '#fdeef6');
+      morph('.values-ssa', '#ffffff', '#eef4fb');
 
       /* ---------- signature + trio ---------- */
       if (q('.signature__panel')) reveal('.signature__panel', { y: 60, opacity: 0 }, '.signature__panel', 'top 88%');
@@ -241,13 +278,35 @@ export function MotionFX() {
       if (!img.complete) img.addEventListener('load', scheduleRefresh, { once: true });
     });
     const late = window.setTimeout(() => ScrollTrigger.refresh(), 1500);
+    /* Failsafe sweep: any in-view element GSAP left at opacity 0 gets
+       restored. Content must never disappear, whatever the trigger math. */
+    const sweep = window.setInterval(() => {
+      document.querySelectorAll<HTMLElement>('main [style*="opacity: 0"]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
+          gsap.to(el, { opacity: 1, y: 0, x: 0, duration: 0.4, clearProps: 'transform,opacity' });
+        }
+      });
+    }, 900);
 
     return () => {
       window.clearTimeout(refreshTimer);
       window.clearTimeout(late);
+      window.clearInterval(sweep);
       window.removeEventListener('load', onLoad);
       cleanups.forEach((fn) => fn());
       ctx.revert();
+      /* ScrollTrigger revert/refresh restores the scroll position it
+         recorded (bottom of previous page) — that was overriding the
+         route-change scroll-to-top. Re-assert top here, before the next
+         page's triggers record their position. */
+      if (!window.location.hash) {
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = prev;
+      }
       bar.remove();
       ring.remove();
     };

@@ -12,7 +12,7 @@ export function LevelExplorer() {
   const focusTab = (next: number) => {
     const wrapped = (next + levels.items.length) % levels.items.length;
     setIndex(wrapped);
-    tabRefs.current[wrapped]?.focus();
+    tabRefs.current[wrapped]?.focus({ preventScroll: true });
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
