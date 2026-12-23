@@ -1,14 +1,8 @@
 import { useEffect } from 'react';
-import { routes, site, type Locale, type PageKey } from '../lib/site';
-import { content } from '../content';
+import { site, type Locale, type PageKey } from '../lib/site';
+import { clientCanonicalBase, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, seoData } from '../lib/seo';
 
 const JSON_LD_ID = 'school-structured-data';
-
-function canonicalBase(): string {
-  const configured = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
-  if (configured) return configured.replace(/\/+$/, '');
-  return `${window.location.origin}/akontidou`;
-}
 
 function setMeta(attr: 'name' | 'property', key: string, value: string) {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -42,99 +36,41 @@ interface SeoProps {
 }
 
 /**
- * Client-side document head management. Every page sets a unique title,
- * description, canonical URL, hreflang alternates and Open Graph data.
- *
- * The school's structured data deliberately omits aggregateRating and reviews:
- * Google does not allow self-serving review markup on an organisation's own
- * site, so the rating is shown as visible content only.
+ * Keeps the document head correct during client-side navigation.
+ * The same tags are already present in the prerendered HTML (built by
+ * scripts/prerender.mjs from src/lib/seo.ts), so crawlers that do not
+ * run JavaScript see them too; this component only refreshes them when
+ * the route changes without a page load.
  */
 export function Seo({ pageKey, locale }: SeoProps) {
-  const copy = content[locale];
-  const meta = copy.meta[pageKey];
-  const base = canonicalBase();
-  const url = `${base}${routes[pageKey][locale]}`;
-  const socialImage = `${base}/images/akontidou-logo.jpg`;
+  const base = clientCanonicalBase();
+  const data = seoData(pageKey, locale, base);
 
   useEffect(() => {
-    document.title = meta.title;
+    document.title = data.title;
 
-    setMeta('name', 'description', meta.description);
+    setMeta('name', 'description', data.description);
     setMeta('name', 'robots', 'index,follow');
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', site.name[locale]);
-    setMeta('property', 'og:title', meta.title);
-    setMeta('property', 'og:description', meta.description);
-    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:title', data.title);
+    setMeta('property', 'og:description', data.description);
+    setMeta('property', 'og:url', data.url);
     setMeta('property', 'og:locale', ogLocale[locale]);
     setMeta('property', 'og:locale:alternate', ogLocale[locale === 'el' ? 'en' : 'el']);
-    setMeta('property', 'og:image', socialImage);
-    setMeta('property', 'og:image:width', '967');
-    setMeta('property', 'og:image:height', '430');
+    setMeta('property', 'og:image', data.socialImage);
+    setMeta('property', 'og:image:width', String(OG_IMAGE_WIDTH));
+    setMeta('property', 'og:image:height', String(OG_IMAGE_HEIGHT));
     setMeta('property', 'og:image:alt', 'Akontidou School of Foreign Languages');
     setMeta('name', 'twitter:card', 'summary_large_image');
-    setMeta('name', 'twitter:image', socialImage);
-    setMeta('name', 'twitter:title', meta.title);
-    setMeta('name', 'twitter:description', meta.description);
+    setMeta('name', 'twitter:image', data.socialImage);
+    setMeta('name', 'twitter:title', data.title);
+    setMeta('name', 'twitter:description', data.description);
 
-    setLink('canonical', url);
-    setLink('alternate', `${base}${routes[pageKey].el}`, 'el');
-    setLink('alternate', `${base}${routes[pageKey].en}`, 'en');
-    setLink('alternate', `${base}${routes[pageKey].el}`, 'x-default');
-
-    const structuredData = {
-      '@context': 'https://schema.org',
-      '@type': 'LanguageSchool',
-      '@id': `${base}/#school`,
-      name: site.name.el,
-      alternateName: site.name.en,
-      url: `${base}/el`,
-      telephone: '+302109810888',
-      description:
-        locale === 'el'
-          ? 'Σχολή Ξένων Γλωσσών στο Παλαιό Φάληρο, με τμήματα Αγγλικών και Γαλλικών για παιδιά, εφήβους και ενήλικες.'
-          : 'A language school in Palaio Faliro, Athens, teaching English and French.',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: locale === 'el' ? site.address.street : site.address.streetEn,
-        postalCode: site.address.postalCode,
-        addressLocality: locale === 'el' ? site.address.city : site.address.cityEn,
-        addressRegion: site.address.region,
-        addressCountry: site.address.countryCode,
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: site.geo.lat,
-        longitude: site.geo.lng,
-      },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: site.openingHours.days,
-          opens: site.openingHours.opens,
-          closes: site.openingHours.closes,
-        },
-      ],
-      knowsLanguage: ['en', 'fr'],
-      areaServed: locale === 'el' ? 'Παλαιό Φάληρο' : 'Palaio Faliro',
-    };
-
-    const breadcrumbs =
-      pageKey === 'home'
-        ? null
-        : {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: locale === 'el' ? 'Αρχική' : 'Home',
-                item: `${base}${routes.home[locale]}`,
-              },
-              { '@type': 'ListItem', position: 2, name: meta.title, item: url },
-            ],
-          };
+    setLink('canonical', data.url);
+    setLink('alternate', data.alternates.el, 'el');
+    setLink('alternate', data.alternates.en, 'en');
+    setLink('alternate', data.alternates['x-default'], 'x-default');
 
     let script = document.getElementById(JSON_LD_ID) as HTMLScriptElement | null;
     if (!script) {
@@ -143,8 +79,8 @@ export function Seo({ pageKey, locale }: SeoProps) {
       script.type = 'application/ld+json';
       document.head.appendChild(script);
     }
-    script.textContent = JSON.stringify(breadcrumbs ? [structuredData, breadcrumbs] : structuredData);
-  }, [base, copy.hero.imageAlt, locale, meta.description, meta.title, pageKey, socialImage, url]);
+    script.textContent = JSON.stringify(data.structuredData);
+  }, [data, locale]);
 
   return null;
 }
