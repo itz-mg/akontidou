@@ -3,12 +3,23 @@ import { routes } from '../../src/lib/site';
 
 export const seoRouter = Router();
 
-function baseUrl(request: Request): string {
+export const APP_BASE_PATH = '/akontidou';
+
+/**
+ * Absolute base for canonical/sitemap/robots URLs.
+ *
+ * SITE_URL (the real domain, once it exists) is used exactly as given —
+ * nothing is appended to it. Without it, the base follows the actual
+ * deployment: origin + /akontidou when the request came in under the
+ * subpath, plain origin at the domain root.
+ */
+export function siteBaseUrl(request: Request): string {
   const configured = process.env.SITE_URL?.trim();
-  const origin = configured
-    ? configured.replace(/\/+$/, '')
-    : `${request.protocol}://${request.get('host')}`;
-  return `${origin}/akontidou`;
+  if (configured) return configured.replace(/\/+$/, '');
+  const origin = `${request.protocol}://${request.get('host')}`;
+  const underSubpath =
+    request.path === APP_BASE_PATH || request.path.startsWith(`${APP_BASE_PATH}/`);
+  return underSubpath ? `${origin}${APP_BASE_PATH}` : origin;
 }
 
 function escapeXml(value: string): string {
@@ -20,14 +31,19 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-seoRouter.get('/robots.txt', (request, response) => {
-  const base = baseUrl(request);
+/* Served at the domain root AND under /akontidou, so whichever way the
+   site is deployed, crawlers find them where they look. */
+const robotsPaths = ['/robots.txt', `${APP_BASE_PATH}/robots.txt`];
+const sitemapPaths = ['/sitemap.xml', `${APP_BASE_PATH}/sitemap.xml`];
+
+seoRouter.get(robotsPaths, (request, response) => {
+  const base = siteBaseUrl(request);
   const body = ['User-agent: *', 'Allow: /', 'Disallow: /api/', '', `Sitemap: ${base}/sitemap.xml`, ''].join('\n');
   response.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(body);
 });
 
-seoRouter.get('/sitemap.xml', (request, response) => {
-  const base = baseUrl(request);
+seoRouter.get(sitemapPaths, (request, response) => {
+  const base = siteBaseUrl(request);
   const entries = (Object.keys(routes) as (keyof typeof routes)[])
     .map((key) => {
       const el = `${base}${routes[key].el}`;

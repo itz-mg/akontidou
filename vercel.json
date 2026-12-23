@@ -3,21 +3,26 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/",
-      "destination": "/akontidou/",
+      "destination": "/el",
       "permanent": false
     },
     {
       "source": "/akontidou",
-      "destination": "/akontidou/",
+      "destination": "/akontidou/el",
       "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/akontidou/(.*)",
+      "destination": "/$1"
+    },
+    {
+      "source": "/((?!assets/|images/|fonts/|favicon.svg|robots.txt|sitemap.xml).*)",
       "destination": "/index.html"
     }
   ]
